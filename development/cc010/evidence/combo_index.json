@@ -1,0 +1,1353 @@
+{
+ "schema": "genesis-combo-index/0.1",
+ "version": 1,
+ "catalog": {
+  "path": "development/combat_slice/catalog.json",
+  "sha256": "0fe91945e5e114d92c91e9c7c9cba4c995080d34729ff8e449e96c8e527bef0f"
+ },
+ "ruleset": "cc002-sandbox-0.1",
+ "relations": [
+  "requires",
+  "enables",
+  "sequences_into",
+  "combines_with",
+  "amplifies",
+  "conflicts_with",
+  "suppresses",
+  "triggers",
+  "consumes"
+ ],
+ "relation_counts": {
+  "consumes": 43,
+  "requires": 104,
+  "triggers": 7,
+  "conflicts_with": 6,
+  "enables": 9,
+  "sequences_into": 9,
+  "amplifies": 3,
+  "combines_with": 13
+ },
+ "relations_without_structured_basis": [
+  "suppresses"
+ ],
+ "edges": [
+  {
+   "from": "battle_insight",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.battle_insight.cost.main"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "requires",
+   "to": "state:range_ft=30",
+   "basis": "catalog.profiles.battle_insight.requires.range_ft"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.battle_insight.requires.target"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "requires",
+   "to": "state:visible=true",
+   "basis": "catalog.profiles.battle_insight.requires.visible"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "consumes",
+   "to": "slot:bonus",
+   "basis": "catalog.profiles.battle_insight_bonus.cost.bonus"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "requires",
+   "to": "state:range_ft=30",
+   "basis": "catalog.profiles.battle_insight_bonus.requires.range_ft"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.battle_insight_bonus.requires.target"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "requires",
+   "to": "state:visible=true",
+   "basis": "catalog.profiles.battle_insight_bonus.requires.visible"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "requires",
+   "to": "state:switch=\"battle_insight_bonus\"",
+   "basis": "catalog.profiles.battle_insight_bonus.requires.switch"
+  },
+  {
+   "from": "bite",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.bite.cost.main"
+  },
+  {
+   "from": "bite",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.bite.requires.reach_ft"
+  },
+  {
+   "from": "bite",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.bite.requires.target"
+  },
+  {
+   "from": "blade_bind",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.blade_bind.cost.main"
+  },
+  {
+   "from": "blade_bind",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.blade_bind.requires.weapon_kind"
+  },
+  {
+   "from": "blade_bind",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.blade_bind.requires.ignited"
+  },
+  {
+   "from": "blade_bind",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.blade_bind.requires.reach_ft"
+  },
+  {
+   "from": "blade_bind",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.blade_bind.requires.target"
+  },
+  {
+   "from": "blade_bind",
+   "rel": "requires",
+   "to": "state:target_holds_weapon=true",
+   "basis": "catalog.profiles.blade_bind.requires.target_holds_weapon"
+  },
+  {
+   "from": "blaster_shot",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.blaster_shot.cost.main"
+  },
+  {
+   "from": "blaster_shot",
+   "rel": "requires",
+   "to": "state:sidearm_held=true",
+   "basis": "catalog.profiles.blaster_shot.requires.sidearm_held"
+  },
+  {
+   "from": "blaster_shot",
+   "rel": "requires",
+   "to": "state:ammo=1",
+   "basis": "catalog.profiles.blaster_shot.requires.ammo"
+  },
+  {
+   "from": "blaster_shot",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.blaster_shot.requires.target"
+  },
+  {
+   "from": "blaster_shot",
+   "rel": "requires",
+   "to": "state:max_range_ft=160",
+   "basis": "catalog.profiles.blaster_shot.requires.max_range_ft"
+  },
+  {
+   "from": "burst",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.burst.cost.main"
+  },
+  {
+   "from": "calm_beast",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.calm_beast.cost.main"
+  },
+  {
+   "from": "calm_beast",
+   "rel": "requires",
+   "to": "state:range_ft=30",
+   "basis": "catalog.profiles.calm_beast.requires.range_ft"
+  },
+  {
+   "from": "calm_beast",
+   "rel": "requires",
+   "to": "state:target=\"beast\"",
+   "basis": "catalog.profiles.calm_beast.requires.target"
+  },
+  {
+   "from": "calm_beast",
+   "rel": "requires",
+   "to": "state:visible=true",
+   "basis": "catalog.profiles.calm_beast.requires.visible"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.controlled_takedown.cost.main"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "consumes",
+   "to": "slot:secondary",
+   "basis": "catalog.profiles.controlled_takedown.cost.secondary"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.controlled_takedown.requires.weapon_kind"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.controlled_takedown.requires.ignited"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.controlled_takedown.requires.reach_ft"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.controlled_takedown.requires.target"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "requires",
+   "to": "state:target_holds_weapon=true",
+   "basis": "catalog.profiles.controlled_takedown.requires.target_holds_weapon"
+  },
+  {
+   "from": "controlled_takedown",
+   "rel": "requires",
+   "to": "state:secondary_action=true",
+   "basis": "catalog.profiles.controlled_takedown.requires.secondary_action"
+  },
+  {
+   "from": "dodge_action",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.dodge_action.cost.main"
+  },
+  {
+   "from": "dodge_action",
+   "rel": "requires",
+   "to": "state:target=\"self\"",
+   "basis": "catalog.profiles.dodge_action.requires.target"
+  },
+  {
+   "from": "dodge_reaction",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.dodge_reaction.cost.reaction"
+  },
+  {
+   "from": "dodge_reaction",
+   "rel": "requires",
+   "to": "state:condition=\"dodge_ready\"",
+   "basis": "catalog.profiles.dodge_reaction.requires.condition"
+  },
+  {
+   "from": "event:attack_declared_on_me",
+   "rel": "triggers",
+   "to": "dodge_reaction",
+   "basis": "catalog.profiles.dodge_reaction.trigger"
+  },
+  {
+   "from": "draw_sidearm",
+   "rel": "consumes",
+   "to": "slot:object",
+   "basis": "catalog.profiles.draw_sidearm.cost.object"
+  },
+  {
+   "from": "draw_sidearm",
+   "rel": "requires",
+   "to": "state:sidearm_holstered=true",
+   "basis": "catalog.profiles.draw_sidearm.requires.sidearm_holstered"
+  },
+  {
+   "from": "escape_grapple",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.escape_grapple.cost.main"
+  },
+  {
+   "from": "escape_grapple",
+   "rel": "requires",
+   "to": "state:condition=\"grappled\"",
+   "basis": "catalog.profiles.escape_grapple.requires.condition"
+  },
+  {
+   "from": "feint",
+   "rel": "consumes",
+   "to": "slot:secondary",
+   "basis": "catalog.profiles.feint.cost.secondary"
+  },
+  {
+   "from": "feint",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.feint.requires.reach_ft"
+  },
+  {
+   "from": "feint",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.feint.requires.target"
+  },
+  {
+   "from": "feint",
+   "rel": "requires",
+   "to": "state:secondary_action=true",
+   "basis": "catalog.profiles.feint.requires.secondary_action"
+  },
+  {
+   "from": "feint",
+   "rel": "conflicts_with",
+   "to": "cap:feint",
+   "basis": "catalog.profiles.feint.cap (1 per turn)"
+  },
+  {
+   "from": "flow_strike",
+   "rel": "consumes",
+   "to": "slot:bonus",
+   "basis": "catalog.profiles.flow_strike.cost.bonus"
+  },
+  {
+   "from": "flow_strike",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.flow_strike.requires.reach_ft"
+  },
+  {
+   "from": "flow_strike",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.flow_strike.requires.target"
+  },
+  {
+   "from": "bite",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + bite.resolution.melee"
+  },
+  {
+   "from": "bite",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (bite first)"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + npc_blade.resolution.melee"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (npc_blade first)"
+  },
+  {
+   "from": "npc_riposte",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + npc_riposte.resolution.melee"
+  },
+  {
+   "from": "npc_riposte",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (npc_riposte first)"
+  },
+  {
+   "from": "npc_slam",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + npc_slam.resolution.melee"
+  },
+  {
+   "from": "npc_slam",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (npc_slam first)"
+  },
+  {
+   "from": "pounce",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + pounce.resolution.melee"
+  },
+  {
+   "from": "pounce",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (pounce first)"
+  },
+  {
+   "from": "riposte",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + riposte.resolution.melee"
+  },
+  {
+   "from": "riposte",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (riposte first)"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + saber_strike.resolution.melee"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (saber_strike first)"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + saber_strike_2h.resolution.melee"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (saber_strike_2h first)"
+  },
+  {
+   "from": "unarmed_strike",
+   "rel": "enables",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn + unarmed_strike.resolution.melee"
+  },
+  {
+   "from": "unarmed_strike",
+   "rel": "sequences_into",
+   "to": "flow_strike",
+   "basis": "catalog.profiles.flow_strike.requires.after_melee_attack_this_turn (unarmed_strike first)"
+  },
+  {
+   "from": "flow_strike",
+   "rel": "conflicts_with",
+   "to": "cap:flow_strike",
+   "basis": "catalog.profiles.flow_strike.cap (1 per turn)"
+  },
+  {
+   "from": "force_augment",
+   "rel": "consumes",
+   "to": "slot:fp",
+   "basis": "catalog.profiles.force_augment.cost.fp"
+  },
+  {
+   "from": "force_augment",
+   "rel": "requires",
+   "to": "state:switch=\"force_augmentation\"",
+   "basis": "catalog.profiles.force_augment.requires.switch"
+  },
+  {
+   "from": "force_augment",
+   "rel": "requires",
+   "to": "state:augments=[\"saber_strike\",\"riposte\"]",
+   "basis": "catalog.profiles.force_augment.requires.augments"
+  },
+  {
+   "from": "force_augment",
+   "rel": "conflicts_with",
+   "to": "cap:augment",
+   "basis": "catalog.profiles.force_augment.cap (1 per turn)"
+  },
+  {
+   "from": "force_connection",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.force_connection.cost.main"
+  },
+  {
+   "from": "force_connection",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.force_connection.requires.target"
+  },
+  {
+   "from": "force_connection",
+   "rel": "requires",
+   "to": "state:range_ft=30",
+   "basis": "catalog.profiles.force_connection.requires.range_ft"
+  },
+  {
+   "from": "grapple",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.grapple.cost.main"
+  },
+  {
+   "from": "grapple",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.grapple.requires.reach_ft"
+  },
+  {
+   "from": "grapple",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.grapple.requires.target"
+  },
+  {
+   "from": "grapple",
+   "rel": "requires",
+   "to": "state:offhand_free=true",
+   "basis": "catalog.profiles.grapple.requires.offhand_free"
+  },
+  {
+   "from": "grapple",
+   "rel": "requires",
+   "to": "state:not_grappled_by_me=true",
+   "basis": "catalog.profiles.grapple.requires.not_grappled_by_me"
+  },
+  {
+   "from": "grapple",
+   "rel": "requires",
+   "to": "state:max_size_over=1",
+   "basis": "catalog.profiles.grapple.requires.max_size_over"
+  },
+  {
+   "from": "holster_sidearm",
+   "rel": "consumes",
+   "to": "slot:object",
+   "basis": "catalog.profiles.holster_sidearm.cost.object"
+  },
+  {
+   "from": "holster_sidearm",
+   "rel": "requires",
+   "to": "state:sidearm_held=true",
+   "basis": "catalog.profiles.holster_sidearm.requires.sidearm_held"
+  },
+  {
+   "from": "lightsaber_deflect",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.lightsaber_deflect.cost.reaction"
+  },
+  {
+   "from": "lightsaber_deflect",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.lightsaber_deflect.requires.weapon_kind"
+  },
+  {
+   "from": "lightsaber_deflect",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.lightsaber_deflect.requires.ignited"
+  },
+  {
+   "from": "event:ranged_energy_hit_on_me",
+   "rel": "triggers",
+   "to": "lightsaber_deflect",
+   "basis": "catalog.profiles.lightsaber_deflect.trigger"
+  },
+  {
+   "from": "minor_telekinesis",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.minor_telekinesis.cost.main"
+  },
+  {
+   "from": "minor_telekinesis",
+   "rel": "requires",
+   "to": "state:telekinesis=true",
+   "basis": "catalog.profiles.minor_telekinesis.requires.telekinesis"
+  },
+  {
+   "from": "move",
+   "rel": "consumes",
+   "to": "slot:movement_ft",
+   "basis": "catalog.profiles.move.cost.movement_ft"
+  },
+  {
+   "from": "npc_bind",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.npc_bind.cost.main"
+  },
+  {
+   "from": "npc_bind",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"vibroblade\"",
+   "basis": "catalog.profiles.npc_bind.requires.weapon_kind"
+  },
+  {
+   "from": "npc_bind",
+   "rel": "requires",
+   "to": "state:held=true",
+   "basis": "catalog.profiles.npc_bind.requires.held"
+  },
+  {
+   "from": "npc_bind",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.npc_bind.requires.reach_ft"
+  },
+  {
+   "from": "npc_bind",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.npc_bind.requires.target"
+  },
+  {
+   "from": "npc_bind",
+   "rel": "requires",
+   "to": "state:target_holds_weapon=true",
+   "basis": "catalog.profiles.npc_bind.requires.target_holds_weapon"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.npc_blade.cost.main"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"vibroblade\"",
+   "basis": "catalog.profiles.npc_blade.requires.weapon_kind"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "requires",
+   "to": "state:held=true",
+   "basis": "catalog.profiles.npc_blade.requires.held"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.npc_blade.requires.reach_ft"
+  },
+  {
+   "from": "npc_blade",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.npc_blade.requires.target"
+  },
+  {
+   "from": "npc_blaster",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.npc_blaster.cost.main"
+  },
+  {
+   "from": "npc_blaster",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"blaster\"",
+   "basis": "catalog.profiles.npc_blaster.requires.weapon_kind"
+  },
+  {
+   "from": "npc_blaster",
+   "rel": "requires",
+   "to": "state:held=true",
+   "basis": "catalog.profiles.npc_blaster.requires.held"
+  },
+  {
+   "from": "npc_blaster",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.npc_blaster.requires.target"
+  },
+  {
+   "from": "npc_blaster",
+   "rel": "requires",
+   "to": "state:max_range_ft=120",
+   "basis": "catalog.profiles.npc_blaster.requires.max_range_ft"
+  },
+  {
+   "from": "npc_parry",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.npc_parry.cost.reaction"
+  },
+  {
+   "from": "npc_parry",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"vibroblade\"",
+   "basis": "catalog.profiles.npc_parry.requires.weapon_kind"
+  },
+  {
+   "from": "npc_parry",
+   "rel": "requires",
+   "to": "state:held=true",
+   "basis": "catalog.profiles.npc_parry.requires.held"
+  },
+  {
+   "from": "event:melee_hit_on_me",
+   "rel": "triggers",
+   "to": "npc_parry",
+   "basis": "catalog.profiles.npc_parry.trigger"
+  },
+  {
+   "from": "npc_riposte",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.npc_riposte.cost.reaction"
+  },
+  {
+   "from": "npc_riposte",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"vibroblade\"",
+   "basis": "catalog.profiles.npc_riposte.requires.weapon_kind"
+  },
+  {
+   "from": "npc_riposte",
+   "rel": "requires",
+   "to": "state:held=true",
+   "basis": "catalog.profiles.npc_riposte.requires.held"
+  },
+  {
+   "from": "npc_riposte",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.npc_riposte.requires.reach_ft"
+  },
+  {
+   "from": "event:melee_miss_on_me",
+   "rel": "triggers",
+   "to": "npc_riposte",
+   "basis": "catalog.profiles.npc_riposte.trigger"
+  },
+  {
+   "from": "npc_slam",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.npc_slam.cost.main"
+  },
+  {
+   "from": "npc_slam",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.npc_slam.requires.reach_ft"
+  },
+  {
+   "from": "npc_slam",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.npc_slam.requires.target"
+  },
+  {
+   "from": "parry",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.parry.cost.reaction"
+  },
+  {
+   "from": "parry",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.parry.requires.weapon_kind"
+  },
+  {
+   "from": "parry",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.parry.requires.ignited"
+  },
+  {
+   "from": "event:melee_hit_on_me",
+   "rel": "triggers",
+   "to": "parry",
+   "basis": "catalog.profiles.parry.trigger"
+  },
+  {
+   "from": "pounce",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.pounce.cost.main"
+  },
+  {
+   "from": "pounce",
+   "rel": "consumes",
+   "to": "slot:movement_ft",
+   "basis": "catalog.profiles.pounce.cost.movement_ft"
+  },
+  {
+   "from": "pounce",
+   "rel": "requires",
+   "to": "state:condition=\"hidden\"",
+   "basis": "catalog.profiles.pounce.requires.condition"
+  },
+  {
+   "from": "pounce",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.pounce.requires.target"
+  },
+  {
+   "from": "pounce",
+   "rel": "requires",
+   "to": "state:range_ft=25",
+   "basis": "catalog.profiles.pounce.requires.range_ft"
+  },
+  {
+   "from": "readied_dodge",
+   "rel": "consumes",
+   "to": "slot:secondary",
+   "basis": "catalog.profiles.readied_dodge.cost.secondary"
+  },
+  {
+   "from": "readied_dodge",
+   "rel": "requires",
+   "to": "state:target=\"self\"",
+   "basis": "catalog.profiles.readied_dodge.requires.target"
+  },
+  {
+   "from": "readied_dodge",
+   "rel": "requires",
+   "to": "state:secondary_action=true",
+   "basis": "catalog.profiles.readied_dodge.requires.secondary_action"
+  },
+  {
+   "from": "recover_weapon",
+   "rel": "consumes",
+   "to": "slot:object",
+   "basis": "catalog.profiles.recover_weapon.cost.object"
+  },
+  {
+   "from": "recover_weapon",
+   "rel": "consumes",
+   "to": "slot:movement_ft",
+   "basis": "catalog.profiles.recover_weapon.cost.movement_ft"
+  },
+  {
+   "from": "recover_weapon",
+   "rel": "requires",
+   "to": "state:target=\"self\"",
+   "basis": "catalog.profiles.recover_weapon.requires.target"
+  },
+  {
+   "from": "recover_weapon",
+   "rel": "requires",
+   "to": "state:weapon_dropped=true",
+   "basis": "catalog.profiles.recover_weapon.requires.weapon_dropped"
+  },
+  {
+   "from": "release_grapple",
+   "rel": "requires",
+   "to": "state:condition=\"grappling\"",
+   "basis": "catalog.profiles.release_grapple.requires.condition"
+  },
+  {
+   "from": "reload_sidearm",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.reload_sidearm.cost.main"
+  },
+  {
+   "from": "reload_sidearm",
+   "rel": "requires",
+   "to": "state:sidearm_held=true",
+   "basis": "catalog.profiles.reload_sidearm.requires.sidearm_held"
+  },
+  {
+   "from": "reload_sidearm",
+   "rel": "requires",
+   "to": "state:reloadable=true",
+   "basis": "catalog.profiles.reload_sidearm.requires.reloadable"
+  },
+  {
+   "from": "riposte",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.riposte.cost.reaction"
+  },
+  {
+   "from": "riposte",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.riposte.requires.weapon_kind"
+  },
+  {
+   "from": "riposte",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.riposte.requires.ignited"
+  },
+  {
+   "from": "riposte",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.riposte.requires.reach_ft"
+  },
+  {
+   "from": "event:melee_miss_on_me",
+   "rel": "triggers",
+   "to": "riposte",
+   "basis": "catalog.profiles.riposte.trigger"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.saber_strike.cost.main"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.saber_strike.requires.weapon_kind"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.saber_strike.requires.ignited"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.saber_strike.requires.reach_ft"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.saber_strike.requires.target"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.saber_strike_2h.cost.main"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.saber_strike_2h.requires.weapon_kind"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "requires",
+   "to": "state:ignited=true",
+   "basis": "catalog.profiles.saber_strike_2h.requires.ignited"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.saber_strike_2h.requires.reach_ft"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.saber_strike_2h.requires.target"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "requires",
+   "to": "state:offhand_free=true",
+   "basis": "catalog.profiles.saber_strike_2h.requires.offhand_free"
+  },
+  {
+   "from": "sentinel_balance",
+   "rel": "consumes",
+   "to": "slot:reaction",
+   "basis": "catalog.profiles.sentinel_balance.cost.reaction"
+  },
+  {
+   "from": "event:failed_dex_or_cha_save",
+   "rel": "triggers",
+   "to": "sentinel_balance",
+   "basis": "catalog.profiles.sentinel_balance.trigger"
+  },
+  {
+   "from": "tactical_glance",
+   "rel": "consumes",
+   "to": "slot:secondary",
+   "basis": "catalog.profiles.tactical_glance.cost.secondary"
+  },
+  {
+   "from": "tactical_glance",
+   "rel": "requires",
+   "to": "state:target=\"self\"",
+   "basis": "catalog.profiles.tactical_glance.requires.target"
+  },
+  {
+   "from": "tactical_glance",
+   "rel": "requires",
+   "to": "state:secondary_action=true",
+   "basis": "catalog.profiles.tactical_glance.requires.secondary_action"
+  },
+  {
+   "from": "tactical_glance",
+   "rel": "conflicts_with",
+   "to": "cap:glance",
+   "basis": "catalog.profiles.tactical_glance.cap (1 per turn)"
+  },
+  {
+   "from": "taunt",
+   "rel": "consumes",
+   "to": "slot:bonus",
+   "basis": "catalog.profiles.taunt.cost.bonus"
+  },
+  {
+   "from": "taunt",
+   "rel": "requires",
+   "to": "state:range_ft=30",
+   "basis": "catalog.profiles.taunt.requires.range_ft"
+  },
+  {
+   "from": "taunt",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.taunt.requires.target"
+  },
+  {
+   "from": "taunt",
+   "rel": "requires",
+   "to": "state:visible=true",
+   "basis": "catalog.profiles.taunt.requires.visible"
+  },
+  {
+   "from": "taunt",
+   "rel": "requires",
+   "to": "state:understands=true",
+   "basis": "catalog.profiles.taunt.requires.understands"
+  },
+  {
+   "from": "toggle_blade",
+   "rel": "consumes",
+   "to": "slot:object",
+   "basis": "catalog.profiles.toggle_blade.cost.object"
+  },
+  {
+   "from": "toggle_blade",
+   "rel": "requires",
+   "to": "state:target=\"self\"",
+   "basis": "catalog.profiles.toggle_blade.requires.target"
+  },
+  {
+   "from": "toggle_blade",
+   "rel": "requires",
+   "to": "state:weapon_kind=\"lightsaber\"",
+   "basis": "catalog.profiles.toggle_blade.requires.weapon_kind"
+  },
+  {
+   "from": "toggle_blade",
+   "rel": "requires",
+   "to": "state:held=true",
+   "basis": "catalog.profiles.toggle_blade.requires.held"
+  },
+  {
+   "from": "unarmed_strike",
+   "rel": "consumes",
+   "to": "slot:main",
+   "basis": "catalog.profiles.unarmed_strike.cost.main"
+  },
+  {
+   "from": "unarmed_strike",
+   "rel": "requires",
+   "to": "state:reach_ft=5",
+   "basis": "catalog.profiles.unarmed_strike.requires.reach_ft"
+  },
+  {
+   "from": "unarmed_strike",
+   "rel": "requires",
+   "to": "state:target=\"enemy\"",
+   "basis": "catalog.profiles.unarmed_strike.requires.target"
+  },
+  {
+   "from": "feint",
+   "rel": "amplifies",
+   "to": "saber_strike",
+   "basis": "catalog.synergies.echani_flow_line basis feint.effect.on_success"
+  },
+  {
+   "from": "feint",
+   "rel": "amplifies",
+   "to": "saber_strike_2h",
+   "basis": "catalog.synergies.echani_flow_line basis feint.effect.on_success"
+  },
+  {
+   "from": "saber_strike",
+   "rel": "combines_with",
+   "to": "flow_strike",
+   "basis": "catalog.synergies.echani_flow_line sequence"
+  },
+  {
+   "from": "saber_strike_2h",
+   "rel": "combines_with",
+   "to": "flow_strike",
+   "basis": "catalog.synergies.echani_flow_line sequence"
+  },
+  {
+   "from": "feint",
+   "rel": "amplifies",
+   "to": "unarmed_strike",
+   "basis": "catalog.synergies.opening_strike basis feint.effect.on_success"
+  },
+  {
+   "from": "unarmed_strike",
+   "rel": "combines_with",
+   "to": "flow_strike",
+   "basis": "catalog.synergies.unarmed_flow sequence"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "combines_with",
+   "to": "saber_strike",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "combines_with",
+   "to": "saber_strike_2h",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "combines_with",
+   "to": "unarmed_strike",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "combines_with",
+   "to": "flow_strike",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight",
+   "rel": "combines_with",
+   "to": "blaster_shot",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "combines_with",
+   "to": "saber_strike",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "combines_with",
+   "to": "saber_strike_2h",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "combines_with",
+   "to": "unarmed_strike",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "combines_with",
+   "to": "flow_strike",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "battle_insight_bonus",
+   "rel": "combines_with",
+   "to": "blaster_shot",
+   "basis": "catalog.synergies.read_and_strike sequence"
+  },
+  {
+   "from": "feint",
+   "rel": "conflicts_with",
+   "to": "battle_insight",
+   "basis": "engine.comboJudge: advantage does not stack"
+  },
+  {
+   "from": "feint",
+   "rel": "conflicts_with",
+   "to": "battle_insight_bonus",
+   "basis": "engine.comboJudge: advantage does not stack"
+  }
+ ],
+ "unsupported_effects": [
+  {
+   "profile": "blade_bind",
+   "produces": "disarmed",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  },
+  {
+   "profile": "calm_beast",
+   "produces": "wary",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  },
+  {
+   "profile": "controlled_takedown",
+   "produces": "disarmed_prone",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  },
+  {
+   "profile": "escape_grapple",
+   "produces": "escaped",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  },
+  {
+   "profile": "grapple",
+   "produces": "grappled",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  },
+  {
+   "profile": "npc_bind",
+   "produces": "disarmed",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  },
+  {
+   "profile": "taunt",
+   "produces": "taunted",
+   "reason": "no structured consumer: what it changes is described in prose only (no amplifies/suppresses edge inferred)"
+  }
+ ],
+ "synergies": [
+  {
+   "id": "echani_flow_line",
+   "name": "Echani Flow Line",
+   "sequence": [
+    {
+     "pid": "feint",
+     "slot": "secondary"
+    },
+    {
+     "pid": [
+      "saber_strike",
+      "saber_strike_2h"
+     ],
+     "slot": "main",
+     "main_hand": "lightsaber:lit"
+    },
+    {
+     "pid": "flow_strike",
+     "slot": "bonus"
+    }
+   ],
+   "conditional": "The advantage exists only if the feint wins its contest. Flow Strike is unlocked by the strike being made, hit or miss, and rolls normally."
+  },
+  {
+   "id": "opening_cut",
+   "name": "Opening Cut",
+   "sequence": [
+    {
+     "pid": "feint",
+     "slot": "secondary"
+    },
+    {
+     "pid": [
+      "saber_strike",
+      "saber_strike_2h"
+     ],
+     "slot": "main",
+     "main_hand": "lightsaber:lit"
+    }
+   ],
+   "conditional": "Only if the feint wins its contest."
+  },
+  {
+   "id": "opening_strike",
+   "name": "Opening Strike",
+   "sequence": [
+    {
+     "pid": "feint",
+     "slot": "secondary"
+    },
+    {
+     "pid": "unarmed_strike",
+     "slot": "main"
+    }
+   ],
+   "conditional": "Only if the feint wins its contest."
+  },
+  {
+   "id": "blade_and_body",
+   "name": "Blade and Body",
+   "sequence": [
+    {
+     "pid": [
+      "saber_strike",
+      "saber_strike_2h"
+     ],
+     "slot": "main",
+     "main_hand": "lightsaber:lit"
+    },
+    {
+     "pid": "flow_strike",
+     "slot": "bonus"
+    }
+   ],
+   "conditional": "Two separate attack rolls; neither guarantees the other. Needs the lit blade in hand."
+  },
+  {
+   "id": "unarmed_flow",
+   "name": "Unarmed Flow",
+   "sequence": [
+    {
+     "pid": "unarmed_strike",
+     "slot": "main"
+    },
+    {
+     "pid": "flow_strike",
+     "slot": "bonus"
+    }
+   ],
+   "conditional": "Two separate attack rolls. A descriptive name only; Soul may propose a better one."
+  },
+  {
+   "id": "read_and_strike",
+   "name": "Read and Strike",
+   "sequence": [
+    {
+     "pid": [
+      "battle_insight",
+      "battle_insight_bonus"
+     ],
+     "slot": "main"
+    },
+    {
+     "pid": [
+      "saber_strike",
+      "saber_strike_2h",
+      "unarmed_strike",
+      "flow_strike",
+      "blaster_shot"
+     ],
+     "slot": "any"
+    }
+   ],
+   "conditional": "Automatic once Battle Insight resolves; the attack still rolls."
+  }
+ ]
+}
