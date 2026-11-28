@@ -1,0 +1,33 @@
+/* Genesis shared capability tokens and card (CC-010). No new palette: every colour aliases a token that already exists in the
+ * Datapad (head.html: --fg --panel --line --accent --good --amber --bad --dim) or the Atomic playtest (--text --panel2 --main
+ * --bonus --reaction --move --object --free --secondary). Whichever app loads this file, its own tokens win. */
+:root {
+  --cap-fg: var(--fg, var(--text, CanvasText));
+  --cap-bg: var(--panel, var(--panel2, Canvas));
+  --cap-line: var(--line, var(--line2, GrayText));
+  --cap-dim: var(--dim, var(--muted, GrayText));
+  --cap-main: var(--main, var(--accent, Highlight));
+  --cap-bonus: var(--bonus, var(--good, Highlight));
+  --cap-reaction: var(--reaction, var(--amber, Highlight));
+  --cap-movement: var(--move, var(--accent, Highlight));
+  --cap-object: var(--object, var(--dim, GrayText));
+  --cap-free: var(--free, var(--dim, GrayText));
+  --cap-secondary: var(--secondary, var(--dim, GrayText));
+  --cap-bad: var(--bad, #b00020);
+  --cap-tap: 44px;
+}
+.cap { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; min-height: var(--cap-tap); padding: 8px 10px; border: 1px solid var(--cap-line);
+  border-left: 4px solid var(--cap-slot, var(--cap-line)); border-radius: 8px; background: var(--cap-bg); color: var(--cap-fg); text-align: start; font: inherit; }
+button.cap { cursor: pointer; }
+button.cap:focus-visible { outline: 3px solid var(--cap-main); outline-offset: 2px; }
+.cap--main { --cap-slot: var(--cap-main); } .cap--bonus { --cap-slot: var(--cap-bonus); } .cap--reaction { --cap-slot: var(--cap-reaction); }
+.cap--movement { --cap-slot: var(--cap-movement); } .cap--object { --cap-slot: var(--cap-object); } .cap--free, .cap--speech { --cap-slot: var(--cap-free); }
+.cap--secondary { --cap-slot: var(--cap-secondary); }
+.cap__title { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.cap__slot { font-size: .75em; letter-spacing: .06em; text-transform: uppercase; color: var(--cap-dim); }
+.cap__cost, .cap__why { grid-column: 1 / -1; font-size: .85em; color: var(--cap-dim); }
+.cap--provisional .cap__cost { border: 1px dashed var(--cap-slot); border-radius: 99px; padding: 0 6px; justify-self: start; }
+.cap--conditional { border-style: dashed; }
+.cap--locked { opacity: .72; }
+.cap--locked .cap__why::before { content: "🔒 "; }
+@media (prefers-reduced-motion: no-preference) { button.cap { transition: transform .08s; } button.cap:active { transform: scale(.98); } }
