@@ -574,6 +574,7 @@
     if (kinds.other) info.push({ code: "UNMAPPED", message: "Part of this could not be matched to a listed option. The GM will interpret it and check it against these same rules before any roll." });
 
     var used = { action: Math.min(actionCount, 9), bonus_action: bonus.length, movement_ft: feet, object_interaction: Math.min(costlyObjs.length, Math.max(1, b.object_interaction == null ? 1 : b.object_interaction)), reaction: reservesReaction ? 1 : 0 };
+    if (combat && customs.length) used.provisional_action = customs.length;   // CC-010: part of used.action, held for custom steps until the GM rules their cost (owner D2)
     return { errors: errors, warnings: warnings, info: info, used: used, trace: trace, halts: halts, speechAction: speechAction };
   }
 

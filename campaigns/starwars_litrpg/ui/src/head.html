@@ -113,6 +113,12 @@ details p { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 /* turn composer */
 .budget { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+/* CC-010: the remaining budget stays in view while the plan is scrolled; provisional (GM-ruled) cost is visibly distinct */
+.composer .budget { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--panel); padding-block: 6px; }
+.pill.provisional { border-style: dashed; }
+#w_note.note-area { margin-top: 10px; min-height: 60px; }
+/* CC-010: checkbox rows are full-height touch targets */
+label.note:has(> input[type=checkbox]), label.tap-row { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pill.used { opacity: .55; text-decoration: line-through; }
 fieldset.grp { border: 1px solid var(--line); border-radius: 3px; margin: 10px 0 0; padding: 4px 8px 6px; min-width: 0; }
 fieldset.grp legend { font: 500 10px var(--f-data); letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding: 0 4px; }

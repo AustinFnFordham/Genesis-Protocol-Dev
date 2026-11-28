@@ -232,9 +232,11 @@
     function cap(k, fallback) { return b[k] == null ? fallback : b[k]; }
     function slot(name, k, fallback) { var total = cap(k, fallback), planned = u[k] || 0;
       return p(name, planned >= total, Math.max(0, total - planned) + " remaining" + (planned ? " · " + planned + " planned" : "")); }
-    return '<div class="budget">' + slot("Action", "action", 1) +
+    return '<div class="budget" id="liveBudget">' + slot("Action", "action", 1) +
       p("Movement", u.movement_ft > 0, Math.max(0, cap("movement_ft", c.speed_ft || 0) - u.movement_ft) + "/" + cap("movement_ft", c.speed_ft || 0) + " ft remaining") +
-      slot("Bonus", "bonus_action", 1) + slot("Reaction", "reaction", 1) + slot("Object", "object_interaction", 1) + "</div>";
+      slot("Bonus", "bonus_action", 1) + slot("Reaction", "reaction", 1) + slot("Object", "object_interaction", 1) +
+      (ui.note && String(ui.note).trim() && !c.reaction_prompt ? '<span class="pill provisional" id="notePending">Your note: the GM rules its cost (it may use your action)</span>' : "") +
+      (u.provisional_action ? '<span class="pill provisional" title="Held for your custom step until the GM rules its cost; an unused action comes back.">Provisional: ' + u.provisional_action + " action held for the GM's ruling</span>" : "") + "</div>";
   }
   function checkPanel(r) {
     var cls = r.legal ? (r.needs_confirmation ? "warn" : "") : "bad";
@@ -528,7 +530,7 @@
           (c.reactions || []).filter(function (o) { return (rp.options || []).indexOf(o.id) >= 0; }).map(function (o) { return radio("reactnow", o.id, s.reactions[0] === o.id, o.label, o.detail || ""); }).join("") +
           radio("reactnow", "__none", !!s.declineReaction, "Do not react") + "</fieldset>";
       } else if ((c.reactions || []).length || tb4) h += '<fieldset class="grp"><legend>Reactions (if triggered)</legend>' + (c.reactions || []).map(function (o) { return check("reactions", o.id, s.reactions.indexOf(o.id) >= 0, o.label, "if " + o.trigger); }).join("") + tbx("reaction") + "</fieldset>";
-      if (!c.reaction_prompt) h += '<textarea id="w_note" placeholder="Anything else Aero does (optional). The GM checks it against the same rules." style="margin-top:10px;min-height:60px">' + esc(ui.note) + "</textarea>";
+      if (!c.reaction_prompt) h += '<textarea id="w_note" class="note-area" placeholder="Anything else Aero does (optional). The GM checks it against the same rules.">' + esc(ui.note) + "</textarea>";
     }
     if (ui.mode === "build" && !scene && TB4on() && !c.reaction_prompt) h += "</details>";
     if (c.mode === "combat" && !c.reaction_prompt) h += '<fieldset class="grp"><legend>Turn</legend><label class="opt"><input type="checkbox" id="endTurn"' + (ui.sel.endTurn ? " checked" : "") +
@@ -552,11 +554,13 @@
     Object.keys(stat).forEach(function (k) { if (stat[k].status === "fix") n++; });
     return n;
   }
+  // CC-010: in combat the button says whether this submission ends the turn (the contract's own ends_turn verdict).
+  function submitLabel(r) { return !r || !r.legal || r.crashed ? "Submit turn" : r.ends_turn ? "Submit and end turn" : "Submit plan · turn continues"; }
   function submitBar(r, stat, busy) {
     var n = fixCount(r, stat), ok = canSubmitNow(r, busy) && !phase;
     var scene = sceneMode(ctxOf(view)) && ui.mode !== "write";
     return (n ? '<button class="btn" id="jumpFix">' + n + " to fix ↑</button>" : "") + (scene ? '<a class="btn only-phone" href="#palette" id="jumpAdd">+ Add</a>' : "") +
-      '<button class="btn primary" id="submitTurn"' + (ok ? "" : " disabled") + ">" + (phase === "validating" ? "Submitting…" : sceneMode(ctxOf(view)) ? "Submit plan" : "Submit turn") + "</button>" +
+      '<button class="btn primary" id="submitTurn"' + (ok ? "" : " disabled") + ">" + (phase === "validating" ? "Submitting…" : sceneMode(ctxOf(view)) ? "Submit plan" : submitLabel(r)) + "</button>" +
       '<button class="btn" id="clearTurn"' + (busy ? " disabled" : "") + '>Clear</button><span class="note" id="msg"></span>';
   }
   function resolutionSettings(v) {
@@ -677,7 +681,7 @@
         return '<option value="' + esc(step.id) + '">' + esc(step.label) + '</option>';
       }).join("") + '</select></label>' : '<label>Disputed action <input id="contestStep" placeholder="Describe the action in this legacy declaration"></label>') +
       '<label>What needs review <textarea id="contestText"></textarea></label>' +
-      '<label><input id="reviewBeforeRoll" type="checkbox"> Request plan review before the next roll</label>' +
+      '<label class="tap-row"><input id="reviewBeforeRoll" type="checkbox"> Request plan review before the next roll</label>' +
       '<button class="btn" id="sendContest" data-declaration="' + esc(declaration.event_id) + '">Request adjudication</button>' +
       '<div class="note" id="contestStatus">A review preserves your declaration and recorded dice.</div></details>';
   }
@@ -1002,6 +1006,7 @@
     var ra = $("readAs"); if (ra) ra.textContent = "Read as: " + (r.preview.map(function (p) { return p.text; }).join(" → ") || "nothing matched yet");
     var rs = $("readAsSteps"); if (rs) rs.innerHTML = readAsInner(c, r, stat);
     var bar = $("submitBar"); if (bar) bar.innerHTML = submitBar(r, stat, busy);
+    var lb = $("liveBudget"); if (lb && c.mode === "combat") lb.outerHTML = budget(c, r);   // CC-010: costs and provisional chips follow every keystroke
     bindLive();
   }
   function autoGrow(el) {

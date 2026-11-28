@@ -85,12 +85,14 @@
       return { id: a.id, slot: a.slot,
                intention: { text: a.intent ? a.intent.text : null, speech: a.speech ? a.speech.text : null, flair: a.flair || null, capability: a.capability ? a.capability.option : null, target: a.target || null },
                authorization: { verdict: auth, messages: gate.map(function (e) { return e.message; }).concat(s ? s.messages : []),
-                                cost_known: !(a.slot === "free" || (!a.capability && a.slot !== "speech")), speech_effect: a.slot === "speech" ? "words only; any effect on others is adjudicated" : undefined },
+                                cost_known: !(a.slot === "free" || (!a.capability && a.slot !== "speech")), speech_effect: a.slot === "speech" ? "words only; any effect on others is adjudicated" : undefined,
+                                // owner D2 (2026-11-28): a combat custom step reserves the Main action provisionally; the GM's ruling commits the real cost and returns an unused action
+                                cost: a.slot === "free" && ctx.mode === "combat" ? { slot: "main", status: "provisional", note: "reserved until the GM rules its cost" } : undefined },
                outcome: null };   // filled only from committed events by the GM/Atomic, never here
     });
     var legal = errors.length === 0 && v.legal;
     return { schema: SCHEMA, legal: legal, submittable: legal, errors: errors.concat(v.errors.map(function (e) { return err(e.code, e.message, e.step_id); })),
-             warnings: warnings.concat(v.warnings), info: v.info, used: v.used, ends_turn: legal && v.ends_turn, partial_ok: true, layers: layers, declaration: decl, contract: v };
+             warnings: warnings.concat(v.warnings), info: v.info, used: v.used, ends_turn: legal && plan.end_turn === true, contract_would_end_turn: legal && v.ends_turn, partial_ok: true, /* owner D7: only an explicit End Turn ends it */ layers: layers, declaration: decl, contract: v };
   }
   // the narrative channel: speech and description are always offered, whatever the budget (their mechanical effects are not)
   function narrativeAvailable() { return true; }
