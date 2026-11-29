@@ -248,11 +248,15 @@
     steps.forEach(function (s) {
       var pre = s.condition && s.condition.text ? "Only if " + s.condition.text.replace(/^\s*(only\s+)?if\s+/i, "") + ": " : "";
       if (s.type === "speech" && s.text) out.push({ step: "speech", id: s.id, text: pre + "Say: “" + s.text + "”" + (speechAction ? " (extended, uses your action)" : " (free)") });
-      else if (s.type === "object") { var o = byId(ctx.objects, s.option); if (o) { var costly = objCostly(ctx, s.option), other = o.by && o.by !== ctx.actor; out.push({ step: "object", id: s.id, text: pre + o.label + (combat ? (other ? " (theirs to do, no cost to you)" : !costly ? " (no action)" : state.objSeen < objBudget(ctx) ? " (free object interaction)" : " (uses your action)") : "") }); if (costly) state.objSeen++; } }
+      else if (s.type === "object") { var o = byId(ctx.objects, s.option); if (o) { var costly = objCostly(ctx, s.option), other = o.by && o.by !== ctx.actor; out.push({ step: "object", id: s.id, text: pre + o.label + (combat ? (other ? " (theirs to do, no cost to you)" : !costly ? " (no action)" : state.objSeen < objBudget(ctx) ? " (free object interaction)" : rulesOf(ctx).extra_object_interaction === "action" ? " (uses your action)" : " (no object interaction left)") : "") }); if (costly) state.objSeen++; } }
       else if (s.type === "move") { var m = byId(ctx.movement, s.option); if (m) out.push({ step: "movement", id: s.id, text: pre + m.label + (m.feet && !/\d\s*(ft|m)\b/.test(m.label) ? " (~" + m.feet + " ft)" : "") }); }
       else if (s.type === "action") { var a = byId(opts, s.option); if (a) out.push({ step: "action", id: s.id, text: pre + a.label + (s.target ? " → " + names(ctx, [s.target])[0] : "") + (s.trigger ? " (trigger: " + s.trigger + ")" : "") }); }
       else if (s.type === "bonus_action") { var x = byId(opts, s.option); if (x) out.push({ step: "bonus_action", id: s.id, text: pre + x.label }); }
-      else if (s.type === "free" && s.text) out.push({ step: "free", id: s.id, text: pre + (s.kind === "custom" || s.custom ? "Try: " : "Also: ") + s.text });
+      else if (s.type === "free" && s.text) {
+        // CC-009: a combat custom step is billed as an action by validateLinear (§2 "customs"); say so, as object steps do.
+        var billed = combat && (s.kind === "custom" || s.method || (s.uses || []).length);
+        out.push({ step: "free", id: s.id, text: pre + (s.kind === "custom" || s.custom ? "Try: " : "Also: ") + s.text + (billed ? " (the GM rules its cost; it counts as your action until then)" : "") });
+      }
       else if (s.type === "branch") {
         (s.cases || []).forEach(function (c, k) {
           var inner = previewSteps(c.steps || [], ctx, combat, speechAction, state).map(function (p) { return p.text; });
@@ -302,13 +306,23 @@
     if (speechAction) actLabels.push("an extended social action");
     var customs = steps.filter(function (s) { return s.type === "free" && (s.kind === "custom" || s.method || (s.uses || []).length); });
     if (combat && customs.length) { actionCount += customs.length; customs.forEach(function () { actLabels.push("a custom action"); }); }
+    // CC-010.1 (owner D2, sandbox feature "provisional_reservation"): unmapped combat text holds one Main Action provisionally.
+    // A reservation is not an expenditure: reconcileReservation() swaps it for the GM's ruled cost. Live contexts (no flag) are unchanged.
+    var provisional = combat ? customs.length : 0, unmappedText = (decl.unmapped || []).filter(function (t) { return String(t || "").trim(); });
+    if (combat && unmappedText.length && (ctx.contract_features || []).indexOf("provisional_reservation") >= 0) {
+      if (actionCount < (b.action == null ? 1 : b.action)) { actionCount += 1; provisional += 1; actLabels.push("your note (held for the GM's ruling)"); }
+      else info.push({ code: "NO_RESERVATION", message: "No Main Action is left to hold for your note. The GM rules whether it can happen with what you have left; nothing is spent for it until then." });
+    }
 
     // 3. action economy (combat only)
     var costlyObjs = objs.filter(function (id) { return objCostly(ctx, id); });
     var extraObjects = Math.max(0, costlyObjs.length - (b.object_interaction == null ? 1 : b.object_interaction));
     var askedOf = {}; objs.forEach(function (id) { var o = byId(ctx.objects, id); if (o && o.by && o.by !== ctx.actor) askedOf[o.by] = 1; });
     Object.keys(askedOf).forEach(function (who) { info.push({ code: "NPC_COOPERATION", message: "Part of this is " + ((byId(ctx.visible || [], who) || {}).short || who) + "'s to do, not Aero's. It costs Aero nothing; whether they do it is theirs to decide, and the GM resolves it from what they know and want." }); });
-    if (extraObjects && combat) { actionCount += extraObjects; actLabels.push("a second object interaction"); }
+    if (extraObjects && combat) {   // CC-011: only when the active ruleset authorizes Action-for-Object (rulesOf)
+      if (rulesOf(ctx).extra_object_interaction === "action") { actionCount += extraObjects; actLabels.push("a second object interaction"); }
+      else err("OBJECT_INTERACTION_SPENT", "Your object interaction is used, and this ruleset does not let the action stand in for another one.", { step: steps.length });
+    }
     var stepCount = steps.filter(function (s) { return s.type !== "speech"; }).length;
     if (!combat && stepCount > 1) info.push({ code: "SEQUENCE", message: "Outside combat these happen one after another, in this order; the GM resolves the time they take and stops if something needs your decision." });
     if (combat && actionCount > (b.action == null ? 1 : b.action))
@@ -570,6 +584,7 @@
     if (kinds.other) info.push({ code: "UNMAPPED", message: "Part of this could not be matched to a listed option. The GM will interpret it and check it against these same rules before any roll." });
 
     var used = { action: Math.min(actionCount, 9), bonus_action: bonus.length, movement_ft: feet, object_interaction: Math.min(costlyObjs.length, Math.max(1, b.object_interaction == null ? 1 : b.object_interaction)), reaction: reservesReaction ? 1 : 0 };
+    if (provisional) { used.provisional_action = provisional; used.reserved = { action: provisional }; }   // part of used.action: held, not spent (owner D2)
     return { errors: errors, warnings: warnings, info: info, used: used, trace: trace, halts: halts, speechAction: speechAction };
   }
 
@@ -599,7 +614,27 @@
 
   /* Equipment interactions are derived from ctx.equipment (the record), so the palette always offers taking an item
      out, putting it away or setting it down, without the GM listing each one. Objects the GM published for an item win. */
+  /* Core combat actions are always available in combat, whatever the GM listed (encounter ruling 2026-11-15,
+     creator/ENCOUNTER_RULING.md §6). The list stays open: anything else may still be written freely. A context can
+     opt out with core_actions: false; an option the GM published under the same id wins. */
+  var CORE_ACTIONS = [
+    { id: "dash", slot: "action", label: "Dash", detail: "your action; doubles how far you can move this turn", doubles_movement: true, aliases: ["dash", "run", "sprint"] },
+    { id: "disengage", slot: "action", label: "Disengage", detail: "your action; your movement this turn provokes no opportunity attacks", suppresses_opportunity_attacks: true, aliases: ["disengage", "withdraw carefully"] },
+    { id: "dodge", slot: "action", label: "Dodge", detail: "your action; until your next turn attacks you can see coming are harder to land", aliases: ["dodge", "defend"] },
+    { id: "help", slot: "action", label: "Help", detail: "your action; aid one creature's next check, or its next attack against a foe within 5 ft of you", needs_target: true, aliases: ["help", "assist", "aid"] },
+    { id: "ready", slot: "action", label: "Ready an action", detail: "your action now; name the trigger and what you do; it then takes your reaction when the trigger happens", needs_trigger: true, uses_reaction_when_triggered: true, aliases: ["ready", "hold my action", "wait for"] },
+    { id: "search", slot: "action", label: "Search", detail: "your action; a deliberate, focused search or listen (a check). What is plainly there to see or hear costs nothing.", aliases: ["search", "search for"] },
+    { id: "hide", slot: "action", label: "Hide", detail: "your action; needs something to hide behind or in", aliases: ["hide", "take cover and hide"] }
+  ];
+  function withCore(ctx) {
+    if (!ctx || ctx.mode !== "combat" || ctx.core_actions === false || ctx.__core) return ctx;
+    var c = clone(ctx); c.__core = true; c.options = (c.options || []).slice();
+    CORE_ACTIONS.forEach(function (o) { if (!byId(c.options, o.id)) { var x = clone(o); x.generated = true; x.core = true; c.options.push(x); } });
+    return c;
+  }
+
   function withEquipment(ctx) {
+    ctx = withCore(ctx);
     if (!ctx || !Array.isArray(ctx.equipment) || ctx.__eq) return ctx;
     var c = clone(ctx); c.__eq = true; c.objects = (c.objects || []).slice();
     var covered = {}; c.objects.forEach(function (o) { [o.item, o.frees_item, o.equipment].forEach(function (x) { if (x) covered[x] = 1; }); });
@@ -614,7 +649,7 @@
     });
     return c;
   }
-  function validate(declIn, ctx) {
+  function validate(declIn, ctx, checkingAlternative) {
     ctx = withEquipment(ctx);
     var decl = normalize(declIn, ctx), combat = ctx.mode === "combat";
     var ps = paths(decl.steps), errors = [], warnings = [], info = [], trace = {}, used = null, speechAction = false;
@@ -664,10 +699,23 @@
     if (mv && mv.id === "hold" && !decl.steps.some(function (s) { return s.type === "move"; }) && decl.steps.length) preview.push({ step: "movement", text: mv.label });
     (decl.reactions || []).forEach(function (r) { var x = byId(ctx.reactions, r); if (x) preview.push({ step: "reaction", text: (ctx.reaction_prompt ? "Now: " : "If " + x.trigger + ": ") + x.label }); });
     if (ctx.reaction_prompt && decl.reaction_decline) preview.push({ step: "reaction", text: "Do not react" });
+    // A submission is not the end of a turn (ENCOUNTER_RULING.md §5). In combat the turn ends when the player says so
+    // or when nothing is left to spend; otherwise the GM resolves these steps and the same turn continues.
+    var endsTurn = false, left = [];
+    if (combat && !ctx.reaction_prompt) {
+      var bb = ctx.budget || {};
+      if ((bb.action == null ? 1 : bb.action) - used.action > 0) left.push("action");
+      if ((bb.bonus_action == null ? 1 : bb.bonus_action) - used.bonus_action > 0 && (ctx.options || []).some(function (o) { return o.slot === "bonus_action"; })) left.push("bonus action");
+      var mvLeft = (bb.movement_ft == null ? (ctx.speed_ft || 0) : bb.movement_ft) - used.movement_ft; if (mvLeft > 0) left.push(mvLeft + " ft of movement");
+      if ((bb.object_interaction == null ? 1 : bb.object_interaction) - used.object_interaction > 0) left.push("object interaction");
+      endsTurn = decl.end_turn === true || /\bend(s|ing)? (my |the |his |your |aero's )?turn\b/i.test(String(decl.freeform || "") + " " + (decl.unmapped || []).join(" ")) || !left.length;
+      info.push(endsTurn ? { code: "TURN_ENDS", message: "This ends " + (ctx.actor_name || "Aero") + "'s turn." + (left.length ? " Unspent: " + left.join(", ") + "." : "") }
+                         : { code: "TURN_CONTINUES", message: "Your turn continues after this. Left: " + left.join(", ") + ". Say “end my turn” when you are done." });
+    }
     var confirm = warnings.filter(function (w) { return !w.advisory; });
-    var alternatives = errors.some(function (e) { return e.code === "ACTION_CONFLICT"; }) ? alternativesFor(decl, ctx) : [];
+    var alternatives = !checkingAlternative && errors.some(function (e) { return e.code === "ACTION_CONFLICT"; }) ? alternativesFor(decl, ctx) : [];
     return { contract: VERSION, legal: errors.length === 0, needs_confirmation: errors.length === 0 && confirm.length > 0,
-             errors: errors, warnings: warnings, info: info, preview: preview, used: used, alternatives: alternatives,
+             errors: errors, warnings: warnings, info: info, preview: preview, used: used, alternatives: alternatives, ends_turn: endsTurn,
              steps: decl.steps, halts: halts, trace: decl.steps.length ? flat(decl.steps).map(function (s) { return trace[s.id]; }).filter(Boolean) : [], paths: ps.length };
   }
 
@@ -843,13 +891,13 @@
     decl.actions.forEach(function (a) {
       var d = clone(decl); d.actions = [a]; d.source = "composer";
       if (d.objects.length > 1) d.objects = d.objects.slice(0, 1);
-      var v = validate(d, ctx);
+      var v = validate(d, ctx, true);
       if (v.legal) out.push({ label: describe(d, ctx), declaration: d, warnings: v.warnings.map(function (w) { return w.message; }) });
     });
     if (decl.movement && byId(ctx.options, "disengage")) {
       var d2 = clone(decl); delete d2.steps; d2.actions = [{ option: "disengage", target: null, trigger: null }]; d2.source = "composer";
       if (d2.objects.length > 1) d2.objects = d2.objects.slice(0, 1);
-      if (validate(d2, ctx).legal) out.push({ label: describe(d2, ctx), declaration: d2, warnings: [] });
+      if (validate(d2, ctx, true).legal) out.push({ label: describe(d2, ctx), declaration: d2, warnings: [] });
     }
     return out.slice(0, 4);
   }
@@ -860,7 +908,132 @@
     return v.warnings.map(function (w) { return w.message; }).join(" ");
   }
 
-  return { VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
+  // ---------------- CC-010.1: preflight verdict, reservation reconciliation, compound evidence ----------------
+  // CC-011: the active ruleset's action-economy conversions, from one place. Default = the live campaign ruling.
+  var DEFAULT_RULES = { extra_object_interaction: "action", basis: "ACTION_ECONOMY_RULING §1 (2026-11-13): a second object interaction in the same turn takes the action" };
+  function rulesOf(ctx) {
+    var r = (ctx && ctx.ruleset) || {};
+    if (r.extra_object_interaction === "none") return { extra_object_interaction: "none", basis: r.basis || (r.id ? r.id : "active ruleset") + ": no Action-for-Object conversion" };
+    return DEFAULT_RULES;
+  }
+  // CC-010.2 ruling 6: only a server-authored manifest can declare a fixture limited. A client-side flag is ignored.
+  var MANIFEST_SCHEMA = "genesis-capability-manifest/0.1";
+  function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ("0000000" + (h >>> 0).toString(16)).slice(-8); }
+  function manifestDigest(m) { return fnv(JSON.stringify([m.fixture_id, !!m.limited, m.supported || {}])); }
+  // Build on the server from the published context, never from submitted capability claims.
+  function buildManifest(ctx, fixtureId) {
+    var supported = {};
+    ["options", "objects", "movement", "reactions"].forEach(function (key) {
+      supported[key] = Array.from(new Set((ctx[key] || []).map(function (x) { return x.id; }).filter(Boolean))).sort();
+    });
+    var manifest = { schema: MANIFEST_SCHEMA, version: "1", fixture_id: fixtureId, limited: false, authored_by: "server",
+      generated_from: { context_id: ctx.context_id, mode: modeOf(ctx) },
+      fixture: { meaning: "Custom intentions remain eligible for GM adjudication." },
+      rules: rulesOf(ctx), supported: supported };
+    manifest.digest = manifestDigest(manifest);
+    return manifest;
+  }
+  function manifestOf(ctx) {
+    var m = ctx && ctx.capability_manifest;
+    if (!m || m.schema !== MANIFEST_SCHEMA || m.authored_by !== "server" || m.digest !== manifestDigest(m)) return null;
+    return m;
+  }
+  function manifestSupports(m, id) { if (!m || !id) return false; var s = m.supported || {}; return Object.keys(s).some(function (k) { return (s[k] || []).indexOf(id) >= 0; }); }
+  // Modes are published by the encounter controller; the browser never infers combat from narration.
+  function modeOf(ctx) { return ctx && ctx.mode === "combat" ? "combat" : "scene"; }
+  // Mode transition: carry unexecuted intentions, revalidate them under the new mode, never charge retroactively, never auto-run.
+  function transition(prevCtx, nextCtx, pending) {
+    var from = modeOf(prevCtx), to = modeOf(nextCtx), carried = (pending || []).map(function (st) {
+      var probe = { actor: nextCtx.actor, source: "composer", freeform: "", speech: null, actions: [], bonus_actions: [], movement: null, objects: [], reactions: [], unmapped: [], steps: [Object.assign({}, st, { pending: false })] };
+      var v; try { v = validate(probe, nextCtx); } catch (e) { v = { legal: false, errors: [{ code: "CHECK_FAILED", message: String(e && e.message || e) }] }; }
+      return { step: st, status: v.legal ? "needs_reauthorization" : "invalid_in_mode", reasons: (v.errors || []).map(function (e) { return e.code; }) };
+    });
+    return { from: from, to: to, changed: from !== to, carried: carried, executed: [], charged: {}, note: from !== to ? "Mode changed by the encounter controller: nothing carried over runs until you authorize it again." : null };
+  }
+  // Ruling 1: a reservation exists only while its action is actively being adjudicated against the context it was made for.
+  var ACTIVE = ["submitted", "processing", "adjudicating", "needs_plan_approval"];
+  function reservationState(reservation, action, ctx) {
+    if (!reservation || !reservation.action) return { held: false, why: "none" };
+    if (!action || ACTIVE.indexOf(action.status) < 0) return { held: false, why: action ? "abandoned:" + action.status : "abandoned" };
+    if (ctx && action.context_id && ctx.context_id && action.context_id !== ctx.context_id) return { held: false, why: "stale" };
+    return { held: true, why: "adjudicating" };
+  }
+  // Ruling 3: the GM supplies structured substeps; this is the commit (Atomic writes these events); projections read only committed events.
+  var SUB_STATUS = ["completed", "interrupted", "pending", "unattempted", "blocked", "cancelled", "skipped"];
+  function commitAdjudication(adj, nextSeq) {
+    if (!adj || !adj.action_id || !adj.step_id || !(adj.substeps || []).length) return { ok: false, code: "NO_SUBSTEPS" };
+    var bad = adj.substeps.filter(function (x) { return SUB_STATUS.indexOf(x.status) < 0 || !String(x.text || "").trim(); });
+    if (bad.length) return { ok: false, code: "BAD_SUBSTEP" };
+    var n = nextSeq, events = adj.substeps.map(function (x, i) { return { event_id: nextSeq == null ? undefined : "evt_" + ("0000" + (n++)).slice(-4), kind: "substep_resolved", actor: adj.actor || undefined,
+      details: { action_id: adj.action_id, step_id: adj.step_id, index: i, text: x.text, status: x.status, reason: x.reason || null } }; });
+    return { ok: true, events: events };
+  }
+  function substepsFromEvents(events, actionId) {
+    var out = {}; (events || []).filter(function (e) { return e.kind === "substep_resolved" && e.details && e.details.action_id === actionId; }).forEach(function (e) {
+      var d = e.details; (out[d.step_id] = out[d.step_id] || [])[d.index] = { text: d.text, status: d.status, reason: d.reason, event_id: e.event_id }; });
+    return out;
+  }
+  var FIXTURE_UNKNOWN = ["UNKNOWN_OPTION", "UNKNOWN_OBJECT", "UNKNOWN_MOVE", "UNKNOWN_REACTION", "UNKNOWN_ITEM"];
+  var GM_INFO = ["UNMAPPED", "CONDITIONAL", "UNLISTED_ITEM", "UNLISTED_POWER", "NPC_COOPERATION", "NO_RESERVATION"];
+  var PREFLIGHT = {
+    ready: { head: "Ready to submit", tone: "ok", submittable: true },
+    needs_gm: { head: "Can be submitted · the GM must rule on part of it", tone: "warn", submittable: true },
+    unsupported_fixture: { head: "Not available in this test fixture", tone: "warn", submittable: false },
+    illegal: { head: "Not allowed under the current rules", tone: "bad", submittable: false },
+    stale: { head: "Out of date · refresh before submitting", tone: "bad", submittable: false },
+    blocked: { head: "Blocked by an earlier step", tone: "bad", submittable: false },
+    unavailable: { head: "Live check unavailable", tone: "bad", submittable: false } };
+  // One of the five player-facing states. "Ready" is only claimed when nothing awaits the GM: a custom or unmatched part is
+  // structurally acceptable, never "legal", until the authority rules on it.
+  function preflight(r, ctx, opts) {
+    opts = opts || {}; ctx = ctx || {};
+    var codes = (r && r.errors || []).map(function (e) { return e.code; }), info = (r && r.info || []).map(function (i) { return i.code; });
+    var mf = manifestOf(ctx), limited = !!(mf && mf.limited), kind;
+    if (!r || r.crashed) kind = "unavailable";
+    else if (opts.stale || codes.indexOf("PENDING_STALE") >= 0) kind = "stale";
+    else if (codes.indexOf("PENDING_UNAUTHORIZED") >= 0 || codes.indexOf("NOT_CONTINUABLE") >= 0 || codes.indexOf("DEPENDENCY_ORDER") >= 0) kind = "blocked";
+    else if (limited && codes.length && codes.every(function (c) { return FIXTURE_UNKNOWN.indexOf(c) >= 0; }) && (r.errors || []).every(function (e) { return !manifestSupports(mf, e.ref || e.option || e.id); })) kind = "unsupported_fixture";
+    else if (codes.length) kind = "illegal";
+    else if ((r.used && r.used.provisional_action) || info.some(function (c) { return GM_INFO.indexOf(c) >= 0; }) || (r.trace || []).some(function (t) { return t.status === "gm"; })) kind = "needs_gm";
+    else kind = "ready";
+    var p = PREFLIGHT[kind];
+    return { kind: kind, head: p.head, tone: p.tone, submittable: p.submittable,
+             note: kind === "unsupported_fixture" ? ((mf && mf.note) || "This hosted test only includes some of Aero's options. That is a limit of the test, not a rules judgment.") : null,
+             manifest: mf ? { fixture_id: mf.fixture_id, limited: !!mf.limited } : null };
+  }
+  var COST_SLOTS = ["action", "bonus_action", "object_interaction", "movement_ft", "reaction"];
+  // Atomically replace a provisional Main reservation with the GM's ruled cost. `budget` is the authoritative remaining budget
+  // with the reservation NOT spent. Exactly one cost is charged; a second object interaction costs the action (ACTION_ECONOMY_RULING
+  // §1) instead of, never as well as, the object interaction. On any failure nothing changes.
+  function reconcileReservation(budget, reserved, ruling) {
+    var b = JSON.parse(JSON.stringify(budget || {})), cost = ruling && ruling.cost, amount = ruling && ruling.amount != null ? ruling.amount : 1;
+    if (!reserved || !reserved.action) return { ok: false, code: "NO_RESERVATION", budget: budget };
+    if (cost === "none") return ruling.basis ? { ok: true, budget: b, charged: {}, released: { action: reserved.action } } : { ok: false, code: "COST_WITHOUT_BASIS", budget: budget };
+    if (COST_SLOTS.indexOf(cost) < 0) return { ok: false, code: "UNKNOWN_COST", budget: budget };
+    if (!(ruling && ruling.basis)) return { ok: false, code: "COST_WITHOUT_BASIS", budget: budget };   // ruling 2: every charge cites the rule that authorizes it
+    var slot = cost;   // ruling 2: no automatic Action/Object substitution; a different resource needs its own ruling
+    var have = b[slot] == null ? (slot === "movement_ft" ? 0 : 1) : b[slot];
+    if (have < amount) return { ok: false, code: "RULED_COST_UNAVAILABLE", slot: slot, budget: budget };
+    b[slot] = have - amount; var charged = {}; charged[slot] = amount;
+    return { ok: true, budget: b, charged: charged, released: slot === "action" ? {} : { action: reserved.action } };
+  }
+  // Rows for one step from authoritative plan_progress evidence. Sub-steps appear only when the evidence lists them; a sub-step
+  // is "completed" only with the event that records it. Nothing is inferred from the step's text.
+  function compoundRows(step, progress, events) {
+    progress = progress || {}; events = events || [];
+    var has = function (id) { return events.some(function (e) { return e.event_id === id; }); };
+    var subs = progress.substeps && progress.substeps[step.id];
+    if (subs && subs.length) return subs.map(function (x) {
+      var st = x.status === "completed" && !(x.event_id && has(x.event_id)) ? "unverified" : x.status;
+      return { text: x.text, status: st, event_id: x.event_id || null, reason: x.reason || null };
+    });
+    var st = (progress.completed || []).indexOf(step.id) >= 0 ? "completed" : progress.interrupted_step === step.id ? "interrupted"
+      : ["paused", "unattempted", "blocked", "cancelled", "suspended", "skipped"].filter(function (k) { return (progress[k] || []).indexOf(step.id) >= 0; })[0] || "pending";
+    var row = { text: step.text, status: st, event_id: null, reason: st === "interrupted" ? progress.reason || null : null };
+    if (step.type === "speech" && st === "completed") { row.status = "said"; row.reply = !!(progress.replied && progress.replied[step.id]); }   // said ≠ resolved
+    return [row];
+  }
+  return { rulesOf: rulesOf, DEFAULT_RULES: DEFAULT_RULES, modeOf: modeOf, transition: transition, reservationState: reservationState, commitAdjudication: commitAdjudication, substepsFromEvents: substepsFromEvents, buildManifest: buildManifest, manifestOf: manifestOf, manifestDigest: manifestDigest, MANIFEST_SCHEMA: MANIFEST_SCHEMA, preflight: preflight, PREFLIGHT: PREFLIGHT, reconcileReservation: reconcileReservation, compoundRows: compoundRows, VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
            flat: flat, withEquipment: withEquipment, stepStatus: stepStatus, availability: availability, insertStep: insertStep, planProgress: planProgress, contextLint: contextLint, STOP_KINDS: STOP_KINDS, CONTINUABLE: CONTINUABLE };
 });
 
@@ -894,5 +1067,18 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     var pr = T.planProgress(dp, ctx, JSON.parse(fs.readFileSync(argv[3], "utf8")));
     process.stdout.write(JSON.stringify(pr, null, 1) + "\n");
     process.exit(pr.ok ? 0 : 3);
+  } else if (argv[0] === "contract") {  // CC-011: node turn_contract.js contract <fn> <ctx> <args.json|->  (pure contract functions for the processor)
+    var ca = JSON.parse(argv[3] === "-" || !argv[3] ? fs.readFileSync(0, "utf8") || "{}" : fs.readFileSync(argv[3], "utf8")), out;
+    if (argv[1] === "reconcile") out = T.reconcileReservation(ca.budget, ca.reserved, ca.ruling);
+    else if (argv[1] === "reservation_state") out = T.reservationState(ca.reservation, ca.action, ctx);
+    else if (argv[1] === "substeps") out = T.commitAdjudication(ca, null);
+    else if (argv[1] === "substep_groups") out = ca.map(function (group) { return T.commitAdjudication(group, null); });
+    else if (argv[1] === "transition") out = T.transition(ca.prev_ctx, ctx, ca.pending);
+    else if (argv[1] === "validate_reserve") { var vr = T.validate(ca.declaration, ctx); out = { legal: vr.legal, used: vr.used, info: vr.info, preflight: T.preflight(vr, ctx) }; }
+    else if (argv[1] === "manifest") out = T.buildManifest(ctx, ca.fixture_id);
+    else if (argv[1] === "manifest_digest") out = { digest: T.manifestDigest(ca) };
+    else if (argv[1] === "rules") out = T.rulesOf(ctx);
+    else { process.stderr.write("unknown contract function " + argv[1] + "\n"); process.exit(2); }
+    process.stdout.write(JSON.stringify(out) + "\n");
   } else { process.stderr.write("usage: parse <text> <ctx> | validate <decl|-> <ctx> | halt <decl|-> <ctx> <index> <reason> | availability <decl|-> <ctx> [where] | status <decl|-> <ctx> | progress <decl|-> <ctx> <outcome>\n"); process.exit(2); }
 }

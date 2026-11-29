@@ -49,6 +49,7 @@ import export_state     # noqa: E402
 import ledger           # noqa: E402
 import policy           # noqa: E402
 import npc_review       # noqa: E402
+import pilot_gameplay   # noqa: E402
 from store import Conflict, GitStore  # noqa: E402
 from git_errors import GitFailure  # noqa: E402
 
@@ -102,6 +103,7 @@ class Gateway:
         self.lease_ms = lease_ms
         self.clock = clock
         self.durable = durable
+        self.pilot_gameplay = False
         self.entry = {"id": campaign_id, "path": self.campaign, "dir": str(self.campaign)}
 
     # ------------------------------------------------------------------ helpers
@@ -215,11 +217,31 @@ class Gateway:
         state = self._public()
         documents = export_state.publish_set(state)
         item = self._in_flight()
-        return {"cursor": {"campaign_id": self.id, "revision": state["revision"], "ledger_head": state["ledger_head"],
+        payload = {"cursor": {"campaign_id": self.id, "revision": state["revision"], "ledger_head": state["ledger_head"],
                            "context_id": (state.get("turn_context") or {}).get("context_id")},
                 "state": documents["state"], "pages": sorted(documents["pages"]),
                 "in_flight": self.action_status(item[2]["action_id"]) if item else None,
                 "routing": self.routing()}
+        if self.pilot_gameplay:
+            payload["capability_manifest"] = pilot_gameplay.capabilities(self.id, state)
+        return payload
+
+    def player_preflight(self, action):
+        """Dry-run the declared plan at one exact public cursor, under the player route guard."""
+        state = self._public()
+        context = state.get("turn_context") or {}
+        cursor = {"campaign_id": self.id, "revision": state["revision"],
+                  "ledger_head": state["ledger_head"], "context_id": context.get("context_id")}
+        if (not context or action.get("campaign_id") != self.id
+                or action.get("based_on_revision") != cursor["revision"]
+                or action.get("ledger_head") != cursor["ledger_head"]
+                or action.get("context_id") != cursor["context_id"]):
+            raise Refused("STALE", "Refresh the scene before checking this plan", cursor=cursor)
+        declaration = action.get("declaration")
+        if (not isinstance(declaration, dict) or action.get("actor") != state["active_actor"]
+                or declaration.get("actor") != state["active_actor"]):
+            raise Refused("BAD_DECLARATION", "The active player character's declaration is required")
+        return {"cursor": cursor, "preflight": pilot_gameplay.preflight(state, declaration)}
 
     def page(self, name):
         documents = export_state.publish_set(self._public())
@@ -594,7 +616,7 @@ class Gateway:
         return {"roll_key": clean["roll_key"], "result": result, "replayed": False}
 
     # ------------------------------------------------------------------ commit and publish
-    def _validate_proposal(self, row, op, proposal, state):
+    def _validate_proposal(self, row, op, proposal, state, substeps=()):
         problems = []
         def bad(code, message):
             problems.append({"code": code, "message": message})
@@ -621,7 +643,7 @@ class Gateway:
             if not isinstance(event, dict) or not isinstance(event.get("kind"), str):
                 bad("BAD_EVENT", f"event {index} needs a kind")
                 continue
-            if event["kind"] in RESERVED_KINDS:
+            if event["kind"] in RESERVED_KINDS or (self.pilot_gameplay and event["kind"] in pilot_gameplay.GATEWAY_KINDS):
                 bad("RESERVED_KIND", f"event {index}: {event['kind']} is written by the gateway or the owner, not proposed")
             if event.get("visibility", "player") not in ("player", "gm_only"):
                 bad("BAD_EVENT", f"event {index}: visibility is player or gm_only")
@@ -641,7 +663,8 @@ class Gateway:
             if roll_key not in cited:
                 bad("ROLL_UNACCOUNTED", f"accepted roll {roll_key} is binding and must be cited by an event")
         public_text = json.dumps({"n": proposal.get("narration"), "c": context, "s": proposal.get("scene_state"),
-                                  "e": [e for e in events if isinstance(e, dict) and e.get("visibility", "player") == "player"]}, ensure_ascii=False)
+                                  "e": [e for e in events if isinstance(e, dict) and e.get("visibility", "player") == "player"],
+                                  "substeps": substeps}, ensure_ascii=False)
         hidden = [e for e in ledger.load_all(self.campaign) if e["visibility"] == "gm_only"]
         if brief.player_leaks(public_text, hidden):
             bad("PRIVATE_LEAK", "player-visible text repeats GM-only records")
@@ -684,7 +707,19 @@ class Gateway:
             if not op["tables"]:
                 raise Refused("TABLES_FIRST", "fix the tables (even with no dice) before committing")
             state = self._public()
-            problems = self._validate_proposal(row, op, proposal, state)
+            substeps = []
+            if isinstance(proposal, dict) and "substeps" in proposal:
+                if not self.pilot_gameplay:
+                    raise Refused("UNSUPPORTED_SUBSTEPS", "Structured substeps are enabled only for the hosted pilot")
+                try:
+                    substeps = pilot_gameplay.substep_events(
+                        row, state, proposal["substeps"], list(engine.step_ids(row.get("declaration") or {})),
+                    )
+                except ValueError as error:
+                    raise Refused("BAD_SUBSTEPS", str(error)) from None
+                except subprocess.TimeoutExpired:
+                    raise Refused("BAD_SUBSTEPS", "The hosted turn contract timed out") from None
+            problems = self._validate_proposal(row, op, proposal, state, substeps)
             if problems:
                 raise Refused("PROPOSAL_REJECTED", "the proposal failed the shared validators; nothing was written", problems=problems)
             all_events = ledger.load_all(self.campaign)
@@ -701,7 +736,7 @@ class Gateway:
                             dict(op["tables"]["value"], gm_provider={"committed_by": provider, "runs": [r["provider"] for r in op["runs"]],
                                                            "identities": [dict(r.get("identity") or {}, provider=r["provider"], run=r["run"]) for r in op["runs"]]}),
                             "gm_only", causes=["$1"])]
-            for draft in proposal["events"]:
+            for draft in [*proposal["events"], *substeps]:
                 rolls = [op["rolls"][k]["result"]["roll_id"] for k in draft.get("roll_keys", [])]
                 drafts.append(event(draft["kind"], str(draft.get("summary") or draft["kind"]), draft.get("details") or {},
                                     draft.get("visibility", "player"), draft.get("actor", "gm"), draft.get("caused_by") or ["$1"], rolls))
