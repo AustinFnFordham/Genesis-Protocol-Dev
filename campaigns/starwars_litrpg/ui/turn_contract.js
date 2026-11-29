@@ -306,6 +306,13 @@
     if (speechAction) actLabels.push("an extended social action");
     var customs = steps.filter(function (s) { return s.type === "free" && (s.kind === "custom" || s.method || (s.uses || []).length); });
     if (combat && customs.length) { actionCount += customs.length; customs.forEach(function () { actLabels.push("a custom action"); }); }
+    // CC-010.1 (owner D2, sandbox feature "provisional_reservation"): unmapped combat text holds one Main Action provisionally.
+    // A reservation is not an expenditure: reconcileReservation() swaps it for the GM's ruled cost. Live contexts (no flag) are unchanged.
+    var provisional = combat ? customs.length : 0, unmappedText = (decl.unmapped || []).filter(function (t) { return String(t || "").trim(); });
+    if (combat && unmappedText.length && (ctx.contract_features || []).indexOf("provisional_reservation") >= 0) {
+      if (actionCount < (b.action == null ? 1 : b.action)) { actionCount += 1; provisional += 1; actLabels.push("your note (held for the GM's ruling)"); }
+      else info.push({ code: "NO_RESERVATION", message: "No Main Action is left to hold for your note. The GM rules whether it can happen with what you have left; nothing is spent for it until then." });
+    }
 
     // 3. action economy (combat only)
     var costlyObjs = objs.filter(function (id) { return objCostly(ctx, id); });
@@ -574,7 +581,7 @@
     if (kinds.other) info.push({ code: "UNMAPPED", message: "Part of this could not be matched to a listed option. The GM will interpret it and check it against these same rules before any roll." });
 
     var used = { action: Math.min(actionCount, 9), bonus_action: bonus.length, movement_ft: feet, object_interaction: Math.min(costlyObjs.length, Math.max(1, b.object_interaction == null ? 1 : b.object_interaction)), reaction: reservesReaction ? 1 : 0 };
-    if (combat && customs.length) used.provisional_action = customs.length;   // CC-010: part of used.action, held for custom steps until the GM rules their cost (owner D2)
+    if (provisional) { used.provisional_action = provisional; used.reserved = { action: provisional }; }   // part of used.action: held, not spent (owner D2)
     return { errors: errors, warnings: warnings, info: info, used: used, trace: trace, halts: halts, speechAction: speechAction };
   }
 
@@ -898,7 +905,67 @@
     return v.warnings.map(function (w) { return w.message; }).join(" ");
   }
 
-  return { VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
+  // ---------------- CC-010.1: preflight verdict, reservation reconciliation, compound evidence ----------------
+  var FIXTURE_UNKNOWN = ["UNKNOWN_OPTION", "UNKNOWN_OBJECT", "UNKNOWN_MOVE", "UNKNOWN_REACTION", "UNKNOWN_ITEM"];
+  var GM_INFO = ["UNMAPPED", "CONDITIONAL", "UNLISTED_ITEM", "UNLISTED_POWER", "NPC_COOPERATION", "NO_RESERVATION"];
+  var PREFLIGHT = {
+    ready: { head: "Ready to submit", tone: "ok", submittable: true },
+    needs_gm: { head: "Can be submitted · the GM must rule on part of it", tone: "warn", submittable: true },
+    unsupported_fixture: { head: "Not available in this test fixture", tone: "warn", submittable: false },
+    illegal: { head: "Not allowed under the current rules", tone: "bad", submittable: false },
+    stale: { head: "Out of date · refresh before submitting", tone: "bad", submittable: false },
+    blocked: { head: "Blocked by an earlier step", tone: "bad", submittable: false },
+    unavailable: { head: "Live check unavailable", tone: "bad", submittable: false } };
+  // One of the five player-facing states. "Ready" is only claimed when nothing awaits the GM: a custom or unmatched part is
+  // structurally acceptable, never "legal", until the authority rules on it.
+  function preflight(r, ctx, opts) {
+    opts = opts || {}; ctx = ctx || {};
+    var codes = (r && r.errors || []).map(function (e) { return e.code; }), info = (r && r.info || []).map(function (i) { return i.code; });
+    var limited = !!(ctx.fixture && ctx.fixture.limited), kind;
+    if (!r || r.crashed) kind = "unavailable";
+    else if (opts.stale || codes.indexOf("PENDING_STALE") >= 0) kind = "stale";
+    else if (codes.indexOf("PENDING_UNAUTHORIZED") >= 0 || codes.indexOf("NOT_CONTINUABLE") >= 0 || codes.indexOf("DEPENDENCY_ORDER") >= 0) kind = "blocked";
+    else if (limited && codes.length && codes.every(function (c) { return FIXTURE_UNKNOWN.indexOf(c) >= 0; })) kind = "unsupported_fixture";
+    else if (codes.length) kind = "illegal";
+    else if ((r.used && r.used.provisional_action) || info.some(function (c) { return GM_INFO.indexOf(c) >= 0; }) || (r.trace || []).some(function (t) { return t.status === "gm"; })) kind = "needs_gm";
+    else kind = "ready";
+    var p = PREFLIGHT[kind];
+    return { kind: kind, head: p.head, tone: p.tone, submittable: p.submittable,
+             note: kind === "unsupported_fixture" ? (ctx.fixture.note || "This hosted test only includes some of Aero's options. That is a limit of the test, not a rules judgment.") : null };
+  }
+  var COST_SLOTS = ["action", "bonus_action", "object_interaction", "movement_ft"];
+  // Atomically replace a provisional Main reservation with the GM's ruled cost. `budget` is the authoritative remaining budget
+  // with the reservation NOT spent. Exactly one cost is charged; a second object interaction costs the action (ACTION_ECONOMY_RULING
+  // §1) instead of, never as well as, the object interaction. On any failure nothing changes.
+  function reconcileReservation(budget, reserved, ruling) {
+    var b = JSON.parse(JSON.stringify(budget || {})), cost = ruling && ruling.cost, amount = ruling && ruling.amount != null ? ruling.amount : 1;
+    if (!reserved || !reserved.action) return { ok: false, code: "NO_RESERVATION", budget: budget };
+    if (cost === "none") return { ok: true, budget: b, charged: {}, released: { action: reserved.action } };
+    if (COST_SLOTS.indexOf(cost) < 0) return { ok: false, code: "UNKNOWN_COST", budget: budget };
+    var slot = cost;
+    if (cost === "object_interaction" && (b.object_interaction == null ? 1 : b.object_interaction) < 1) slot = "action";
+    var have = b[slot] == null ? (slot === "movement_ft" ? 0 : 1) : b[slot];
+    if (have < amount) return { ok: false, code: "RULED_COST_UNAVAILABLE", slot: slot, budget: budget };
+    b[slot] = have - amount; var charged = {}; charged[slot] = amount;
+    return { ok: true, budget: b, charged: charged, released: slot === "action" ? {} : { action: reserved.action } };
+  }
+  // Rows for one step from authoritative plan_progress evidence. Sub-steps appear only when the evidence lists them; a sub-step
+  // is "completed" only with the event that records it. Nothing is inferred from the step's text.
+  function compoundRows(step, progress, events) {
+    progress = progress || {}; events = events || [];
+    var has = function (id) { return events.some(function (e) { return e.event_id === id; }); };
+    var subs = progress.substeps && progress.substeps[step.id];
+    if (subs && subs.length) return subs.map(function (x) {
+      var st = x.status === "completed" && !(x.event_id && has(x.event_id)) ? "unverified" : x.status;
+      return { text: x.text, status: st, event_id: x.event_id || null, reason: x.reason || null };
+    });
+    var st = (progress.completed || []).indexOf(step.id) >= 0 ? "completed" : progress.interrupted_step === step.id ? "interrupted"
+      : ["paused", "unattempted", "blocked", "cancelled", "suspended", "skipped"].filter(function (k) { return (progress[k] || []).indexOf(step.id) >= 0; })[0] || "pending";
+    var row = { text: step.text, status: st, event_id: null, reason: st === "interrupted" ? progress.reason || null : null };
+    if (step.type === "speech" && st === "completed") { row.status = "said"; row.reply = !!(progress.replied && progress.replied[step.id]); }   // said ≠ resolved
+    return [row];
+  }
+  return { preflight: preflight, PREFLIGHT: PREFLIGHT, reconcileReservation: reconcileReservation, compoundRows: compoundRows, VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
            flat: flat, withEquipment: withEquipment, stepStatus: stepStatus, availability: availability, insertStep: insertStep, planProgress: planProgress, contextLint: contextLint, STOP_KINDS: STOP_KINDS, CONTINUABLE: CONTINUABLE };
 });
 
