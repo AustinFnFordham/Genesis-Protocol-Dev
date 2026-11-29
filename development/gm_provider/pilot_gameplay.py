@@ -36,6 +36,15 @@ def capabilities(campaign_id, state):
     return contract("manifest", context, {"fixture_id": campaign_id})
 
 
+def preflight(state, declaration):
+    """Dry-run the same public-context validator the GM sees at claim."""
+    try:
+        verdict = contract("validate_reserve", state["turn_context"], {"declaration": declaration})
+    except subprocess.TimeoutExpired:
+        raise ValueError("The hosted turn contract timed out") from None
+    return {**verdict["preflight"], "projected_cost": verdict["used"]}
+
+
 def substep_events(row, state, groups, step_order):
     if not isinstance(groups, list) or len(groups) > 12:
         raise ValueError("substeps must be an ordered list of at most 12 groups")

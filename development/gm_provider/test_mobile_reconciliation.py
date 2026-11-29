@@ -380,6 +380,16 @@ class DiskRecovery(unittest.TestCase):
             self.assertIn("inspect_remote", manifest["supported"]["options"])
             self.assertFalse(manifest["limited"])
             self.assertRegex(manifest["digest"], r"^[0-9a-f]{8}$")
+            preflight_path = root + "/actions/preflight"
+            self.assertEqual(client.post(preflight_path, json=action).status_code, 401)
+            checked = client.post(preflight_path, headers=player, json=action)
+            self.assertEqual(checked.status_code, 200, checked.text)
+            self.assertEqual(checked.json()["cursor"], start)
+            self.assertTrue(checked.json()["preflight"]["submittable"])
+            stale = {**action, "context_id": "old-scene"}
+            self.assertEqual(client.post(preflight_path, headers=player, json=stale).status_code, 409)
+            self.assertIsNone(pilot.recovery()["in_flight"])
+            self.assertEqual(client.get(root + "/state", headers=player).json()["cursor"], start)
             guard.expected_generation = "invalid-generation"
             self.assertEqual(client.post(root + "/actions", headers=player, json=action).status_code, 503)
             self.assertIsNone(pilot.recovery()["in_flight"])

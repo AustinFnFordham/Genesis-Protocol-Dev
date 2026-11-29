@@ -226,6 +226,23 @@ class Gateway:
             payload["capability_manifest"] = pilot_gameplay.capabilities(self.id, state)
         return payload
 
+    def player_preflight(self, action):
+        """Dry-run the declared plan at one exact public cursor, under the player route guard."""
+        state = self._public()
+        context = state.get("turn_context") or {}
+        cursor = {"campaign_id": self.id, "revision": state["revision"],
+                  "ledger_head": state["ledger_head"], "context_id": context.get("context_id")}
+        if (not context or action.get("campaign_id") != self.id
+                or action.get("based_on_revision") != cursor["revision"]
+                or action.get("ledger_head") != cursor["ledger_head"]
+                or action.get("context_id") != cursor["context_id"]):
+            raise Refused("STALE", "Refresh the scene before checking this plan", cursor=cursor)
+        declaration = action.get("declaration")
+        if (not isinstance(declaration, dict) or action.get("actor") != state["active_actor"]
+                or declaration.get("actor") != state["active_actor"]):
+            raise Refused("BAD_DECLARATION", "The active player character's declaration is required")
+        return {"cursor": cursor, "preflight": pilot_gameplay.preflight(state, declaration)}
+
     def page(self, name):
         documents = export_state.publish_set(self._public())
         if name not in documents["pages"]:

@@ -311,10 +311,10 @@ def add_player_routes(mcp, tools):
     def error(code, message, status):
         return response({"error": {"code": code, "message": message}}, status)
 
-    def handle(method, path, headers, body):
+    def handle(method, path, headers, body, mutates):
         try:
             with tools.guard:
-                if method == "POST":
+                if mutates:
                     if not tools.writes or tools.guard.recovery_required:
                         return error("PLAYER_WRITES_BLOCKED", "Player submissions are disabled pending operator checks", 503)
                     return response_from_app(method, path, headers, body)
@@ -333,7 +333,8 @@ def add_player_routes(mcp, tools):
         if not hmac.compare_digest(token.encode(), app.token.encode()):
             return error("UNAUTHORIZED", "An authorized player connection is required", 401)
         operation = request.path_params["operation"]
-        if request.method == "POST" and operation == "actions":
+        is_submission = request.method == "POST" and operation == "actions"
+        if request.method == "POST" and operation in ("actions", "actions/preflight"):
             if request.headers.get("content-type", "").split(";", 1)[0].strip() != "application/json":
                 return error("BAD_CONTENT_TYPE", "Send an application/json declaration", 415)
         elif request.method != "GET" or not re.fullmatch(r"state|pages/[A-Za-z0-9_-]{1,64}|actions/[A-Za-z0-9_-]{6,64}", operation):
@@ -344,6 +345,7 @@ def add_player_routes(mcp, tools):
                 if len(body) + len(chunk) > MAX_BODY:
                     return error("TOO_LARGE", "Declaration body is too large", 413)
                 body.extend(chunk)
+        if is_submission:
             # The Datapad must name a provider for each new submission. Routing
             # changes and reroutes are deliberately absent from this player API.
             try:
@@ -354,7 +356,7 @@ def add_player_routes(mcp, tools):
             if not isinstance(provider, str) or provider not in app.providers:
                 return error("PROVIDER_NOT_SELECTED", "Choose a configured pilot GM provider", 422)
         headers = {"authorization": "Bearer " + token}
-        return await anyio.to_thread.run_sync(handle, request.method, prefix + "/" + operation, headers, bytes(body))
+        return await anyio.to_thread.run_sync(handle, request.method, prefix + "/" + operation, headers, bytes(body), is_submission)
 
 
 def create_server(tools, verifier, issuer, resource, host="127.0.0.1", port=8789):

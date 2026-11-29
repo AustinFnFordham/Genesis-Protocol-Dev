@@ -130,6 +130,8 @@ class App:
                 return 400, {"error": {"code": "BAD_JSON", "message": "body must be JSON"}}
             if not isinstance(data, dict):
                 return 400, {"error": {"code": "BAD_JSON", "message": "body must be a JSON object"}}
+            if rest == "/actions/preflight" and gateway.pilot_gameplay:
+                return 200, gateway.player_preflight(data)
             if rest == "/provider":
                 self.known(data.get("provider"))
                 return 200, gateway.select_provider(data.get("provider"))
