@@ -126,7 +126,10 @@ details p { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
 @media (prefers-reduced-motion: no-preference) { .eco--reserved .eco-dot { animation: eco-hold 1.6s ease-in-out infinite; } .eco--spent .eco-dot { animation: eco-off .5s steps(3) 1; } }
 @keyframes eco-hold { 50% { opacity: .35; } } @keyframes eco-off { 0% { opacity: 1; } 40% { opacity: .2; } 70% { opacity: .8; } 100% { opacity: .5; } }
 .eco-meter { width: 56px; height: 8px; }
-.pill.hist { opacity: .75; font-size: .75em; } .now-cursor { margin-inline-start: 6px; }
+.pill.hist { opacity: .75; font-size: .75em; }
+/* CC-010.2: an out-of-date verdict is dimmed and labelled while the recheck runs */
+#liveCheck[data-state=checking] .check { opacity: .55; }
+#liveCheck[data-state=checking] .check > b::after { content: " · checking your edit…"; font-weight: normal; } .now-cursor { margin-inline-start: 6px; }
 .check.pf details.pf-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 /* CC-010: checkbox rows are full-height touch targets */
 label.note:has(> input[type=checkbox]), label.tap-row { display: flex; align-items: center; gap: 8px; min-height: 44px; }

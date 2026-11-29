@@ -225,6 +225,17 @@
     return '<div class="check" id="encounterTracker" style="margin-top:8px"><b>' + head + "</b>" + (e.mode !== "combat" && e.mode_reason ? '<div class="note" style="margin:2px 0 0">' + esc(e.mode_reason) + "</div>" : "") + rows + direct + ally + need + "</div>";
   }
 
+  // CC-010.2: each object option says what IT would cost given what is already planned (was a static "first one each turn is free").
+  function objHint(c, o, chosen) {
+    if (o.cost === "none") return "free: no object interaction needed";
+    if (o.by) return "theirs to do; costs Aero nothing";
+    var hands = o.needs_hands === 2 ? " · needs both hands" : o.needs_hands === 1 ? " · needs a free hand" : "";
+    if (c.mode !== "combat") return "takes a moment" + hands;
+    var free = (c.budget || {}).object_interaction == null ? 1 : c.budget.object_interaction;
+    var costly = (chosen || []).filter(function (id) { var x = (c.objects || []).filter(function (y) { return y.id === id; })[0]; return x && x.cost !== "none" && !x.by; });
+    var idx = costly.indexOf(o.id), before = idx >= 0 ? idx : costly.length;
+    return (before < free ? (idx >= 0 ? "uses your object interaction" : "would use your object interaction") : (idx >= 0 ? "uses your action (object interaction already used)" : "would use your action (object interaction already planned)")) + hands;
+  }
   function budget(c, r) {
     if (c.mode !== "combat") return '<div class="note">Scene: no initiative and no action economy. Group what Aero intends into sequences, in order. The GM plays the whole plan in one pass and stops only when the world interrupts or something needs your decision. Hands, gear, distance and time still apply.</div>';
     // CC-010.1: an action-economy tracker. Each slot is a light: available, planned (in this draft), reserved (held for a GM ruling,
@@ -234,10 +245,11 @@
       var left = b[k] == null ? START[k] : b[k], total = Math.max(left, START[k]), spent = Math.max(0, total - left), planned = u[k] || 0, held = res[k] || 0, rem = Math.max(0, left - planned);
       var state = left <= 0 ? "spent" : held && planned >= left ? "reserved" : planned >= left ? "planned" : "available";
       var txt = name + ": " + rem + " remaining" + (held ? " · " + held + " reserved for the GM's ruling" : "") + (planned - held > 0 ? " · " + (planned - held) + " planned" : "") + (spent ? " · " + spent + " spent" : "");
-      return '<span class="pill eco eco--' + state + " " + (state === "available" ? "ok" : state === "reserved" ? "provisional" : "used") + '"><span class="eco-dot" aria-hidden="true"></span>' + esc(txt) + "</span>";
+      return '<span class="pill eco eco--' + state + " " + (state === "available" ? "ok" : state === "reserved" ? "provisional" : state === "planned" ? "planned" : "used") + '"><span class="eco-dot" aria-hidden="true"></span>' + esc(txt) + "</span>";
     }
     var mvTotal = b.movement_ft == null ? (c.speed_ft || 0) : b.movement_ft, mvRem = Math.max(0, mvTotal - (u.movement_ft || 0));
-    var mv = '<span class="pill eco eco--move ' + (mvRem <= 0 && mvTotal > 0 ? "used" : "ok") + '">Movement: ' + mvRem + "/" + mvTotal + ' ft remaining <meter class="eco-meter" min="0" max="' + (mvTotal || 1) + '" value="' + mvRem + '" aria-hidden="true"></meter></span>';
+    var mvPlan = u.movement_ft || 0;   // CC-010.2: "left after this plan", with what is planned, so 10 ft never reads as the whole allowance
+    var mv = '<span class="pill eco eco--move ' + (mvRem <= 0 && mvTotal > 0 ? "used" : "ok") + '">Movement: ' + mvRem + " ft left" + (mvPlan ? " after this plan · " + mvPlan + " of " + mvTotal + " ft planned" : " of " + mvTotal + " ft") + ' <meter class="eco-meter" min="0" max="' + (mvTotal || 1) + '" value="' + mvRem + '" aria-hidden="true"></meter></span>';
     var ammo = (c.weapons || []).filter(function (w) { return w && w.charges !== undefined; }).map(function (w) {   // owner D5: shown only when the context publishes it
       var ch = w.charges, known = ch && typeof ch === "object" && ch.current != null && ch.max != null;
       return '<span class="pill eco ammo">' + esc(w.label || w.id) + ": " + (known ? ch.current + "/" + ch.max + ' <meter class="eco-meter" min="0" max="' + ch.max + '" value="' + ch.current + '" aria-hidden="true"></meter>' : "charges unknown") + "</span>";
@@ -547,7 +559,7 @@
         var risk = c.mode === "combat" && (m.leaves_reach_of || []).length ? "opportunity attack risk" : "", w = m.id === "hold" ? [false, ""] : why("move:" + m.id);
         return radio("movement", m.id, s.movement === m.id, m.label, m.feet && !/\d\s*(ft|m)\b/.test(m.label) ? "~" + m.feet + " ft" : "", risk, w[0], w[1]);
       }).join("") + tbx("movement") + "</fieldset>";
-      if ((c.objects || []).filter(function (o) { return !o.gear; }).length || tb4) h += '<fieldset class="grp"><legend>Object interaction</legend>' + (c.objects || []).filter(function (o) { return !o.gear; }).map(function (o) { return check("objects", o.id, s.objects.indexOf(o.id) >= 0, o.label, "first one each turn is free"); }).join("") + tbx("object") + "</fieldset>";
+      if ((c.objects || []).filter(function (o) { return !o.gear; }).length || tb4) h += '<fieldset class="grp"><legend>Object interaction</legend>' + (c.objects || []).filter(function (o) { return !o.gear; }).map(function (o) { return check("objects", o.id, s.objects.indexOf(o.id) >= 0, o.label, objHint(c, o, s.objects)); }).join("") + tbx("object") + "</fieldset>";
       }
       if (c.reaction_prompt) {
         var rp = c.reaction_prompt;
@@ -860,7 +872,7 @@
     function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
     function click(attr, fn) { each("[" + attr + "]", function (b) { b.addEventListener("click", function () { fn(b.getAttribute(attr), b); }); }); }
     var deb = null;
-    function soft(fn) { return function (e) { fn(e.target.value); ui.confirmed = false; ui.draftId = ""; saveUi(); autoGrow(e.target); clearTimeout(deb); deb = setTimeout(function () { refreshLive(); }, 250); }; }
+    function soft(fn) { return function (e) { fn(e.target.value); ui.confirmed = false; ui.draftId = ""; saveUi(); autoGrow(e.target); markChecking(); clearTimeout(deb); deb = setTimeout(function () { refreshLive(); }, 250); }; }
     each("[data-mode]", function (b) { b.addEventListener("click", function () { ui.mode = b.getAttribute("data-mode"); changed(); }); });
     each("input[data-g]", function (el) { el.addEventListener("change", function () {
       var g = el.getAttribute("data-g");
@@ -1022,8 +1034,11 @@
     var cl = $("clearTurn"); if (cl && !cl.__bound) { cl.__bound = true; cl.addEventListener("click", function () { ui = freshUi(ui.ctxId); saveUi(); render(); }); }
     var jf = $("jumpFix"); if (jf && !jf.__bound) { jf.__bound = true; jf.addEventListener("click", function () { var el = document.querySelector(".step.st-fix") || $("liveCheck"); if (el) el.scrollIntoView({ block: "center" }); }); }
   }
+  // CC-010.2: between an edit and its recheck, the previous verdict is visibly not current and cannot be submitted.
+  function markChecking() { var lc = $("liveCheck"); if (lc) { lc.setAttribute("data-state", "checking"); lc.setAttribute("aria-busy", "true"); } var sb = $("submitTurn"); if (sb) sb.disabled = true; }
   function refreshLive() {
     var c = ctxOf(view), lc = $("liveCheck");
+    if (lc) { lc.removeAttribute("data-state"); lc.removeAttribute("aria-busy"); }
     if (!c || !lc) { if (!c && $("submitTurn")) $("submitTurn").disabled = !!(activeAction() || !ui.write.trim() || status !== "live" || phase); return; }
     var busy = activeAction(), d = declaration(c), r = safeValidate(d, c), stat = safeStatus(r);
     window.__lastValidation = r;
