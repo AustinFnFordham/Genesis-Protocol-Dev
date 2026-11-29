@@ -248,7 +248,7 @@
     steps.forEach(function (s) {
       var pre = s.condition && s.condition.text ? "Only if " + s.condition.text.replace(/^\s*(only\s+)?if\s+/i, "") + ": " : "";
       if (s.type === "speech" && s.text) out.push({ step: "speech", id: s.id, text: pre + "Say: “" + s.text + "”" + (speechAction ? " (extended, uses your action)" : " (free)") });
-      else if (s.type === "object") { var o = byId(ctx.objects, s.option); if (o) { var costly = objCostly(ctx, s.option), other = o.by && o.by !== ctx.actor; out.push({ step: "object", id: s.id, text: pre + o.label + (combat ? (other ? " (theirs to do, no cost to you)" : !costly ? " (no action)" : state.objSeen < objBudget(ctx) ? " (free object interaction)" : " (uses your action)") : "") }); if (costly) state.objSeen++; } }
+      else if (s.type === "object") { var o = byId(ctx.objects, s.option); if (o) { var costly = objCostly(ctx, s.option), other = o.by && o.by !== ctx.actor; out.push({ step: "object", id: s.id, text: pre + o.label + (combat ? (other ? " (theirs to do, no cost to you)" : !costly ? " (no action)" : state.objSeen < objBudget(ctx) ? " (free object interaction)" : rulesOf(ctx).extra_object_interaction === "action" ? " (uses your action)" : " (no object interaction left)") : "") }); if (costly) state.objSeen++; } }
       else if (s.type === "move") { var m = byId(ctx.movement, s.option); if (m) out.push({ step: "movement", id: s.id, text: pre + m.label + (m.feet && !/\d\s*(ft|m)\b/.test(m.label) ? " (~" + m.feet + " ft)" : "") }); }
       else if (s.type === "action") { var a = byId(opts, s.option); if (a) out.push({ step: "action", id: s.id, text: pre + a.label + (s.target ? " → " + names(ctx, [s.target])[0] : "") + (s.trigger ? " (trigger: " + s.trigger + ")" : "") }); }
       else if (s.type === "bonus_action") { var x = byId(opts, s.option); if (x) out.push({ step: "bonus_action", id: s.id, text: pre + x.label }); }
@@ -319,7 +319,10 @@
     var extraObjects = Math.max(0, costlyObjs.length - (b.object_interaction == null ? 1 : b.object_interaction));
     var askedOf = {}; objs.forEach(function (id) { var o = byId(ctx.objects, id); if (o && o.by && o.by !== ctx.actor) askedOf[o.by] = 1; });
     Object.keys(askedOf).forEach(function (who) { info.push({ code: "NPC_COOPERATION", message: "Part of this is " + ((byId(ctx.visible || [], who) || {}).short || who) + "'s to do, not Aero's. It costs Aero nothing; whether they do it is theirs to decide, and the GM resolves it from what they know and want." }); });
-    if (extraObjects && combat) { actionCount += extraObjects; actLabels.push("a second object interaction"); }
+    if (extraObjects && combat) {   // CC-011: only when the active ruleset authorizes Action-for-Object (rulesOf)
+      if (rulesOf(ctx).extra_object_interaction === "action") { actionCount += extraObjects; actLabels.push("a second object interaction"); }
+      else err("OBJECT_INTERACTION_SPENT", "Your object interaction is used, and this ruleset does not let the action stand in for another one.", { step: steps.length });
+    }
     var stepCount = steps.filter(function (s) { return s.type !== "speech"; }).length;
     if (!combat && stepCount > 1) info.push({ code: "SEQUENCE", message: "Outside combat these happen one after another, in this order; the GM resolves the time they take and stops if something needs your decision." });
     if (combat && actionCount > (b.action == null ? 1 : b.action))
@@ -906,6 +909,13 @@
   }
 
   // ---------------- CC-010.1: preflight verdict, reservation reconciliation, compound evidence ----------------
+  // CC-011: the active ruleset's action-economy conversions, from one place. Default = the live campaign ruling.
+  var DEFAULT_RULES = { extra_object_interaction: "action", basis: "ACTION_ECONOMY_RULING §1 (2026-11-13): a second object interaction in the same turn takes the action" };
+  function rulesOf(ctx) {
+    var r = (ctx && ctx.ruleset) || {};
+    if (r.extra_object_interaction === "none") return { extra_object_interaction: "none", basis: r.basis || (r.id ? r.id : "active ruleset") + ": no Action-for-Object conversion" };
+    return DEFAULT_RULES;
+  }
   // CC-010.2 ruling 6: only a server-authored manifest can declare a fixture limited. A client-side flag is ignored.
   var MANIFEST_SCHEMA = "genesis-capability-manifest/0.1";
   function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ("0000000" + (h >>> 0).toString(16)).slice(-8); }
@@ -941,7 +951,7 @@
     if (!adj || !adj.action_id || !adj.step_id || !(adj.substeps || []).length) return { ok: false, code: "NO_SUBSTEPS" };
     var bad = adj.substeps.filter(function (x) { return SUB_STATUS.indexOf(x.status) < 0 || !String(x.text || "").trim(); });
     if (bad.length) return { ok: false, code: "BAD_SUBSTEP" };
-    var n = nextSeq, events = adj.substeps.map(function (x, i) { return { event_id: "evt_" + ("0000" + (n++)).slice(-4), kind: "substep_resolved",
+    var n = nextSeq, events = adj.substeps.map(function (x, i) { return { event_id: nextSeq == null ? undefined : "evt_" + ("0000" + (n++)).slice(-4), kind: "substep_resolved", actor: adj.actor || undefined,
       details: { action_id: adj.action_id, step_id: adj.step_id, index: i, text: x.text, status: x.status, reason: x.reason || null } }; });
     return { ok: true, events: events };
   }
@@ -1010,7 +1020,7 @@
     if (step.type === "speech" && st === "completed") { row.status = "said"; row.reply = !!(progress.replied && progress.replied[step.id]); }   // said ≠ resolved
     return [row];
   }
-  return { modeOf: modeOf, transition: transition, reservationState: reservationState, commitAdjudication: commitAdjudication, substepsFromEvents: substepsFromEvents, manifestOf: manifestOf, manifestDigest: manifestDigest, MANIFEST_SCHEMA: MANIFEST_SCHEMA, preflight: preflight, PREFLIGHT: PREFLIGHT, reconcileReservation: reconcileReservation, compoundRows: compoundRows, VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
+  return { rulesOf: rulesOf, DEFAULT_RULES: DEFAULT_RULES, modeOf: modeOf, transition: transition, reservationState: reservationState, commitAdjudication: commitAdjudication, substepsFromEvents: substepsFromEvents, manifestOf: manifestOf, manifestDigest: manifestDigest, MANIFEST_SCHEMA: MANIFEST_SCHEMA, preflight: preflight, PREFLIGHT: PREFLIGHT, reconcileReservation: reconcileReservation, compoundRows: compoundRows, VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
            flat: flat, withEquipment: withEquipment, stepStatus: stepStatus, availability: availability, insertStep: insertStep, planProgress: planProgress, contextLint: contextLint, STOP_KINDS: STOP_KINDS, CONTINUABLE: CONTINUABLE };
 });
 
@@ -1044,5 +1054,16 @@ if (typeof require !== "undefined" && typeof module !== "undefined" && require.m
     var pr = T.planProgress(dp, ctx, JSON.parse(fs.readFileSync(argv[3], "utf8")));
     process.stdout.write(JSON.stringify(pr, null, 1) + "\n");
     process.exit(pr.ok ? 0 : 3);
+  } else if (argv[0] === "contract") {  // CC-011: node turn_contract.js contract <fn> <ctx> <args.json|->  (pure contract functions for the processor)
+    var ca = JSON.parse(argv[3] === "-" || !argv[3] ? fs.readFileSync(0, "utf8") || "{}" : fs.readFileSync(argv[3], "utf8")), out;
+    if (argv[1] === "reconcile") out = T.reconcileReservation(ca.budget, ca.reserved, ca.ruling);
+    else if (argv[1] === "reservation_state") out = T.reservationState(ca.reservation, ca.action, ctx);
+    else if (argv[1] === "substeps") out = T.commitAdjudication(ca, null);
+    else if (argv[1] === "transition") out = T.transition(ca.prev_ctx, ctx, ca.pending);
+    else if (argv[1] === "validate_reserve") { var vr = T.validate(ca.declaration, ctx); out = { legal: vr.legal, used: vr.used, info: vr.info, preflight: T.preflight(vr, ctx) }; }
+    else if (argv[1] === "manifest_digest") out = { digest: T.manifestDigest(ca) };
+    else if (argv[1] === "rules") out = T.rulesOf(ctx);
+    else { process.stderr.write("unknown contract function " + argv[1] + "\n"); process.exit(2); }
+    process.stdout.write(JSON.stringify(out) + "\n");
   } else { process.stderr.write("usage: parse <text> <ctx> | validate <decl|-> <ctx> | halt <decl|-> <ctx> <index> <reason> | availability <decl|-> <ctx> [where] | status <decl|-> <ctx> | progress <decl|-> <ctx> <outcome>\n"); process.exit(2); }
 }
