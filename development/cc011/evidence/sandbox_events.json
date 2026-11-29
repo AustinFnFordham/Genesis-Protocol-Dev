@@ -1,0 +1,482 @@
+[
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t1",
+  "actor": "gm",
+  "kind": "reservation_held",
+  "summary": "Main Action held for amw_c11_a until the GM rules its cost",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_a",
+   "context_id": "evt_1400",
+   "reserved": {
+    "action": 1
+   },
+   "budget_at_reservation": {
+    "action": 1,
+    "bonus_action": 1,
+    "reaction": 1,
+    "movement_ft": 30,
+    "object_interaction": 1
+   }
+  },
+  "event_id": "evt_0002",
+  "idempotency_key": "batch:rsv-hold:amw_c11_a:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t2",
+  "actor": "gm",
+  "kind": "reservation_reconciled",
+  "summary": "Cost ruled for amw_c11_a: object_interaction",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [
+   "evt_0002"
+  ],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_a",
+   "ruling": {
+    "cost": "object_interaction",
+    "basis": "GM ruling citing ACTION_ECONOMY_RULING \u00a71"
+   },
+   "charged": {
+    "object_interaction": 1
+   },
+   "released": {
+    "action": 1
+   },
+   "budget_after": {
+    "action": 1,
+    "bonus_action": 1,
+    "reaction": 1,
+    "movement_ft": 30,
+    "object_interaction": 0
+   },
+   "reservation": "evt_0002"
+  },
+  "event_id": "evt_0003",
+  "idempotency_key": "batch:rsv-final:amw_c11_a:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t4",
+  "actor": "gm",
+  "kind": "reservation_held",
+  "summary": "Main Action held for amw_c11_b until the GM rules its cost",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_b",
+   "context_id": "evt_1400",
+   "reserved": {
+    "action": 1
+   },
+   "budget_at_reservation": {
+    "action": 1,
+    "bonus_action": 1,
+    "reaction": 1,
+    "movement_ft": 30,
+    "object_interaction": 1
+   }
+  },
+  "event_id": "evt_0004",
+  "idempotency_key": "batch:rsv-hold:amw_c11_b:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t4",
+  "actor": "gm",
+  "kind": "reservation_released",
+  "summary": "Held action released for amw_c11_b (abandoned:cancelled)",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [
+   "evt_0004"
+  ],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_b",
+   "why": "abandoned:cancelled",
+   "released": {
+    "action": 1
+   },
+   "reservation": "evt_0004"
+  },
+  "event_id": "evt_0005",
+  "idempotency_key": "batch:rsv-final:amw_c11_b:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t4",
+  "actor": "gm",
+  "kind": "reservation_held",
+  "summary": "Main Action held for amw_c11_c until the GM rules its cost",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_c",
+   "context_id": "evt_1400",
+   "reserved": {
+    "action": 1
+   },
+   "budget_at_reservation": {
+    "action": 1,
+    "bonus_action": 1,
+    "reaction": 1,
+    "movement_ft": 30,
+    "object_interaction": 1
+   }
+  },
+  "event_id": "evt_0006",
+  "idempotency_key": "batch:rsv-hold:amw_c11_c:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t4",
+  "actor": "gm",
+  "kind": "reservation_released",
+  "summary": "Held action released for amw_c11_c (stale)",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [
+   "evt_0006"
+  ],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_c",
+   "why": "stale",
+   "released": {
+    "action": 1
+   },
+   "reservation": "evt_0006"
+  },
+  "event_id": "evt_0007",
+  "idempotency_key": "batch:rsv-final:amw_c11_c:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t4",
+  "actor": "gm",
+  "kind": "reservation_held",
+  "summary": "Main Action held for amw_c11_d until the GM rules its cost",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_d",
+   "context_id": "evt_1400",
+   "reserved": {
+    "action": 1
+   },
+   "budget_at_reservation": {
+    "action": 1,
+    "bonus_action": 1,
+    "reaction": 1,
+    "movement_ft": 30,
+    "object_interaction": 1
+   }
+  },
+  "event_id": "evt_0008",
+  "idempotency_key": "batch:rsv-hold:amw_c11_d:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t4",
+  "actor": "gm",
+  "kind": "reservation_released",
+  "summary": "Held action released for amw_c11_d (interrupted)",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [
+   "evt_0008"
+  ],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_d",
+   "why": "interrupted",
+   "released": {
+    "action": 1
+   },
+   "reservation": "evt_0008"
+  },
+  "event_id": "evt_0009",
+  "idempotency_key": "batch:rsv-final:amw_c11_d:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t5",
+  "actor": "gm",
+  "kind": "reservation_held",
+  "summary": "Main Action held for amw_c11_e until the GM rules its cost",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_e",
+   "context_id": "evt_1400",
+   "reserved": {
+    "action": 1
+   },
+   "budget_at_reservation": {
+    "action": 1,
+    "bonus_action": 1,
+    "reaction": 1,
+    "movement_ft": 30,
+    "object_interaction": 1
+   }
+  },
+  "event_id": "evt_0010",
+  "idempotency_key": "batch:rsv-hold:amw_c11_e:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t7",
+  "actor": "aero",
+  "kind": "substep_resolved",
+  "summary": "Enter shed: completed",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_a",
+   "step_id": "u1",
+   "index": 0,
+   "text": "Enter shed",
+   "status": "completed",
+   "reason": null
+  },
+  "event_id": "evt_0011",
+  "idempotency_key": "batch:substeps:amw_c11_a:u1:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t7",
+  "actor": "aero",
+  "kind": "substep_resolved",
+  "summary": "Check behind: completed",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_a",
+   "step_id": "u1",
+   "index": 1,
+   "text": "Check behind",
+   "status": "completed",
+   "reason": null
+  },
+  "event_id": "evt_0012",
+  "idempotency_key": "batch:substeps:amw_c11_a:u1:2"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t7",
+  "actor": "aero",
+  "kind": "substep_resolved",
+  "summary": "Close door: pending",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "action_id": "amw_c11_a",
+   "step_id": "u1",
+   "index": 2,
+   "text": "Close door",
+   "status": "pending",
+   "reason": "both hands were occupied"
+  },
+  "event_id": "evt_0013",
+  "idempotency_key": "batch:substeps:amw_c11_a:u1:3"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t8",
+  "actor": "gm",
+  "kind": "hand_state",
+  "summary": "aero's hands",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "actor": "aero",
+   "hands": {
+    "left": {
+     "item": "hatch",
+     "kind": "held_object",
+     "label": "holding the hatch open"
+    },
+    "right": {
+     "item": "lightsaber",
+     "kind": "inventory"
+    }
+   }
+  },
+  "event_id": "evt_0014",
+  "idempotency_key": "batch:hands:h1:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t9",
+  "actor": "gm",
+  "kind": "mode_transition",
+  "summary": "Mode scene \u2192 combat",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "from": "scene",
+   "to": "combat",
+   "changed": true,
+   "carried": [
+    {
+     "step_id": "p1",
+     "text": "Push the cart",
+     "status": "invalid_in_mode",
+     "reasons": [
+      "UNKNOWN_OPTION"
+     ]
+    },
+    {
+     "step_id": "p2",
+     "text": "Wick, low light.",
+     "status": "needs_reauthorization",
+     "reasons": []
+    }
+   ],
+   "executed": [],
+   "charged": {},
+   "by": "encounter_controller"
+  },
+  "event_id": "evt_0015",
+  "idempotency_key": "batch:mode:scene-to-combat-1:1"
+ },
+ {
+  "session": 1,
+  "turn_no": 0,
+  "world_time": "t10",
+  "actor": "gm",
+  "kind": "mode_transition",
+  "summary": "Mode combat \u2192 scene",
+  "visibility": "player",
+  "knowledge_type": "fact",
+  "known_to": [],
+  "caused_by": [],
+  "roll_ids": [],
+  "tags": [
+   "cc011"
+  ],
+  "details": {
+   "from": "combat",
+   "to": "scene",
+   "changed": true,
+   "carried": [
+    {
+     "step_id": "p1",
+     "text": "Push the cart",
+     "status": "invalid_in_mode",
+     "reasons": [
+      "POSITION",
+      "HANDS"
+     ]
+    },
+    {
+     "step_id": "p2",
+     "text": "Wick, low light.",
+     "status": "needs_reauthorization",
+     "reasons": []
+    }
+   ],
+   "executed": [],
+   "charged": {},
+   "by": "encounter_controller"
+  },
+  "event_id": "evt_0016",
+  "idempotency_key": "batch:mode:combat-to-scene-1:1"
+ }
+]

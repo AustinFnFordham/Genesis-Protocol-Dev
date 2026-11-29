@@ -1,0 +1,53 @@
+{
+ "campaign_id": "sandbox-b",
+ "revision": 42,
+ "ledger_head": "evt_0042",
+ "context_id": "fixture_sequencer",
+ "capability_manifest": {
+  "schema": "genesis-capability-manifest/0.1",
+  "version": "1",
+  "fixture_id": "sandbox-b",
+  "limited": true,
+  "authored_by": "server",
+  "generated_from": {
+   "context_id": "fixture_sequencer",
+   "mode": "scene"
+  },
+  "fixture": {
+   "meaning": "capabilities this hosted test includes; absence here is a test limit, not a rules judgment"
+  },
+  "rules": {
+   "extra_object_interaction": "action",
+   "basis": "ACTION_ECONOMY_RULING §1 (2026-11-13): a second object interaction in the same turn takes the action",
+   "meaning": "restrictions the active ruleset imposes; these are real rules"
+  },
+  "supported": {
+   "options": [
+    "cut_chain",
+    "force_sense",
+    "inspect_cart",
+    "open_door",
+    "prepare_enter",
+    "push_cart",
+    "search_dark",
+    "signal_wick",
+    "study_silo"
+   ],
+   "objects": [
+    "deactivate_saber",
+    "draw_blaster",
+    "holster_blaster",
+    "release_cart"
+   ],
+   "movement": [
+    "hold",
+    "to_cart",
+    "to_shed_door",
+    "to_silo_door"
+   ],
+   "reactions": []
+  },
+  "note": "Hosted sandbox: only part of Aero's kit is wired in.",
+  "digest": "f7dace8b"
+ }
+}
