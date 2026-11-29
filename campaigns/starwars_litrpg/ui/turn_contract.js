@@ -906,6 +906,50 @@
   }
 
   // ---------------- CC-010.1: preflight verdict, reservation reconciliation, compound evidence ----------------
+  // CC-010.2 ruling 6: only a server-authored manifest can declare a fixture limited. A client-side flag is ignored.
+  var MANIFEST_SCHEMA = "genesis-capability-manifest/0.1";
+  function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return ("0000000" + (h >>> 0).toString(16)).slice(-8); }
+  function manifestDigest(m) { return fnv(JSON.stringify([m.fixture_id, !!m.limited, m.supported || {}])); }
+  function manifestOf(ctx) {
+    var m = ctx && ctx.capability_manifest;
+    if (!m || m.schema !== MANIFEST_SCHEMA || m.authored_by !== "server" || m.digest !== manifestDigest(m)) return null;
+    return m;
+  }
+  function manifestSupports(m, id) { if (!m || !id) return false; var s = m.supported || {}; return Object.keys(s).some(function (k) { return (s[k] || []).indexOf(id) >= 0; }); }
+  // Modes are published by the encounter controller; the browser never infers combat from narration.
+  function modeOf(ctx) { return ctx && ctx.mode === "combat" ? "combat" : "scene"; }
+  // Mode transition: carry unexecuted intentions, revalidate them under the new mode, never charge retroactively, never auto-run.
+  function transition(prevCtx, nextCtx, pending) {
+    var from = modeOf(prevCtx), to = modeOf(nextCtx), carried = (pending || []).map(function (st) {
+      var probe = { actor: nextCtx.actor, source: "composer", freeform: "", speech: null, actions: [], bonus_actions: [], movement: null, objects: [], reactions: [], unmapped: [], steps: [Object.assign({}, st, { pending: false })] };
+      var v; try { v = validate(probe, nextCtx); } catch (e) { v = { legal: false, errors: [{ code: "CHECK_FAILED", message: String(e && e.message || e) }] }; }
+      return { step: st, status: v.legal ? "needs_reauthorization" : "invalid_in_mode", reasons: (v.errors || []).map(function (e) { return e.code; }) };
+    });
+    return { from: from, to: to, changed: from !== to, carried: carried, executed: [], charged: {}, note: from !== to ? "Mode changed by the encounter controller: nothing carried over runs until you authorize it again." : null };
+  }
+  // Ruling 1: a reservation exists only while its action is actively being adjudicated against the context it was made for.
+  var ACTIVE = ["submitted", "processing", "adjudicating", "needs_plan_approval"];
+  function reservationState(reservation, action, ctx) {
+    if (!reservation || !reservation.action) return { held: false, why: "none" };
+    if (!action || ACTIVE.indexOf(action.status) < 0) return { held: false, why: action ? "abandoned:" + action.status : "abandoned" };
+    if (ctx && action.context_id && ctx.context_id && action.context_id !== ctx.context_id) return { held: false, why: "stale" };
+    return { held: true, why: "adjudicating" };
+  }
+  // Ruling 3: the GM supplies structured substeps; this is the commit (Atomic writes these events); projections read only committed events.
+  var SUB_STATUS = ["completed", "interrupted", "pending", "unattempted", "blocked", "cancelled", "skipped"];
+  function commitAdjudication(adj, nextSeq) {
+    if (!adj || !adj.action_id || !adj.step_id || !(adj.substeps || []).length) return { ok: false, code: "NO_SUBSTEPS" };
+    var bad = adj.substeps.filter(function (x) { return SUB_STATUS.indexOf(x.status) < 0 || !String(x.text || "").trim(); });
+    if (bad.length) return { ok: false, code: "BAD_SUBSTEP" };
+    var n = nextSeq, events = adj.substeps.map(function (x, i) { return { event_id: "evt_" + ("0000" + (n++)).slice(-4), kind: "substep_resolved",
+      details: { action_id: adj.action_id, step_id: adj.step_id, index: i, text: x.text, status: x.status, reason: x.reason || null } }; });
+    return { ok: true, events: events };
+  }
+  function substepsFromEvents(events, actionId) {
+    var out = {}; (events || []).filter(function (e) { return e.kind === "substep_resolved" && e.details && e.details.action_id === actionId; }).forEach(function (e) {
+      var d = e.details; (out[d.step_id] = out[d.step_id] || [])[d.index] = { text: d.text, status: d.status, reason: d.reason, event_id: e.event_id }; });
+    return out;
+  }
   var FIXTURE_UNKNOWN = ["UNKNOWN_OPTION", "UNKNOWN_OBJECT", "UNKNOWN_MOVE", "UNKNOWN_REACTION", "UNKNOWN_ITEM"];
   var GM_INFO = ["UNMAPPED", "CONDITIONAL", "UNLISTED_ITEM", "UNLISTED_POWER", "NPC_COOPERATION", "NO_RESERVATION"];
   var PREFLIGHT = {
@@ -921,29 +965,30 @@
   function preflight(r, ctx, opts) {
     opts = opts || {}; ctx = ctx || {};
     var codes = (r && r.errors || []).map(function (e) { return e.code; }), info = (r && r.info || []).map(function (i) { return i.code; });
-    var limited = !!(ctx.fixture && ctx.fixture.limited), kind;
+    var mf = manifestOf(ctx), limited = !!(mf && mf.limited), kind;
     if (!r || r.crashed) kind = "unavailable";
     else if (opts.stale || codes.indexOf("PENDING_STALE") >= 0) kind = "stale";
     else if (codes.indexOf("PENDING_UNAUTHORIZED") >= 0 || codes.indexOf("NOT_CONTINUABLE") >= 0 || codes.indexOf("DEPENDENCY_ORDER") >= 0) kind = "blocked";
-    else if (limited && codes.length && codes.every(function (c) { return FIXTURE_UNKNOWN.indexOf(c) >= 0; })) kind = "unsupported_fixture";
+    else if (limited && codes.length && codes.every(function (c) { return FIXTURE_UNKNOWN.indexOf(c) >= 0; }) && (r.errors || []).every(function (e) { return !manifestSupports(mf, e.ref || e.option || e.id); })) kind = "unsupported_fixture";
     else if (codes.length) kind = "illegal";
     else if ((r.used && r.used.provisional_action) || info.some(function (c) { return GM_INFO.indexOf(c) >= 0; }) || (r.trace || []).some(function (t) { return t.status === "gm"; })) kind = "needs_gm";
     else kind = "ready";
     var p = PREFLIGHT[kind];
     return { kind: kind, head: p.head, tone: p.tone, submittable: p.submittable,
-             note: kind === "unsupported_fixture" ? (ctx.fixture.note || "This hosted test only includes some of Aero's options. That is a limit of the test, not a rules judgment.") : null };
+             note: kind === "unsupported_fixture" ? ((mf && mf.note) || "This hosted test only includes some of Aero's options. That is a limit of the test, not a rules judgment.") : null,
+             manifest: mf ? { fixture_id: mf.fixture_id, limited: !!mf.limited } : null };
   }
-  var COST_SLOTS = ["action", "bonus_action", "object_interaction", "movement_ft"];
+  var COST_SLOTS = ["action", "bonus_action", "object_interaction", "movement_ft", "reaction"];
   // Atomically replace a provisional Main reservation with the GM's ruled cost. `budget` is the authoritative remaining budget
   // with the reservation NOT spent. Exactly one cost is charged; a second object interaction costs the action (ACTION_ECONOMY_RULING
   // §1) instead of, never as well as, the object interaction. On any failure nothing changes.
   function reconcileReservation(budget, reserved, ruling) {
     var b = JSON.parse(JSON.stringify(budget || {})), cost = ruling && ruling.cost, amount = ruling && ruling.amount != null ? ruling.amount : 1;
     if (!reserved || !reserved.action) return { ok: false, code: "NO_RESERVATION", budget: budget };
-    if (cost === "none") return { ok: true, budget: b, charged: {}, released: { action: reserved.action } };
+    if (cost === "none") return ruling.basis ? { ok: true, budget: b, charged: {}, released: { action: reserved.action } } : { ok: false, code: "COST_WITHOUT_BASIS", budget: budget };
     if (COST_SLOTS.indexOf(cost) < 0) return { ok: false, code: "UNKNOWN_COST", budget: budget };
-    var slot = cost;
-    if (cost === "object_interaction" && (b.object_interaction == null ? 1 : b.object_interaction) < 1) slot = "action";
+    if (!(ruling && ruling.basis)) return { ok: false, code: "COST_WITHOUT_BASIS", budget: budget };   // ruling 2: every charge cites the rule that authorizes it
+    var slot = cost;   // ruling 2: no automatic Action/Object substitution; a different resource needs its own ruling
     var have = b[slot] == null ? (slot === "movement_ft" ? 0 : 1) : b[slot];
     if (have < amount) return { ok: false, code: "RULED_COST_UNAVAILABLE", slot: slot, budget: budget };
     b[slot] = have - amount; var charged = {}; charged[slot] = amount;
@@ -965,7 +1010,7 @@
     if (step.type === "speech" && st === "completed") { row.status = "said"; row.reply = !!(progress.replied && progress.replied[step.id]); }   // said ≠ resolved
     return [row];
   }
-  return { preflight: preflight, PREFLIGHT: PREFLIGHT, reconcileReservation: reconcileReservation, compoundRows: compoundRows, VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
+  return { modeOf: modeOf, transition: transition, reservationState: reservationState, commitAdjudication: commitAdjudication, substepsFromEvents: substepsFromEvents, manifestOf: manifestOf, manifestDigest: manifestDigest, MANIFEST_SCHEMA: MANIFEST_SCHEMA, preflight: preflight, PREFLIGHT: PREFLIGHT, reconcileReservation: reconcileReservation, compoundRows: compoundRows, VERSION: VERSION, emptyDecl: emptyDecl, parseFreeform: parseFreeform, normalize: normalize, validate: validate, summary: summary, haltAt: haltAt, classify: classify,
            flat: flat, withEquipment: withEquipment, stepStatus: stepStatus, availability: availability, insertStep: insertStep, planProgress: planProgress, contextLint: contextLint, STOP_KINDS: STOP_KINDS, CONTINUABLE: CONTINUABLE };
 });
 

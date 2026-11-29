@@ -13,6 +13,9 @@ const before = PROTECT.map(sha);
 const R10 = () => clone(FX.contexts.round10_start.ctx);
 const decl = (x) => Object.assign({ actor: "aero", source: "composer", freeform: "", speech: null, actions: [], bonus_actions: [], movement: null, objects: [], reactions: [], unmapped: [] }, x);
 const NOTE = "Step inside, check behind me, then close the door";
+// CC-010.2 ruling 6: a limited fixture is declared only by a server-authored manifest (a client flag is ignored)
+const manifest = (extra) => { const m = Object.assign({ schema: T.MANIFEST_SCHEMA, fixture_id: "hosted-sandbox", limited: true, authored_by: "server", supported: { options: ["look_up_floor"] } }, extra || {}); m.digest = T.manifestDigest(m); return m; };
+const BASIS = "ACTION_ECONOMY_RULING §1 (GM ruling on the custom step)";
 
 (async () => {
   // ---- 1. unmatched custom intent is never "definitively legal" ----
@@ -21,7 +24,7 @@ const NOTE = "Step inside, check behind me, then close the door";
     const cs = T.validate(decl({ steps: [{ id: "c1", type: "free", kind: "custom", text: NOTE }] }), c); ok(T.preflight(cs, c).kind === "needs_gm", "1b. a custom step is likewise 'needs GM', not ready");
     const plain = T.validate(decl({ steps: [{ id: "s1", type: "action", option: "look_up_floor" }] }), c); ok(T.preflight(plain, c).kind === "ready", "1c. a plan of listed options only is 'Ready to submit'"); }
   // ---- 2. unsupported fixture capability is not called an invalid Genesis ability ----
-  { const c = R10(); c.fixture = { limited: true, note: "This hosted sandbox only includes a few of Aero's options." };
+  { const c = R10(); c.capability_manifest = manifest({ note: "This hosted sandbox only includes a few of Aero's options." }); c.capability_manifest.digest = T.manifestDigest(c.capability_manifest);
     const v = T.validate(decl({ steps: [{ id: "s1", type: "action", option: "force_pull" }] }), c), pf = T.preflight(v, c);
     ok(!v.legal && pf.kind === "unsupported_fixture" && /test fixture/.test(pf.head) && !/not allowed|illegal|rules/i.test(pf.head), "2. an option missing from a limited fixture is 'not in this fixture', not 'illegal'", pf);
     const live = R10(); ok(T.preflight(T.validate(decl({ steps: [{ id: "s1", type: "action", option: "force_pull" }] }), live), live).kind === "illegal", "2b. the same option in a full (non-fixture) context is reported against the rules");
@@ -35,13 +38,13 @@ const NOTE = "Step inside, check behind me, then close the door";
     ok(v2.legal && !v2.used.reserved && v2.info.some((i) => i.code === "NO_RESERVATION"), "3b. no Main left: nothing is held, it is not refused, and the player is told", v2.info.map((i) => i.code));
     const liveV = T.validate(decl({ unmapped: [NOTE] }), R10()); ok(!liveV.used.reserved && liveV.used.action === 0, "3c. live contexts (no feature flag) are unchanged: versioned sandbox behaviour only");
     const b = { action: 1, bonus_action: 1, object_interaction: 1, movement_ft: 30, reaction: 1 }, res = v.used.reserved;
-    const oi = T.reconcileReservation(b, res, { cost: "object_interaction" });
+    const oi = T.reconcileReservation(b, res, { cost: "object_interaction", basis: BASIS });
     ok(oi.ok && oi.budget.object_interaction === 0 && oi.budget.action === 1 && oi.released.action === 1, "3d. GM rules object interaction: OI charged, the held action comes back (no double charge)", oi);
-    const oi2 = T.reconcileReservation(Object.assign({}, b, { object_interaction: 0 }), res, { cost: "object_interaction" });
-    ok(oi2.ok && oi2.budget.action === 0 && oi2.budget.object_interaction === 0 && oi2.charged.action === 1 && !oi2.charged.object_interaction, "3e. OI already used: the action pays instead of, never as well as, the OI", oi2);
-    const act = T.reconcileReservation(b, res, { cost: "action" }); ok(act.ok && act.budget.action === 0 && Object.keys(act.charged).length === 1, "3f. GM rules a Main Action: exactly one action charged");
-    const none = T.reconcileReservation(b, res, { cost: "none" }); ok(none.ok && JSON.stringify(none.budget) === JSON.stringify(b), "3g. GM rules it free: nothing charged");
-    const fail = T.reconcileReservation(Object.assign({}, b, { bonus_action: 0 }), res, { cost: "bonus_action" });
+    const oi2 = T.reconcileReservation(Object.assign({}, b, { object_interaction: 0 }), res, { cost: "object_interaction", basis: BASIS });
+    ok(!oi2.ok && oi2.code === "RULED_COST_UNAVAILABLE" && oi2.budget.action === 1, "3e. (ruling 2 supersedes CC-010.1) OI already used: no automatic switch to the action; nothing charged until a ruling names a resource", oi2);
+    const act = T.reconcileReservation(b, res, { cost: "action", basis: BASIS }); ok(act.ok && act.budget.action === 0 && Object.keys(act.charged).length === 1, "3f. GM rules a Main Action: exactly one action charged");
+    const none = T.reconcileReservation(b, res, { cost: "none", basis: BASIS }); ok(none.ok && JSON.stringify(none.budget) === JSON.stringify(b), "3g. GM rules it free: nothing charged");
+    const fail = T.reconcileReservation(Object.assign({}, b, { bonus_action: 0 }), res, { cost: "bonus_action", basis: BASIS });
     ok(!fail.ok && fail.code === "RULED_COST_UNAVAILABLE" && fail.budget.bonus_action === 0 && fail.budget.action === 1, "3h. an unaffordable ruling changes nothing (atomic)", fail); }
   // ---- 4. compound actions show exact committed and pending parts ----
   { const step = { id: "c1", type: "free", kind: "custom", text: NOTE }, events = [{ event_id: "evt_9001" }, { event_id: "evt_9002" }];
