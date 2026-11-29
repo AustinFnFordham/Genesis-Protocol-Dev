@@ -1,0 +1,117 @@
+{
+ "schema": "genesis-cc010.1-projection-audit/0.1",
+ "canonical": false,
+ "source": {
+  "path": "campaigns/starwars_litrpg/runs/hask_meadow_r2/records/events.jsonl",
+  "sha256": "2e4cdb5b40a4b0a7ebc1e2b6a7d1917f8c727f04826f4f808e0fbf4aec39d46b",
+  "events": 1125
+ },
+ "voided": [
+  "evt_1106"
+ ],
+ "summary": {
+  "hands": 5,
+  "doors": 0,
+  "pending": 0,
+  "dialogue": 0,
+  "stale_feed": 0,
+  "identity": 1
+ },
+ "findings": {
+  "hands": [
+   {
+    "context": "evt_1084",
+    "hand": "left",
+    "published": {
+     "item": "hatch",
+     "label": "holding the hatch open"
+    },
+    "last_structured": null,
+    "structured_event": "evt_1060",
+    "class": "projection_defect",
+    "note": "the published context is the authority; holding a non-inventory thing (hatch, rake) was never written as a structured hand record, so any projection built only from equipment_change shows the hand free"
+   },
+   {
+    "context": "evt_1231",
+    "hand": "left",
+    "published": {
+     "item": "rake",
+     "label": "the rake, in both hands"
+    },
+    "last_structured": null,
+    "structured_event": "evt_1213",
+    "class": "projection_defect",
+    "note": "the published context is the authority; holding a non-inventory thing (hatch, rake) was never written as a structured hand record, so any projection built only from equipment_change shows the hand free"
+   },
+   {
+    "context": "evt_1231",
+    "hand": "right",
+    "published": {
+     "item": "rake",
+     "label": "the rake, in both hands"
+    },
+    "last_structured": null,
+    "structured_event": "evt_1213",
+    "class": "projection_defect",
+    "note": "the published context is the authority; holding a non-inventory thing (hatch, rake) was never written as a structured hand record, so any projection built only from equipment_change shows the hand free"
+   },
+   {
+    "context": "evt_1385",
+    "hand": "left",
+    "published": {
+     "item": "blaster",
+     "label": "on the blaster in Wick's hand, holding the aim"
+    },
+    "last_structured": null,
+    "structured_event": "evt_1374",
+    "class": "projection_defect",
+    "note": "the published context is the authority; holding a non-inventory thing (hatch, rake) was never written as a structured hand record, so any projection built only from equipment_change shows the hand free"
+   },
+   {
+    "context": "evt_1400",
+    "hand": "left",
+    "published": {
+     "item": "wick_lantern",
+     "label": "Wick's lantern, lit"
+    },
+    "last_structured": null,
+    "structured_event": "evt_1390",
+    "class": "projection_defect",
+    "note": "the published context is the authority; holding a non-inventory thing (hatch, rake) was never written as a structured hand record, so any projection built only from equipment_change shows the hand free"
+   }
+  ],
+  "doors": [],
+  "pending": [],
+  "dialogue": [],
+  "stale_feed": [],
+  "cursor": {
+   "state_revision": 1125,
+   "state_ledger_head": "evt_1417",
+   "record_events": 1125,
+   "last_event": "evt_1417",
+   "context_event": "evt_1417"
+  },
+  "identity": [
+   {
+    "targets": [
+     "barn_door",
+     "shed_door"
+    ],
+    "events": {
+     "barn_door": [
+      "evt_0313",
+      "evt_0330",
+      "evt_0348",
+      "evt_0408"
+     ],
+     "shed_door": [
+      "evt_0828",
+      "evt_0830"
+     ]
+    },
+    "class": "authoritative_state_defect",
+    "note": "one physical door under two target ids; a target-keyed projection shows it barred and open at once. Fix: a GM-published alias/correction event, never an edit to history."
+   }
+  ]
+ }
+}
