@@ -234,7 +234,10 @@
     var free = (c.budget || {}).object_interaction == null ? 1 : c.budget.object_interaction;
     var costly = (chosen || []).filter(function (id) { var x = (c.objects || []).filter(function (y) { return y.id === id; })[0]; return x && x.cost !== "none" && !x.by; });
     var idx = costly.indexOf(o.id), before = idx >= 0 ? idx : costly.length;
-    return (before < free ? (idx >= 0 ? "uses your object interaction" : "would use your object interaction") : (idx >= 0 ? "uses your action (object interaction already used)" : "would use your action (object interaction already planned)")) + hands;
+    if (before < free) return (idx >= 0 ? "uses your object interaction" : "would use your object interaction") + hands;
+    // CC-011: the action stands in for another object interaction only where the active ruleset says so (one source: rulesOf)
+    if (!(T.rulesOf && T.rulesOf(c).extra_object_interaction === "action")) return "no object interaction left; this ruleset has no Action-for-Object conversion" + hands;
+    return (idx >= 0 ? "uses your action (object interaction already used)" : "would use your action (object interaction already planned)") + hands;
   }
   function budget(c, r) {
     if (c.mode !== "combat") return '<div class="note">Scene: no initiative and no action economy. Group what Aero intends into sequences, in order. The GM plays the whole plan in one pass and stops only when the world interrupts or something needs your decision. Hands, gear, distance and time still apply.</div>';
