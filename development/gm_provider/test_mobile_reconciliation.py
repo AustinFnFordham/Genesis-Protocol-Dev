@@ -370,7 +370,16 @@ class DiskRecovery(unittest.TestCase):
             self.assertEqual(client.get("/v1/campaigns/shared-1/state", headers=player).status_code, 404)
             self.assertEqual(client.post("/mcp", headers=player).status_code, 401)
             self.assertEqual(client.post(root + "/provider", headers=player, json={}).status_code, 404)
-            start = client.get(root + "/state", headers=player).json()["cursor"]
+            opening = client.get(root + "/state", headers=player).json()
+            start = opening["cursor"]
+            manifest = opening["capability_manifest"]
+            self.assertEqual(manifest["schema"], "genesis-capability-manifest/0.1")
+            self.assertEqual(manifest["version"], "1")
+            self.assertEqual(manifest["generated_from"]["context_id"], start["context_id"])
+            self.assertEqual(manifest["authored_by"], "server")
+            self.assertIn("inspect_remote", manifest["supported"]["options"])
+            self.assertFalse(manifest["limited"])
+            self.assertRegex(manifest["digest"], r"^[0-9a-f]{8}$")
             guard.expected_generation = "invalid-generation"
             self.assertEqual(client.post(root + "/actions", headers=player, json=action).status_code, 503)
             self.assertIsNone(pilot.recovery()["in_flight"])
@@ -395,11 +404,29 @@ class DiskRecovery(unittest.TestCase):
             proposal["events"].append({"kind": "observation", "actor": "aero", "visibility": "player",
                                        "summary": "Aero quietly notes the inspection in his log.",
                                        "details": {"step_id": "custom"}})
+            bare_event = {"kind": "reservation_reconciled", "details": {"charged": {"action": 1}}}
+            refusal = call("genesis_commit", run=run, body={**proposal, "events": [*proposal["events"], bare_event]})
+            self.assertTrue(any(problem["code"] == "RESERVED_KIND"
+                                for problem in refusal["result"]["error"]["problems"]), refusal)
+            unknown = [{"step_id": "undeclared", "substeps": [{"status": "completed", "text": "Invented"}]}]
+            refusal = call("genesis_commit", run=run, body={**proposal, "substeps": unknown})
+            self.assertEqual(refusal["result"]["error"]["code"], "BAD_SUBSTEPS")
+            proposal["substeps"] = [
+                {"step_id": "check", "substeps": [{"status": "completed", "text": "Inspect the remote"}]},
+                {"step_id": "custom", "substeps": [{"status": "completed", "text": steps[1]["text"]}]},
+            ]
             committed = call("genesis_commit", run=run, body=proposal)
             self.assertEqual(committed["result"]["publication"]["status"], "published", committed)
             state = client.get(root + "/state", headers=player).json()
             self.assertGreater(state["cursor"]["revision"], start["revision"])
             self.assertNotIn("CANARY", json.dumps(state))
+            self.assertEqual(state["capability_manifest"]["generated_from"]["context_id"], state["cursor"]["context_id"])
+            outcomes = state["state"]["contest_declaration"]["substeps"]
+            self.assertEqual([item["step_id"] for item in outcomes], ["check", "custom"])
+            self.assertEqual(outcomes[1]["text"], steps[1]["text"])
+            self.assertTrue(all(item["event_id"].startswith("evt_") for item in outcomes))
+            self.assertTrue(client.post(root + "/actions", headers=player, json=action).json()["duplicate"])
+            self.assertEqual(client.get(root + "/state", headers=player).json()["cursor"], state["cursor"])
             status_path = f"{root}/actions/{action['action_id']}"
             self.assertEqual(client.get(status_path, headers=player).json()["status"], "committed")
             gemini = call("genesis_refresh", provider="gemini-client")

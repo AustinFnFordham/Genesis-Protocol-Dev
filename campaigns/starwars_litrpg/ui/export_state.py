@@ -213,6 +213,18 @@ def build(ev=None, campaign_dir=None, campaign_id=None):
         contest = {"event_id": declaration_event["event_id"],
                    "steps": [{"id": step["id"], "label": str(step.get("text") or step.get("option") or step["type"])[:160]}
                              for step in declaration_event.get("details", {}).get("declaration", {}).get("steps", []) if step.get("id")]}
+        action_id = declaration_event.get("details", {}).get("action_id")
+        substeps = [
+            {"event_id": event["event_id"], "step_id": event["details"]["step_id"],
+             "index": event["details"]["index"], "status": event["details"]["status"],
+             "text": player_text(event["details"]["text"]),
+             "reason": player_text(event["details"]["reason"]) if event["details"].get("reason") else None}
+            for event in ev[ev.index(declaration_event) + 1:]
+            if event["kind"] == "substep_resolved"
+            and campaign_id == "datapad-pilot" and action_id and event["details"].get("action_id") == action_id
+        ]
+        if substeps:
+            contest["substeps"] = substeps
     experimental = {}
     config_path = rdir / "experimental_resolution.json"
     if config_path.exists():

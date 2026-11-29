@@ -445,6 +445,7 @@ def build(shared, env=None, *, local_reads=False):
         if gateway.store.scope != gateway.store.repo / "staging" / DATAPAD_PILOT or (gateway.store.repo / "staging/shared-1").exists():
             raise ValueError("Use a separate Datapad pilot authority checkout")
         local_reads = True
+        gateway.pilot_gameplay = True
     providers = {name: SessionProvider(name) for name in tokens} if player_token else {}
     app = App({gateway.id: gateway}, providers, player_token, gm_tokens=tokens)
     writes = env.get('GENESIS_MCP_ENABLE_WRITES') == '1'
