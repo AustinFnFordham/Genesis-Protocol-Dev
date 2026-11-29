@@ -227,30 +227,45 @@
 
   function budget(c, r) {
     if (c.mode !== "combat") return '<div class="note">Scene: no initiative and no action economy. Group what Aero intends into sequences, in order. The GM plays the whole plan in one pass and stops only when the world interrupts or something needs your decision. Hands, gear, distance and time still apply.</div>';
-    var b = c.budget || {}, u = r.used;
-    function p(name, used, txt) { return '<span class="pill ' + (used ? "used" : "ok") + '">' + name + ": " + txt + "</span>"; }
-    function cap(k, fallback) { return b[k] == null ? fallback : b[k]; }
-    function slot(name, k, fallback) { var total = cap(k, fallback), planned = u[k] || 0;
-      return p(name, planned >= total, Math.max(0, total - planned) + " remaining" + (planned ? " · " + planned + " planned" : "")); }
-    return '<div class="budget" id="liveBudget">' + slot("Action", "action", 1) +
-      p("Movement", u.movement_ft > 0, Math.max(0, cap("movement_ft", c.speed_ft || 0) - u.movement_ft) + "/" + cap("movement_ft", c.speed_ft || 0) + " ft remaining") +
-      slot("Bonus", "bonus_action", 1) + slot("Reaction", "reaction", 1) + slot("Object", "object_interaction", 1) +
-      (ui.note && String(ui.note).trim() && !c.reaction_prompt ? '<span class="pill provisional" id="notePending">Your note: the GM rules its cost (it may use your action)</span>' : "") +
-      (u.provisional_action ? '<span class="pill provisional" title="Held for your custom step until the GM rules its cost; an unused action comes back.">Provisional: ' + u.provisional_action + " action held for the GM's ruling</span>" : "") + "</div>";
+    // CC-010.1: an action-economy tracker. Each slot is a light: available, planned (in this draft), reserved (held for a GM ruling,
+    // not spent), spent (already used this turn). Text always says the numbers; colour and shape only repeat them.
+    var b = c.budget || {}, u = r.used || {}, res = u.reserved || {}, START = { action: 1, bonus_action: 1, reaction: 1, object_interaction: 1 };
+    function light(name, k) {
+      var left = b[k] == null ? START[k] : b[k], total = Math.max(left, START[k]), spent = Math.max(0, total - left), planned = u[k] || 0, held = res[k] || 0, rem = Math.max(0, left - planned);
+      var state = left <= 0 ? "spent" : held && planned >= left ? "reserved" : planned >= left ? "planned" : "available";
+      var txt = name + ": " + rem + " remaining" + (held ? " · " + held + " reserved for the GM's ruling" : "") + (planned - held > 0 ? " · " + (planned - held) + " planned" : "") + (spent ? " · " + spent + " spent" : "");
+      return '<span class="pill eco eco--' + state + " " + (state === "available" ? "ok" : state === "reserved" ? "provisional" : "used") + '"><span class="eco-dot" aria-hidden="true"></span>' + esc(txt) + "</span>";
+    }
+    var mvTotal = b.movement_ft == null ? (c.speed_ft || 0) : b.movement_ft, mvRem = Math.max(0, mvTotal - (u.movement_ft || 0));
+    var mv = '<span class="pill eco eco--move ' + (mvRem <= 0 && mvTotal > 0 ? "used" : "ok") + '">Movement: ' + mvRem + "/" + mvTotal + ' ft remaining <meter class="eco-meter" min="0" max="' + (mvTotal || 1) + '" value="' + mvRem + '" aria-hidden="true"></meter></span>';
+    var ammo = (c.weapons || []).filter(function (w) { return w && w.charges !== undefined; }).map(function (w) {   // owner D5: shown only when the context publishes it
+      var ch = w.charges, known = ch && typeof ch === "object" && ch.current != null && ch.max != null;
+      return '<span class="pill eco ammo">' + esc(w.label || w.id) + ": " + (known ? ch.current + "/" + ch.max + ' <meter class="eco-meter" min="0" max="' + ch.max + '" value="' + ch.current + '" aria-hidden="true"></meter>' : "charges unknown") + "</span>";
+    }).join("");
+    return '<div class="budget" id="liveBudget" aria-label="Action economy this turn">' + light("Action", "action") + mv + light("Bonus", "bonus_action") + light("Reaction", "reaction") + light("Object", "object_interaction") + ammo +
+      (ui.note && String(ui.note).trim() && !c.reaction_prompt ? '<span class="pill provisional" id="notePending">' + ((r.info || []).some(function (i) { return i.code === "NO_RESERVATION"; }) ? "Your note: nothing left to hold; the GM rules what it needs" : res.action ? "Your note: Main Action reserved until the GM rules its cost" : "Your note: the GM rules its cost (it may use your action)") + "</span>" : "") +
+      (function () { var noteHeld = ui.note && String(ui.note).trim() && res.action && (c.contract_features || []).indexOf("provisional_reservation") >= 0 ? 1 : 0, n = (u.provisional_action || 0) - noteHeld;   // one chip per reservation
+        return n > 0 ? '<span class="pill provisional" title="Held until the GM rules the cost; an unused action comes back.">Custom step' + (n > 1 ? "s" : "") + ": " + n + " action" + (n > 1 ? "s" : "") + " held for the GM's ruling</span>" : ""; })() + "</div>";
   }
+
   function checkPanel(r) {
-    var cls = r.legal ? (r.needs_confirmation ? "warn" : "") : "bad";
-    var head = r.crashed ? "Live check unavailable" : r.legal ? (r.needs_confirmation ? "Legal, with known risks" : r.warnings.length ? "Legal turn (with visible risks)" : "Legal turn") : "Not legal yet";
-    var h = '<div class="check ' + cls + '" aria-live="polite"><b>' + head + "</b>";
+    // CC-010.1: five honest states (ready / needs GM / unsupported in this fixture / illegal / stale or blocked); compact, details folded.
+    var pf = T.preflight ? T.preflight(r, ctxOf(view)) : { kind: r.legal ? "ready" : "illegal", head: r.legal ? "Ready to submit" : "Not allowed under the current rules", tone: r.legal ? "ok" : "bad" };
+    var cls = (pf.tone === "ok" ? "" : pf.tone) + (r.legal && r.needs_confirmation ? " risk" : "");
+    var h = '<div class="check ' + cls + ' pf pf--' + pf.kind + '" aria-live="polite"><b>' + esc(pf.head) + (r.legal && r.needs_confirmation ? " · known risks" : "") + "</b>";
+    if (pf.note) h += '<div class="note">' + esc(pf.note) + "</div>";
     r.errors.forEach(function (e) { h += '<div class="msg-err">' + esc(e.message) + "</div>"; });
+    if (r.preview.length) h += "<ol>" + r.preview.map(function (p) { return "<li>" + esc(p.text) + "</li>"; }).join("") + "</ol>";
+    // risks, halts and GM-ruled parts stay visible; only the standing explanation folds away
     r.warnings.forEach(function (w) { h += '<div class="msg-warn">' + esc(w.message) + "</div>"; });
     r.info.forEach(function (i) { h += '<div class="note">' + esc(i.message) + "</div>"; });
-    if (r.preview.length) h += "<ol>" + r.preview.map(function (p) { return "<li>" + esc(p.text) + "</li>"; }).join("") + "</ol>";
+    h += '<details class="pf-more"><summary>How preflight works</summary><div class="note">Preflight checks what is structurally possible and the risks Aero can see. It never predicts the dice; the world can still interrupt any step.' +
+         (pf.kind === "needs_gm" ? " Parts the GM must rule on are acceptable to submit, not yet judged legal." : "") + "</div></details>";
     if (r.alternatives.length) h += '<div class="note">Legal alternatives:</div><div class="sugg">' + r.alternatives.map(function (a, i) { return '<button class="chip" data-alt="' + i + '">' + esc(a.label) + "</button>"; }).join("") + "</div>";
     if (r.legal && r.needs_confirmation) h += '<label class="opt"><input type="checkbox" id="confirmRisk"' + (ui.confirmed ? " checked" : "") + '><span class="lbl">I understand these risks. Submit anyway.</span></label>';
-    h += '<div class="note">Preflight checks what is structurally possible and the risks Aero can see. It never predicts the dice; the world can still interrupt any step.</div>';
     return h + "</div>";
   }
+
 
   /* ---------- scene plan ---------- */
   var ICON = { ok: "✓", risky: "⚠", fix: "✕", waits: "⏸", gm: "✎", "case": "↳", branch: "⑂", invalidated: "⊘" };
@@ -270,7 +285,8 @@
       parts.push("gear: " + (g.length ? g.join("; ") : "nothing loose") + (packed ? "; " + packed + " items packed" : ""));
     }
     var lint = []; try { lint = T.contextLint(c).filter(function (f) { return f.level === "warn"; }); } catch (e) {}
-    return '<div class="now" role="status"><span class="pill ok">Now · committed</span> <span>' + esc(parts.join(" · ")) + "</span></div>" +
+    var cur = (view && (view.ledger_head || view.revision != null)) ? '<span class="note now-cursor"> as of ' + esc(view.ledger_head || "") + (view.revision != null ? " (rev " + esc(String(view.revision)) + ")" : "") + "</span>" : "";   // CC-010.1: the committed cursor this state reflects
+    return '<div class="now" role="status"><span class="pill ok">Now · committed</span> <span>' + esc(parts.join(" · ")) + "</span>" + cur + "</div>" +
       (lint.length ? '<div class="note deferred">Some checks are left to the GM for this moment: ' + esc(lint.map(function (f) { return f.code === "NO_HANDS" ? "what Aero holds" : f.code === "NO_AT" ? "where some actions can be done" : "a detail of the scene"; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join(", ")) + ". The Datapad will not guess them.</div>" : "");
   }
   function eqLabel(c, id) {
@@ -457,6 +473,15 @@
     function lbl(x) { return (x.condition && x.condition.text ? "Only if " + x.condition.text.replace(/^\s*(only\s+)?if\s+/i, "") + ": " : "") + (x.type === "speech" && x.text ? "Say: “" + x.text + "”" : x.type === "free" ? "Try: " + x.text : stepLabel(c, x)); }
     var h = '<div class="check warn interrupt" style="margin-top:8px"><b>' + esc(pr ? (STOPTXT[pr.stop_kind] || "Not done yet") : "Not done yet") + "</b>" + (c.pending_reason || (pr && pr.reason) ? "<div>" + esc(c.pending_reason || pr.reason) + "</div>" : "");
     if (pr && pr.completed) h += '<div class="note">' + (pr.completed > 1 ? pr.completed + " steps of your plan happened and are" : "1 step of your plan happened and is") + " in the story.</div>";
+    // CC-010.1: a compound custom step is broken down only where the GM's plan_result lists its parts; "completed" needs a known event.
+    if (pr && pr.substeps && T.compoundRows) {
+      var known = [].concat(view && view.feed || [], view && view.journal || [], view && view.events || []).map(function (e) { return { event_id: e.event_id || e.id }; });
+      var SW = { completed: "done", said: "said", interrupted: "interrupted", pending: "not done yet", unattempted: "not attempted", unverified: "reported, no event yet", blocked: "blocked", paused: "paused", cancelled: "cancelled", skipped: "skipped", suspended: "set aside" };
+      Object.keys(pr.substeps).forEach(function (sid) {
+        var rows = T.compoundRows({ id: sid }, pr, known);
+        h += '<ul class="compound" aria-label="Parts of your step">' + rows.map(function (x) { return '<li class="cmp cmp--' + esc(x.status) + '"><b>' + esc(x.text) + "</b>: " + esc(SW[x.status] || x.status) + (x.reason ? " (" + esc(x.reason) + ")" : "") + "</li>"; }).join("") + "</ul>";
+      });
+    }
     GROUPS.forEach(function (g) {
       var xs = ps.filter(function (x) { return (x.status || "pending") === g[0]; });
       if (!xs.length) return;
@@ -489,7 +514,7 @@
     var h = '<div class="panel composer"><div class="row" style="justify-content:space-between"><h2 style="margin:0">' + esc(c.actor_name || "Aero") + "’s turn" + (c.mode === "combat" ? " · round " + esc(c.round) : "") + "</h2>" +
       '<div class="seg" role="group" aria-label="Compose mode"><button data-mode="build" aria-pressed="' + (ui.mode === "build") + '">Build</button><button data-mode="write" aria-pressed="' + (ui.mode === "write") + '">Write</button></div></div>' +
       renderResolutionControls(v, busy || phase) + (typeof GenesisWhisper !== "undefined" && GenesisWhisper.reviewOn(v) ? GenesisWhisper.reviewCard(v, s, !!(busy || phase)) : "") + (WHon() && !c.reaction_prompt ? GenesisWhisper.panel(c, s) : "") + renderEncounter(c) + budget(c, r) + renderAlt(busy) + renderPending(c) + ((c.notes || []).length ? '<div class="check warn" style="margin-top:8px"><b>What you notice</b>' + c.notes.map(function (n) { return "<div>" + esc(n) + "</div>"; }).join("") + "</div>" : "") +
-      (scene ? renderNow(c) : "") + "<fieldset" + dis + ' style="border:0;margin:0;padding:0;min-width:0">';
+      renderNow(c) + "<fieldset" + dis + ' style="border:0;margin:0;padding:0;min-width:0">';
     if (ui.mode === "write") {
       h += '<textarea id="w_write" placeholder="Describe the whole plan in your own words, in order. Put speech in quotes." style="margin-top:10px">' + esc(ui.write) + "</textarea>" +
         '<div class="note" id="readAs">Read as: ' + esc(r.preview.map(function (p) { return p.text; }).join(" → ") || "nothing matched yet") + "</div>" + readAsSteps(c, r, stat) +

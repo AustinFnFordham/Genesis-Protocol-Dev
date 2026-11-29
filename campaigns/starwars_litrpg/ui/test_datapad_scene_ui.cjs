@@ -36,7 +36,7 @@ function ok(c, name, extra) { if (c) console.log("ok", name); else { fails++; co
   ok(await page.locator('[data-pal="object:take_torch"]').isDisabled(), "taking the torch from 35 ft is disabled until a move is planned");
   await add("object:holster_blaster"); await add("move:to_silo_door"); await add("object:take_torch");
   let t = await live();
-  ok(/Legal turn/.test(t), "holster → walk → take torch is legal", t);
+  ok(/Ready to submit/.test(t), "holster → walk → take torch is legal", t);
   const items = await page.locator("#liveCheck ol li").allInnerTexts();
   ok(/Holster/.test(items[0]) && /Silo Three/.test(items[1]) && /welding torch/.test(items[2]), "preview keeps the player's order", items);
   ok(!/uses your action|free object interaction/.test(t), "no combat economy labels in scene preview", t);
@@ -49,10 +49,10 @@ function ok(c, name, extra) { if (c) console.log("ok", name); else { fails++; co
   const torch = await sid(2);
   await page.click(`[data-up="${torch}"]`); await page.waitForTimeout(60); await page.click(`[data-up="${torch}"]`); await page.waitForTimeout(80);
   t = await live();
-  ok(/Not legal yet/.test(t) && /Take the welding torch/.test(t) && await page.locator("li.st-fix").count() === 1, "taking the torch before moving is marked on the step", t);
+  ok(/Not allowed under the current rules/.test(t) && /Take the welding torch/.test(t) && await page.locator("li.st-fix").count() === 1, "taking the torch before moving is marked on the step", t);
   ok(await page.locator("#submitTurn").isDisabled(), "submit disabled while physically impossible");
   await page.click(`[data-down="${torch}"]`); await page.waitForTimeout(60); await page.click(`[data-down="${torch}"]`); await page.waitForTimeout(80);
-  ok(/Legal turn/.test(await live()), "reordering back makes it legal");
+  ok(/Ready to submit/.test(await live()), "reordering back makes it legal");
 
   // conditional intent: ask first, cut only if...; the GM stops there
   await page.click("#clearTurn"); await page.waitForTimeout(80);
@@ -94,7 +94,7 @@ function ok(c, name, extra) { if (c) console.log("ok", name); else { fails++; co
   c = await composer();
   ok(await page.locator(".plan li.step").count() === 2 && /continued/i.test(c), "Continue loads them as authorized steps", c);
   await page.click(`[data-cond="${await sid(0)}"]`); await page.waitForTimeout(60);  // the player drops the condition: their decision
-  ok(/Legal turn/.test(await live()), "continued steps validate");
+  ok(/Ready to submit/.test(await live()), "continued steps validate");
 
   // read-only timing panel from usage records
   await page.evaluate(() => { const v = window.__store["view/state"];

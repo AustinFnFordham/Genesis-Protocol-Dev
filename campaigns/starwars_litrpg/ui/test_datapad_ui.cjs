@@ -52,7 +52,7 @@ function ok(cond, name, extra) { if (cond) console.log("ok", name); else { failu
   await page.fill("#w_write", "I ignite my lightsaber, use Burst, ready a strike against the first dog that lunges, and retreat toward the ramp.");
   await page.waitForTimeout(500);
   const chk = await page.locator(".check").innerText();
-  ok(/Not legal yet/.test(chk) && /both require your primary action/.test(chk), "illegal composite flagged before submit", chk);
+  ok(/Not allowed under the current rules/.test(chk) && /both require your primary action/.test(chk), "illegal composite flagged before submit", chk);
   ok(/prone does not automatically prevent an opportunity attack/.test(chk), "prone opportunity-attack warning shown");
   ok(await page.locator("#submitTurn").isDisabled(), "submit disabled while illegal");
   ok(await page.locator("[data-alt]").count() >= 2, "legal alternatives offered");

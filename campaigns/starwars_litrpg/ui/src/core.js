@@ -138,7 +138,8 @@
     var rows = olderEntries(v, "feed").concat(v.feed);
     return journalSection("feed") + '<summary>Previous Turns</summary>' + olderButton(v, "feed", "Load earlier narrative") +
       '<div class="feed previous-history">' + rows.map(function (row) {
-        return '<div data-eid="' + esc(row.event_id) + '"><b>' + esc(row.who === "player" ? "Aero" : "Narrator") + '</b>' + paras(row.text) + '</div>';
+        // CC-010.1: narrative is history; it is labelled with the record point it was written at, never presented as current state
+        return '<div class="hist-row" data-eid="' + esc(row.event_id) + '"><b>' + esc(row.who === "player" ? "Aero" : "Narrator") + '</b> <span class="pill hist">As of ' + esc(row.event_id || "an earlier turn") + "</span>" + paras(row.text) + '</div>';
       }).join("") + '</div></details>';
   }
 

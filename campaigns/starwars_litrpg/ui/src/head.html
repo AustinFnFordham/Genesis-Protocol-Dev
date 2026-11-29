@@ -117,6 +117,17 @@ details p { margin: 4px 0 0; font-size: 13px; color: var(--dim); }
 .composer .budget { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--panel); padding-block: 6px; }
 .pill.provisional { border-style: dashed; }
 #w_note.note-area { margin-top: 10px; min-height: 60px; }
+/* CC-010.1 action-economy lights (owner D5 idea): shape + text carry the state; colour only repeats it */
+.eco { display: inline-flex; align-items: center; gap: 6px; }
+.eco-dot { width: 10px; height: 10px; transform: rotate(45deg); border: 2px solid currentColor; background: currentColor; flex: none; }
+.eco--planned .eco-dot { background: transparent; }
+.eco--reserved .eco-dot { background: transparent; border-style: dashed; }
+.eco--spent { opacity: .55; } .eco--spent .eco-dot { background: transparent; opacity: .5; }
+@media (prefers-reduced-motion: no-preference) { .eco--reserved .eco-dot { animation: eco-hold 1.6s ease-in-out infinite; } .eco--spent .eco-dot { animation: eco-off .5s steps(3) 1; } }
+@keyframes eco-hold { 50% { opacity: .35; } } @keyframes eco-off { 0% { opacity: 1; } 40% { opacity: .2; } 70% { opacity: .8; } 100% { opacity: .5; } }
+.eco-meter { width: 56px; height: 8px; }
+.pill.hist { opacity: .75; font-size: .75em; } .now-cursor { margin-inline-start: 6px; }
+.check.pf details.pf-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 /* CC-010: checkbox rows are full-height touch targets */
 label.note:has(> input[type=checkbox]), label.tap-row { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .pill.used { opacity: .55; text-decoration: line-through; }
