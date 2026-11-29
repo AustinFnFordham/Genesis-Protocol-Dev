@@ -72,5 +72,40 @@
     var total = Math.round(items.reduce(function (a, b) { return a + b.points; }, 0) * 100) / 100;
     return { total: total, items: items, rules: FLOW_RULES, cap_per_turn: 5, mechanical_effect: "none", note: "Presentation only; computed from accepted events." };
   }
-  return { generateName: generateName, blurb: blurb, Inspiration: Inspiration, flow: flow, FLOW_RULES: FLOW_RULES, stateKey: stateKey };
+  // ---------------- Combat Flow v2 (CC-010.2 ruling 7, owner's model; optional, nonmechanical) ----------------
+  // Only committed events count. Three signals, +1 each: a legal combination ATTEMPT supported by committed evidence (dice
+  // outcome irrelevant), a meaningful CONTEXTUAL ADAPTATION, and a COMPLETED multi-step combination. An adaptation is a committed
+  // action that names (responds_to) an earlier committed change in the same encounter — environment, condition, or another
+  // actor's action or movement — and is not a repeat of the actor's own last pid or a trivial act. Cap 3 per turn; each event once;
+  // a signature that already scored twice in the encounter scores nothing more.
+  var FLOW2 = { combination_attempt: 1, contextual_adaptation: 1, multi_step_completed: 1, cap_per_turn: 3, max_repeats: 2 };
+  var TRIVIAL = ["move", "speak", "wait", "hold", "end_turn"];
+  var CHANGE_KINDS = ["environment_change", "condition_applied", "condition_removed", "npc_action", "attack_resolved", "movement", "cover_changed"];
+  function flow2(events, opts) {
+    opts = opts || {}; if (opts.enabled === false) return null;
+    var committed = (events || []).filter(function (e) { return e && e.event_id && e.committed === true; }), byId = {}, seen = {}, sig = {}, perTurn = {}, lastPid = {}, items = [], refused = [];
+    committed.forEach(function (e, i) { byId[e.event_id] = { e: e, i: i }; });
+    committed.forEach(function (e, i) {
+      if (seen[e.event_id]) return; seen[e.event_id] = 1;
+      if (opts.actor && e.actor !== opts.actor && e.kind !== "combo_confirmed") { if (e.actor) lastPid[e.actor] = e.pid || lastPid[e.actor]; return; }
+      var signal = null, key = null, why = null;
+      if (e.kind === "combo_attempted" && e.legal === true) { signal = "combination_attempt"; key = "attempt:" + e.combo; why = "tried " + e.combo + (e.dice_failed ? " (the dice failed; the idea still counts)" : ""); }
+      else if (e.kind === "combo_confirmed") { signal = "multi_step_completed"; key = "complete:" + e.combo; why = "completed " + e.combo; }
+      else if (e.kind === "action_resolved" && e.responds_to) {
+        var ref = byId[e.responds_to];
+        if (!ref || ref.i >= i) refused.push({ event_id: e.event_id, why: "responds to an uncommitted or later event" });
+        else if (CHANGE_KINDS.indexOf(ref.e.kind) < 0 || ref.e.encounter !== e.encounter) refused.push({ event_id: e.event_id, why: "not a change in this encounter" });
+        else if (TRIVIAL.indexOf(e.pid) >= 0) refused.push({ event_id: e.event_id, why: "trivial act" });
+        else if (lastPid[e.actor] === e.pid) refused.push({ event_id: e.event_id, why: "same move as last time" });
+        else { signal = "contextual_adaptation"; key = "adapt:" + e.pid + ":" + ref.e.kind; why = e.pid + " in answer to " + ref.e.kind + " (" + ref.e.event_id + ")"; }
+      }
+      if (e.kind === "action_resolved" && e.actor) lastPid[e.actor] = e.pid;
+      if (!signal) return;
+      sig[key] = (sig[key] || 0) + 1; if (sig[key] > FLOW2.max_repeats) { refused.push({ event_id: e.event_id, why: "repeated pattern" }); return; }
+      var t = e.turn, used = perTurn[t] || 0; if (used >= FLOW2.cap_per_turn) { refused.push({ event_id: e.event_id, why: "turn cap reached" }); return; }
+      perTurn[t] = used + 1; items.push({ event_id: e.event_id, turn: t, signal: signal, points: FLOW2[signal], why: why });
+    });
+    return { version: 2, total: items.length, items: items, not_counted: refused, rules: FLOW2, mechanical_effect: "none", note: "Presentation only; computed from committed events." };
+  }
+  return { generateName: generateName, blurb: blurb, Inspiration: Inspiration, flow: flow, FLOW_RULES: FLOW_RULES, flow2: flow2, FLOW2: FLOW2, stateKey: stateKey };
 });
