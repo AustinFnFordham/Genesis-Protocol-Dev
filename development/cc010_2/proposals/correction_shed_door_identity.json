@@ -1,0 +1,18 @@
+{
+ "schema": "genesis-correction-proposal/0.1",
+ "id": "corr_shed_door_identity",
+ "status": "proposed",
+ "append_only": true,
+ "campaign": "hask_meadow_r2",
+ "proposed_on": "2026-11-29",
+ "proposed_by": "cc010.2 audit (development/cc010_1/projection_audit.cjs)",
+ "applies_to": "projections only; no committed event is edited or removed",
+ "event_candidate": {
+  "kind": "world_correction",
+  "summary": "Identity correction: 'barn_door' (evt_0313-evt_0408) and 'shed_door' (evt_0828-evt_0830) are the same object, the dig crew's shed door.",
+  "details": { "object": "shed_door", "aliases": ["barn_door"], "evidence": ["evt_0330", "evt_0348", "evt_0828", "evt_0830"] }
+ },
+ "stable_ids": { "shed_door": { "aliases": ["barn_door"], "label": "the dig crew's shed door" } },
+ "policy": "From adoption on, environment_change targets must use the registry's canonical id; an alias in a new event is a lint error (targetIdLint).",
+ "requires": "GM/owner approval, then a GM-appended world_correction event through the normal processor"
+}

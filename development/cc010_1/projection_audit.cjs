@@ -5,9 +5,10 @@
 const fs = require("fs"), path = require("path"), crypto = require("crypto");
 const REPO = path.join(__dirname, "../.."), EVP = "campaigns/starwars_litrpg/runs/hask_meadow_r2/records/events.jsonl";
 const lower = (s) => String(s || "").toLowerCase();
+function loadProposals() { const dir = path.join(REPO, "development/cc010_2/proposals"); return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"))) : []; }
 function audit(opts) {
   opts = opts || {};
-  const raw = fs.readFileSync(path.join(REPO, EVP)), ev = raw.toString("utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
+  const raw = opts.events ? Buffer.from(opts.events.map((e) => JSON.stringify(e)).join("\n")) : fs.readFileSync(path.join(REPO, EVP)), ev = opts.events || raw.toString("utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
   const voided = new Set(ev.filter((e) => e.kind === "ruling_void").flatMap((e) => [].concat((e.details || {}).voids || (e.details || {}).voided || (e.details || {}).event_id || [])));
   ev.filter((e) => e.kind === "ruling_void").forEach((e) => { const m = String(e.summary).match(/evt_\d{4}/g); if (m) m.forEach((x) => voided.add(x)); });
   const out = { hands: [], doors: [], pending: [], dialogue: [], stale_feed: [] };
@@ -16,14 +17,17 @@ function audit(opts) {
   // D: door state from environment changes (authoritative), compared with later scene headers / context summaries
   // Identity split found in the committed record: the dig crew's shed door is target "barn_door" (evt_0313-evt_0408) and
   // "shed_door" (evt_0828-evt_0830). Evidence: evt_0330 / evt_0348 summaries both say "The dig crew's shed door".
-  const ALIASES = { barn_door: "shed_door" }, canon = (t) => ALIASES[t] || t;
+  // CC-010.2 ruling 4: aliases come from append-only correction proposals/events, never hard-coded and never by editing history.
+  const ALIASES = {}; [].concat(opts.proposals || loadProposals()).forEach((pr) => Object.entries(pr.stable_ids || {}).forEach(([id, v]) => (v.aliases || []).forEach((a) => (ALIASES[a] = id))));
+  ev.filter((e) => e.kind === "world_correction" && e.details && e.details.aliases).forEach((e) => e.details.aliases.forEach((a) => (ALIASES[a] = e.details.object)));
+  const canon = (t) => ALIASES[t] || t;
   const doorState = {}; const DOOR = /\b(open|opened|stands open|shut|closed|barred|unbarred)\b/;
   const norm = (c) => /unbarred/.test(c) ? "shut_unbarred" : /barred/.test(c) ? "barred" : /open/.test(c) ? "open" : /shut|closed/.test(c) ? "shut" : null;
   let prevPending = null, prevPendingEvt = null, declBetween = null, lastDecl = null, speechWindow = null;
   ev.forEach((e, i) => {
     if (voided.has(e.event_id)) return;
     const d = e.details || {};
-    if (e.kind === "equipment_change" && d.hands) { lastHands = d.hands; lastHandsEvt = e.event_id; }
+    if ((e.kind === "equipment_change" || e.kind === "hand_state") && d.hands) { lastHands = d.hands; lastHandsEvt = e.event_id; }   // ruling 5: held non-inventory objects as structured hand_state
     if (e.kind === "environment_change" && d.target && /door/.test(d.target)) { const st = norm(lower(d.change)); if (st) doorState[canon(d.target)] = { state: st, event: e.event_id, target_as_recorded: d.target }; }
     if (e.kind === "player_declaration") { declBetween = e; lastDecl = e; }
     if (e.kind === "turn_context") {
@@ -58,9 +62,10 @@ function audit(opts) {
   });
   // N: the Datapad export must not surface voided events as current
   const stP = path.join(REPO, "development/.qa/state_hask.json");
-  if (fs.existsSync(stP)) { const st = JSON.parse(fs.readFileSync(stP, "utf8")); (st.feed || []).concat(st.journal || []).forEach((f) => { const id = f.event_id || f.id; if (id && voided.has(id)) out.stale_feed.push({ event: id, class: "projection_defect", note: "voided event shown in feed/journal" }); });
+  if (!opts.events && fs.existsSync(stP)) { const st = JSON.parse(fs.readFileSync(stP, "utf8")); (st.feed || []).concat(st.journal || []).forEach((f) => { const id = f.event_id || f.id; if (id && voided.has(id)) out.stale_feed.push({ event: id, class: "projection_defect", note: "voided event shown in feed/journal" }); });
     out.cursor = { state_revision: st.revision, state_ledger_head: st.ledger_head, record_events: ev.length, last_event: ev[ev.length - 1].event_id, context_event: (st.turn_context || {}).context_id || null }; }
   const keyed = {}; ev.filter((e) => e.kind === "environment_change" && e.details && e.details.target).forEach((e) => { (keyed[e.details.target] = keyed[e.details.target] || []).push(e.event_id); });
+  out.aliases_applied = ALIASES;
   out.identity = Object.keys(ALIASES).filter((k) => keyed[k] && keyed[ALIASES[k]]).map((k) => ({ targets: [k, ALIASES[k]], events: { [k]: keyed[k], [ALIASES[k]]: keyed[ALIASES[k]] }, class: "authoritative_state_defect",
     note: "one physical door under two target ids; a target-keyed projection shows it barred and open at once. Fix: a GM-published alias/correction event, never an edit to history." }));
   return { schema: "genesis-cc010.1-projection-audit/0.1", canonical: false, source: { path: EVP, sha256: crypto.createHash("sha256").update(raw).digest("hex"), events: ev.length }, voided: [...voided].sort(),
