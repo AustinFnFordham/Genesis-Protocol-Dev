@@ -1,0 +1,3595 @@
+{
+  "schema": "genesis-design-candidate-index/0.1",
+  "status": "DESIGN ONLY; NOT CANONICAL REGISTRY OR RUNTIME INPUT",
+  "source_blobs": [
+    "92894f02f91ec66227344fa279fac1198f102046",
+    "8ad3107af59ee0935ec8af8984b1ab501fecc4fb"
+  ],
+  "notes": [
+    "Generated directly from v0.8/v0.9 tables; source draft mechanics retained, convergence changes in accompanying v1.0 report override conflicts.",
+    "No canonical URIDs or controlled tags asserted. External/source prerequisites represented as text and blockers, not invented registry targets.",
+    "Conditional alias Reversal Opportunity resolves to exactly one eligible target; no separate ability.",
+    "Clear Space R15 uses existing Disengaging Release target, not duplicate.",
+    "Acyclic check conservatively includes all OR edges; internal integrity only."
+  ],
+  "entities": [
+    {
+      "id": "candidate.capability.grappling",
+      "name": "Grappling",
+      "type": "candidate_capability",
+      "source_profile": "grapple",
+      "status": "design_only"
+    },
+    {
+      "id": "candidate.maneuver.secure_grip",
+      "name": "Secure Grip",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Before retention roll +1d4, SR.",
+      "flavor_source_draft": "Disciplined hold.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "retention",
+        "contest_modifier"
+      ],
+      "weight_candidate": 1,
+      "acquisition_gate_text": "Verified retention.",
+      "relationship_notes_unresolved": "Perfect Hold / escape; grapple_modifier.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.balance_break",
+      "name": "Balance Break",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Before authorized Shove vs held target +1d4, SR.",
+      "flavor_source_draft": "Disrupt balance.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "shove",
+        "setup"
+      ],
+      "weight_candidate": 1,
+      "acquisition_gate_text": "Legal Shove.",
+      "relationship_notes_unresolved": "Controlled Throw / target contest; grapple_modifier.",
+      "blockers": [
+        "source_shove_resolution"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.controlled_drag",
+      "name": "Controlled Drag",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Ignore first5ft additional movement cost from dragging, SR; no extra movement.",
+      "flavor_source_draft": "Move with weight.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "drag",
+        "movement"
+      ],
+      "weight_candidate": 1,
+      "acquisition_gate_text": "Legal drag.",
+      "relationship_notes_unresolved": "Mobility / reach, terrain.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.flow_reversal",
+      "name": "Flow Reversal",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reaction immediately after successful escape; normal initiating grapple vs former holder, SR; failure leaves escape intact.",
+      "flavor_source_draft": "Freedom becomes control.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "escape",
+        "reversal",
+        "reaction"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Escape capability; free hand.",
+      "relationship_notes_unresolved": "Controlled Throw / reach; reactive_counter_grapple.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.controlled_throw",
+      "name": "Controlled Throw",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main vs held target, win contest to establish prone, SR, no damage.",
+      "flavor_source_draft": "Timing and leverage.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "takedown",
+        "prone"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Legal target and hold.",
+      "relationship_notes_unresolved": "Ground Transition / contest.",
+      "blockers": [
+        "source_shove_comparison"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.ground_transition",
+      "name": "Ground Transition",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main vs held prone target, win contest to establish ground control, SR.",
+      "flavor_source_draft": "Purposeful position.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "ground_control",
+        "transition"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Control contract supported.",
+      "relationship_notes_unresolved": "Positional Sweep / escape.",
+      "blockers": [
+        "standing_rule_migration",
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.counterhold",
+      "name": "Counterhold",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reaction after enemy fails initiating grapple; attempt own grapple, SR.",
+      "flavor_source_draft": "Exploit failed control.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "counter",
+        "reaction"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Free hand/valid target.",
+      "relationship_notes_unresolved": "Counter Mastery / reaction availability.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.protective_restraint",
+      "name": "Protective Restraint",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main vs held target, win contest to establish escapable control, SR.",
+      "flavor_source_draft": "Contain without injury.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "non_damaging",
+        "control"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Control contract supported.",
+      "relationship_notes_unresolved": "Superior Control / escape.",
+      "blockers": [
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.positional_sweep",
+      "name": "Positional Sweep",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main under eligible ground control, contest to reverse hold/control, SR.",
+      "flavor_source_draft": "Turn disadvantage into opportunity.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "sweep",
+        "reversal"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Reciprocal hold legal.",
+      "relationship_notes_unresolved": "Control Transition / size and hand constraints.",
+      "blockers": [
+        "control_runtime",
+        "reciprocal_hold_atomicity"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.adaptive_grip",
+      "name": "Adaptive Grip",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reroll failed retention, use new result, SR.",
+      "flavor_source_draft": "Adapt to changing pressure.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "retention",
+        "reroll"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Verified retention.",
+      "relationship_notes_unresolved": "Secure Grip / escape; no stacked rerolls.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.control_transition",
+      "name": "Control Transition",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main, contest replaces established control position with compatible learned position, SR.",
+      "flavor_source_draft": "Purposeful transition.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "transition",
+        "control"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Two distinct authored compatible states; blocked until defined.",
+      "relationship_notes_unresolved": "Ground Transition / escape.",
+      "blockers": [
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.blade_transition",
+      "name": "Blade Transition",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "After voluntary release on own turn, Bonus action one legal held-weapon attack, SR.",
+      "flavor_source_draft": "Move from hold to weapon.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "release",
+        "weapon",
+        "bonus_action"
+      ],
+      "weight_candidate": 3,
+      "acquisition_gate_text": "Learned weapon attack, hands legal.",
+      "relationship_notes_unresolved": "Weapon Flow / action budget.",
+      "blockers": [
+        "weapon_followup_budget_validation"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.counter_mastery",
+      "name": "Counter Mastery",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Before learned reversal/counter grapple contest +1d4, SR.",
+      "flavor_source_draft": "Refined timing.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "counter",
+        "contest_modifier"
+      ],
+      "weight_candidate": 1,
+      "acquisition_gate_text": "Learned counter or reversal.",
+      "relationship_notes_unresolved": "Flow Reversal / grapple_modifier.",
+      "blockers": [],
+      "requires_any": [
+        "candidate.maneuver.flow_reversal",
+        "candidate.maneuver.counterhold",
+        "candidate.maneuver.positional_sweep"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.superior_control",
+      "name": "Superior Control",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reaction after controlled target fails escape, reposition5ft within legal reach, SR.",
+      "flavor_source_draft": "Maintain authority.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "control",
+        "reposition",
+        "reaction"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Learned control state.",
+      "relationship_notes_unresolved": "Protective Restraint / terrain.",
+      "blockers": [
+        "control_runtime",
+        "spatial_model"
+      ],
+      "requires_any": [
+        "candidate.maneuver.ground_transition",
+        "candidate.maneuver.protective_restraint"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.compound_maneuvers",
+      "name": "Compound Maneuvers",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main+Bonus, one initiating contest; success grapple+prone, failure neither; no damage. Candidate once SR pending owner (v0.7 did not specify limit).",
+      "flavor_source_draft": "Integrate methods.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "compound",
+        "takedown"
+      ],
+      "weight_candidate": 3,
+      "acquisition_gate_text": "Controlled Throw or equivalent; legal base hold.",
+      "relationship_notes_unresolved": "Ground Transition / action economy.",
+      "blockers": [
+        "source_shove_comparison",
+        "combined_action_validation"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.uncatchable",
+      "name": "Uncatchable",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reroll failed defense against initiating grapple, use new result, LR.",
+      "flavor_source_draft": "Anticipate control.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "defense",
+        "reroll"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Verified defensive practice.",
+      "relationship_notes_unresolved": "Escape / no stacked rerolls.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.perfect_hold",
+      "name": "Perfect Hold",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Before retention +1d6, LR.",
+      "flavor_source_draft": "Refined control.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "retention",
+        "apex"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Verified retention.",
+      "relationship_notes_unresolved": "Protective Restraint / grapple_modifier.",
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.adaptive_grappler",
+      "name": "Adaptive Grappler",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Substitute explicitly approved alternative contest skill for compatible learned maneuver, LR.",
+      "flavor_source_draft": "Broad understanding.",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "adaptation",
+        "substitution"
+      ],
+      "weight_candidate": 2,
+      "acquisition_gate_text": "Authored substitution map; blocked until validated.",
+      "relationship_notes_unresolved": "Athletics/Acrobatics/Martial / no unrestricted substitutions.",
+      "blockers": [
+        "alternative_skill_map"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.grip_break",
+      "name": "Grip Break",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Before eligible escape contest +1d4 SR; grapple_modifier.",
+      "flavor_source_draft": "Find freedom; escape,modifier",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Before eligible escape contest +1d4 SR; grapple_modifier.",
+      "relationship_notes_unresolved": null,
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.composed_escape",
+      "name": "Composed Escape",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reroll escape affected by defined distraction penalty SR, use new result; blocked until penalty exists.",
+      "flavor_source_draft": "Calm focus; escape,reroll",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Reroll escape affected by defined distraction penalty SR, use new result; blocked until penalty exists.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "named_distraction_penalty"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.defensive_recovery",
+      "name": "Defensive Recovery",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main escape from control +1d4 SR; requires control state, not extra action.",
+      "flavor_source_draft": "Recover position; escape,control",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Main escape from control +1d4 SR; requires control state, not extra action.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.guarded_release",
+      "name": "Guarded Release",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "On voluntary release +1AC vs released creature next melee attack before next turn SR.",
+      "flavor_source_draft": "Controlled disengagement; release,defense",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "On voluntary release +1AC vs released creature next melee attack before next turn SR.",
+      "relationship_notes_unresolved": null,
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.deliberate_release",
+      "name": "Deliberate Release",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "After voluntary hostile release +1d4 next legal de-escalation check toward target by end next turn SR; no compulsion.",
+      "flavor_source_draft": "Signal restraint; release,social",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "After voluntary hostile release +1d4 next legal de-escalation check toward target by end next turn SR; no compulsion.",
+      "relationship_notes_unresolved": null,
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.clear_space",
+      "name": "Clear Space",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reaction after release move5ft, normal OA, debt next-turn movement SR.",
+      "flavor_source_draft": "Create distance; release,mobility",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Reaction after release move5ft, normal OA, debt next-turn movement SR.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "movement_debt_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.fluid_escape",
+      "name": "Fluid Escape",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reaction after successful escape move5ft, no OA from former holder, other OA normal, debt next-turn movement SR.",
+      "flavor_source_draft": "Flow away; escape,mobility",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Reaction after successful escape move5ft, no OA from former holder, other OA normal, debt next-turn movement SR.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "movement_debt_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.adaptive_escape",
+      "name": "Adaptive Escape",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Before escape choose authorized alternative skill from authored map SR; not duplicate base better Athletics/Acrobatics; blocked until distinct substitution.",
+      "flavor_source_draft": "Adapt under pressure; escape,substitution",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Before escape choose authorized alternative skill from authored map SR; not duplicate base better Athletics/Acrobatics; blocked until distinct substitution.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "alternative_skill_map"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.disengaging_release",
+      "name": "Disengaging Release",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Upgrade Clear Space: no OA from released creature for its 5ft movement, requires Clear Space, shares its SR use.",
+      "flavor_source_draft": "Purposeful separation; release,mobility",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Upgrade Clear Space: no OA from released creature for its 5ft movement, requires Clear Space, shares its SR use.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "movement_debt_runtime"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.protective_release",
+      "name": "Protective Release",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reaction after release grant adjacent willing ally +1AC vs released creature next attack before next turn SR.",
+      "flavor_source_draft": "Protect another; release,ally",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Reaction after release grant adjacent willing ally +1AC vs released creature next attack before next turn SR.",
+      "relationship_notes_unresolved": null,
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.masterful_escape",
+      "name": "Masterful Escape",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Reroll failed escape LR use new result.",
+      "flavor_source_draft": "Refined defense; escape,reroll",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Reroll failed escape LR use new result.",
+      "relationship_notes_unresolved": null,
+      "blockers": []
+    },
+    {
+      "id": "candidate.maneuver.force_assisted_escape",
+      "name": "Force-Assisted Escape",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Candidate learned hybrid 1FP +1d4 before escape contest, shared augmentation cap; requires explicit extension beyond existing saber-only source and relevant Force discipline.",
+      "flavor_source_draft": "Force-assisted freedom; escape,force",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_escape"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Candidate learned hybrid 1FP +1d4 before escape contest, shared augmentation cap; requires explicit extension beyond existing saber-only source and relevant Force discipline.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "force_augmentation_extension"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.transitional_release",
+      "name": "Transitional Release",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Candidate upgrade to Blade Transition: after valid release use its existing Bonus attack with +1d4 pre-roll once LR, shares base SR use.",
+      "flavor_source_draft": "Coordinated transition; release,weapon",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Candidate upgrade to Blade Transition: after valid release use its existing Bonus attack with +1d4 pre-roll once LR, shares base SR use.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "refinement_equivalence_review",
+        "weapon_followup_budget_validation"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.protective_separation",
+      "name": "Protective Separation",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Candidate upgrade Clear Space/Protective Release: after release reaction move self5ft (movement debt, normal OA) and adjacent willing ally may spend own reaction move5ft (own debt, normal OA), LR; no free extra reaction.",
+      "flavor_source_draft": "Create room for others; release,team",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Candidate upgrade Clear Space/Protective Release: after release reaction move self5ft (movement debt, normal OA) and adjacent willing ally may spend own reaction move5ft (own debt, normal OA), LR; no free extra reaction.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "movement_debt_runtime",
+        "team_authorization"
+      ]
+    },
+    {
+      "id": "candidate.maneuver.coordinated_handoff",
+      "name": "Coordinated Handoff",
+      "type": "candidate_maneuver",
+      "status": "design_only",
+      "rank_on_acquire": 1,
+      "mastery_owner": "candidate.capability.grappling",
+      "mechanics_source_draft": "Main + willing eligible ally reaction; contest with receiver's legal initiating grapple modifier vs target, success atomically transfer hold (end dependent control), failure original hold stays; LR.",
+      "flavor_source_draft": "Cooperative restraint; release,team",
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "linked_release"
+      ],
+      "weight_candidate": null,
+      "acquisition_gate_text": "Main + willing eligible ally reaction; contest with receiver's legal initiating grapple modifier vs target, success atomically transfer hold (end dependent control), failure original hold stays; LR.",
+      "relationship_notes_unresolved": null,
+      "blockers": [
+        "team_authorization",
+        "hold_transfer_atomicity"
+      ]
+    },
+    {
+      "id": "candidate.refinement.secure_grip.r5",
+      "name": "Steady Hold",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.secure_grip",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Steady Hold: replace d4 with d6 on its retention activation.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.secure_grip.r15",
+      "name": "Enduring Grip",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.secure_grip",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Enduring Grip: instead allow one additional Secure Grip use per LR, not same contest.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.balance_break.r5",
+      "name": "Measured Disruption",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.balance_break",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Disruption: replace d4 with d6 on its legal Shove.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "source_shove_resolution"
+      ]
+    },
+    {
+      "id": "candidate.refinement.balance_break.r15",
+      "name": "Adaptive Disruption",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.balance_break",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Adaptive Disruption: instead allow bonus on Controlled Throw contest when owned; same use group.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "source_shove_resolution"
+      ]
+    },
+    {
+      "id": "candidate.refinement.controlled_drag.r5",
+      "name": "Efficient Drag",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.controlled_drag",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Efficient Drag: waive first 10ft additional cost instead of 5ft, no extra movement.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.controlled_drag.r15",
+      "name": "Protective Drag",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.controlled_drag",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Protective Drag: instead during valid drag grant held willing creature +1AC vs next eligible attack before next turn (only if willing hold supported); blocked otherwise.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.flow_reversal.r5",
+      "name": "Measured Reversal",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.flow_reversal",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Reversal: +1 to its initiating contest before roll, shared modifier group.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.flow_reversal.r15",
+      "name": "Fluid Reversal",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.flow_reversal",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Fluid Reversal: +1d4 instead, not cumulative with Counter Mastery; same reaction/SR.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.controlled_throw.r5",
+      "name": "Precise Throw",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.controlled_throw",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Precise Throw: +1 to its legal contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "source_shove_comparison"
+      ]
+    },
+    {
+      "id": "candidate.refinement.controlled_throw.r15",
+      "name": "Measured Landing",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.controlled_throw",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Measured Landing: on success choose prone target's legal adjacent space within reach if unoccupied; no added damage or displacement hazard; movement rule approval required.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "source_shove_comparison",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.ground_transition.r5",
+      "name": "Patient Control",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.ground_transition",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Patient Control: +1 to its contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "standing_rule_migration",
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.refinement.ground_transition.r15",
+      "name": "Secure Ground",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.ground_transition",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Secure Ground: +1d4 instead, same modifier group.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "standing_rule_migration",
+        "control_runtime",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.counterhold.r5",
+      "name": "Measured Counter",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.counterhold",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Counter: +1 to counter contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.counterhold.r15",
+      "name": "Counter Discipline",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.counterhold",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Counter Discipline: +1d4 instead, no chaining.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.protective_restraint.r5",
+      "name": "Measured Restraint",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.protective_restraint",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Restraint: +1 to establishment contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.refinement.protective_restraint.r15",
+      "name": "Protective Focus",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.protective_restraint",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Protective Focus: +1d4 instead, no stronger ongoing condition.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.positional_sweep.r5",
+      "name": "Measured Sweep",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.positional_sweep",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Sweep: +1 to reversal contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "reciprocal_hold_atomicity"
+      ]
+    },
+    {
+      "id": "candidate.refinement.positional_sweep.r15",
+      "name": "Adaptive Sweep",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.positional_sweep",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Adaptive Sweep: +1d4 instead, legal reciprocal hold unchanged.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "reciprocal_hold_atomicity",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.adaptive_grip.r5",
+      "name": "Settled Grip",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.adaptive_grip",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Settled Grip: +1 on its replacement die (not original).",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.adaptive_grip.r15",
+      "name": "Persistent Grip",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.adaptive_grip",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Persistent Grip: instead one additional reroll use per LR, never same contest.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.control_transition.r5",
+      "name": "Measured Transition",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.control_transition",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Transition: +1 to its contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.refinement.control_transition.r15",
+      "name": "Seamless Transition",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.control_transition",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Seamless Transition: +1d4 instead, Main unchanged.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.blade_transition.r5",
+      "name": "Measured Blade",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.blade_transition",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Blade: +1 on its follow-up attack, declared pre-roll.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "weapon_followup_budget_validation"
+      ]
+    },
+    {
+      "id": "candidate.refinement.blade_transition.r15",
+      "name": "Precision Transition",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.blade_transition",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Precision Transition: +1d4 instead, shares enhancement group with Transitional Release; reconcile equivalent effect rather than duplicate.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "weapon_followup_budget_validation",
+        "impact_reweight",
+        "refinement_equivalence_review"
+      ]
+    },
+    {
+      "id": "candidate.refinement.counter_mastery.r5",
+      "name": "Counter Focus",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.counter_mastery",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Counter Focus: replace d4 with d6.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.counter_mastery.r15",
+      "name": "Counter Versatility",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.counter_mastery",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Counter Versatility: instead extend to legal Positional Sweep if owned, same use group.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.superior_control.r5",
+      "name": "Measured Reposition",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.superior_control",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Reposition: may choose to reposition self 5ft with target only if legal drag, uses next-turn movement debt; no extra reaction.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "spatial_model"
+      ]
+    },
+    {
+      "id": "candidate.refinement.superior_control.r15",
+      "name": "Protective Reposition",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.superior_control",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Protective Reposition: instead grant adjacent willing ally +1AC vs controlled target next melee attack before next turn when reposition succeeds; same activation.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "spatial_model"
+      ]
+    },
+    {
+      "id": "candidate.refinement.compound_maneuvers.r5",
+      "name": "Measured Compound",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.compound_maneuvers",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Measured Compound: +1 initiating contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "source_shove_comparison",
+        "combined_action_validation"
+      ]
+    },
+    {
+      "id": "candidate.refinement.compound_maneuvers.r15",
+      "name": "Compound Precision",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.compound_maneuvers",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Compound Precision: +1d4 instead, both actions spent.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "source_shove_comparison",
+        "combined_action_validation",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.uncatchable.r5",
+      "name": "Evasive Focus",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.uncatchable",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Evasive Focus: +1 on replacement defense die.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.uncatchable.r15",
+      "name": "Evasive Reserve",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.uncatchable",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Evasive Reserve: instead one extra use per LR, separate contest only.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.perfect_hold.r5",
+      "name": "Perfect Timing",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.perfect_hold",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Perfect Timing: replace d6 with d8 on one activation.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.perfect_hold.r15",
+      "name": "Perfect Reserve",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.perfect_hold",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Perfect Reserve: instead one extra d6 use per LR, separate contest only.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.adaptive_grappler.r5",
+      "name": "Adaptive Focus",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.adaptive_grappler",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "Adaptive Focus: +1 to legal substituted contest.",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "alternative_skill_map"
+      ]
+    },
+    {
+      "id": "candidate.refinement.adaptive_grappler.r15",
+      "name": "Adaptive Reserve",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.adaptive_grappler",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "Adaptive Reserve: instead one extra substitution use per LR; no substitution outside approved map.*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "alternative_skill_map",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.grip_break.r5",
+      "name": "Grip Break R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.grip_break",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "d6 instead of d4",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.grip_break.r15",
+      "name": "Grip Break R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.grip_break",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.composed_escape.r5",
+      "name": "Composed Escape R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.composed_escape",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+1 on replacement die",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "named_distraction_penalty"
+      ]
+    },
+    {
+      "id": "candidate.refinement.composed_escape.r15",
+      "name": "Composed Escape R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.composed_escape",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*, still requires named distraction",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "named_distraction_penalty",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.defensive_recovery.r5",
+      "name": "Defensive Recovery R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.defensive_recovery",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "d6 instead of d4",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime"
+      ]
+    },
+    {
+      "id": "candidate.refinement.defensive_recovery.r15",
+      "name": "Defensive Recovery R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.defensive_recovery",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "control_runtime",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.guarded_release.r5",
+      "name": "Guarded Release R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.guarded_release",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+2AC instead of +1 vs same attack",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.guarded_release.r15",
+      "name": "Guarded Release R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.guarded_release",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.deliberate_release.r5",
+      "name": "Deliberate Release R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.deliberate_release",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "d6 instead of d4 on same eligible social check",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.deliberate_release.r15",
+      "name": "Deliberate Release R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.deliberate_release",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extend expiration to one minute, target agency unchanged",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.clear_space.r5",
+      "name": "Clear Space R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.clear_space",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "use current remaining movement if on own turn instead of debt",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "movement_debt_runtime"
+      ]
+    },
+    {
+      "id": "candidate.refinement.fluid_escape.r5",
+      "name": "Fluid Escape R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.fluid_escape",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "use current remaining movement if own turn instead of debt",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "movement_debt_runtime"
+      ]
+    },
+    {
+      "id": "candidate.refinement.fluid_escape.r15",
+      "name": "Fluid Escape R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.fluid_escape",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*, reaction still required",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "movement_debt_runtime",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.adaptive_escape.r5",
+      "name": "Adaptive Escape R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.adaptive_escape",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+1 legal substituted contest",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "alternative_skill_map"
+      ]
+    },
+    {
+      "id": "candidate.refinement.adaptive_escape.r15",
+      "name": "Adaptive Escape R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.adaptive_escape",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "alternative_skill_map",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.protective_release.r5",
+      "name": "Protective Release R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.protective_release",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+2AC instead of +1 vs same attack",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.protective_release.r15",
+      "name": "Protective Release R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.protective_release",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.masterful_escape.r5",
+      "name": "Masterful Escape R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.masterful_escape",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+1 replacement die",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": []
+    },
+    {
+      "id": "candidate.refinement.masterful_escape.r15",
+      "name": "Masterful Escape R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.masterful_escape",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative extra use per LR*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.force_assisted_escape.r5",
+      "name": "Force-Assisted Escape R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.force_assisted_escape",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+1 to bonus die result (not another roll), same FP cost",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "force_augmentation_extension"
+      ]
+    },
+    {
+      "id": "candidate.refinement.force_assisted_escape.r15",
+      "name": "Force-Assisted Escape R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.force_assisted_escape",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative d6 instead of d4, same FP/shared cap*",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "force_augmentation_extension",
+        "impact_reweight"
+      ]
+    },
+    {
+      "id": "candidate.refinement.coordinated_handoff.r5",
+      "name": "Coordinated Handoff R5 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.coordinated_handoff",
+      "individual_rank_required": 5,
+      "mechanics_source_draft": "+1 on receiver's contest, both agree",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "team_authorization",
+        "hold_transfer_atomicity"
+      ]
+    },
+    {
+      "id": "candidate.refinement.coordinated_handoff.r15",
+      "name": "Coordinated Handoff R15 refinement",
+      "type": "candidate_refinement",
+      "status": "design_only",
+      "base": "candidate.maneuver.coordinated_handoff",
+      "individual_rank_required": 15,
+      "mechanics_source_draft": "alternative d4 instead of +1*, no extra action or reaction",
+      "weight_candidate": null,
+      "tags_candidate": [
+        "martial_arts",
+        "grappling",
+        "refinement"
+      ],
+      "blockers": [
+        "team_authorization",
+        "hold_transfer_atomicity",
+        "impact_reweight"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "rank": 3,
+      "lane": "primary",
+      "display": "Secure Grip",
+      "targets": [
+        "candidate.maneuver.secure_grip"
+      ]
+    },
+    {
+      "rank": 3,
+      "lane": "primary",
+      "display": "Balance Break",
+      "targets": [
+        "candidate.maneuver.balance_break"
+      ]
+    },
+    {
+      "rank": 3,
+      "lane": "primary",
+      "display": "Controlled Drag",
+      "targets": [
+        "candidate.maneuver.controlled_drag"
+      ]
+    },
+    {
+      "rank": 6,
+      "lane": "primary",
+      "display": "Flow Reversal",
+      "targets": [
+        "candidate.maneuver.flow_reversal"
+      ]
+    },
+    {
+      "rank": 6,
+      "lane": "primary",
+      "display": "Controlled Throw",
+      "targets": [
+        "candidate.maneuver.controlled_throw"
+      ]
+    },
+    {
+      "rank": 6,
+      "lane": "primary",
+      "display": "Ground Transition",
+      "targets": [
+        "candidate.maneuver.ground_transition"
+      ]
+    },
+    {
+      "rank": 9,
+      "lane": "primary",
+      "display": "Counterhold",
+      "targets": [
+        "candidate.maneuver.counterhold"
+      ]
+    },
+    {
+      "rank": 9,
+      "lane": "primary",
+      "display": "Protective Restraint",
+      "targets": [
+        "candidate.maneuver.protective_restraint"
+      ]
+    },
+    {
+      "rank": 9,
+      "lane": "primary",
+      "display": "Positional Sweep",
+      "targets": [
+        "candidate.maneuver.positional_sweep"
+      ]
+    },
+    {
+      "rank": 12,
+      "lane": "primary",
+      "display": "Adaptive Grip",
+      "targets": [
+        "candidate.maneuver.adaptive_grip"
+      ]
+    },
+    {
+      "rank": 12,
+      "lane": "primary",
+      "display": "Control Transition",
+      "targets": [
+        "candidate.maneuver.control_transition"
+      ]
+    },
+    {
+      "rank": 12,
+      "lane": "primary",
+      "display": "Blade Transition",
+      "targets": [
+        "candidate.maneuver.blade_transition"
+      ]
+    },
+    {
+      "rank": 15,
+      "lane": "primary",
+      "display": "Counter Mastery",
+      "targets": [
+        "candidate.maneuver.counter_mastery"
+      ]
+    },
+    {
+      "rank": 15,
+      "lane": "primary",
+      "display": "Superior Control",
+      "targets": [
+        "candidate.maneuver.superior_control"
+      ]
+    },
+    {
+      "rank": 15,
+      "lane": "primary",
+      "display": "Compound Maneuvers",
+      "targets": [
+        "candidate.maneuver.compound_maneuvers"
+      ]
+    },
+    {
+      "rank": 18,
+      "lane": "primary",
+      "display": "Uncatchable",
+      "targets": [
+        "candidate.maneuver.uncatchable"
+      ]
+    },
+    {
+      "rank": 18,
+      "lane": "primary",
+      "display": "Perfect Hold",
+      "targets": [
+        "candidate.maneuver.perfect_hold"
+      ]
+    },
+    {
+      "rank": 18,
+      "lane": "primary",
+      "display": "Adaptive Grappler",
+      "targets": [
+        "candidate.maneuver.adaptive_grappler"
+      ]
+    },
+    {
+      "rank": 5,
+      "lane": "escape",
+      "display": "Grip Break",
+      "targets": [
+        "candidate.maneuver.grip_break"
+      ]
+    },
+    {
+      "rank": 5,
+      "lane": "escape",
+      "display": "Composed Escape",
+      "targets": [
+        "candidate.maneuver.composed_escape"
+      ]
+    },
+    {
+      "rank": 5,
+      "lane": "escape",
+      "display": "Defensive Recovery",
+      "targets": [
+        "candidate.maneuver.defensive_recovery"
+      ]
+    },
+    {
+      "rank": 8,
+      "lane": "release",
+      "display": "Guarded Release",
+      "targets": [
+        "candidate.maneuver.guarded_release"
+      ]
+    },
+    {
+      "rank": 8,
+      "lane": "release",
+      "display": "Deliberate Release",
+      "targets": [
+        "candidate.maneuver.deliberate_release"
+      ]
+    },
+    {
+      "rank": 8,
+      "lane": "release",
+      "display": "Clear Space",
+      "targets": [
+        "candidate.maneuver.clear_space"
+      ]
+    },
+    {
+      "rank": 11,
+      "lane": "escape",
+      "display": "Fluid Escape",
+      "targets": [
+        "candidate.maneuver.fluid_escape"
+      ]
+    },
+    {
+      "rank": 11,
+      "lane": "escape",
+      "display": "Adaptive Escape",
+      "targets": [
+        "candidate.maneuver.adaptive_escape"
+      ]
+    },
+    {
+      "rank": 11,
+      "lane": "escape",
+      "display": "Counter-Release",
+      "targets": [
+        "candidate.maneuver.flow_reversal"
+      ],
+      "route_only": true,
+      "conditional": null
+    },
+    {
+      "rank": 14,
+      "lane": "release",
+      "display": "Disengaging Release",
+      "targets": [
+        "candidate.maneuver.disengaging_release"
+      ]
+    },
+    {
+      "rank": 14,
+      "lane": "release",
+      "display": "Weapon Transition",
+      "targets": [
+        "candidate.maneuver.blade_transition"
+      ],
+      "route_only": true,
+      "conditional": null
+    },
+    {
+      "rank": 14,
+      "lane": "release",
+      "display": "Protective Release",
+      "targets": [
+        "candidate.maneuver.protective_release"
+      ]
+    },
+    {
+      "rank": 17,
+      "lane": "escape",
+      "display": "Masterful Escape",
+      "targets": [
+        "candidate.maneuver.masterful_escape"
+      ]
+    },
+    {
+      "rank": 17,
+      "lane": "escape",
+      "display": "Reversal Opportunity",
+      "targets": [
+        "candidate.maneuver.flow_reversal",
+        "candidate.maneuver.counterhold"
+      ],
+      "route_only": true,
+      "conditional": "matching trigger required; one eligible target selected, no duplicate"
+    },
+    {
+      "rank": 17,
+      "lane": "escape",
+      "display": "Force-Assisted Escape",
+      "targets": [
+        "candidate.maneuver.force_assisted_escape"
+      ]
+    },
+    {
+      "rank": 20,
+      "lane": "release",
+      "display": "Transitional Release",
+      "targets": [
+        "candidate.maneuver.transitional_release"
+      ]
+    },
+    {
+      "rank": 20,
+      "lane": "release",
+      "display": "Protective Separation",
+      "targets": [
+        "candidate.maneuver.protective_separation"
+      ]
+    },
+    {
+      "rank": 20,
+      "lane": "release",
+      "display": "Coordinated Handoff",
+      "targets": [
+        "candidate.maneuver.coordinated_handoff"
+      ]
+    }
+  ],
+  "refinement_placements": [
+    {
+      "base": "candidate.maneuver.secure_grip",
+      "rank": 5,
+      "target": "candidate.refinement.secure_grip.r5",
+      "description": "Steady Hold: replace d4 with d6 on its retention activation."
+    },
+    {
+      "base": "candidate.maneuver.secure_grip",
+      "rank": 15,
+      "target": "candidate.refinement.secure_grip.r15",
+      "description": "Enduring Grip: instead allow one additional Secure Grip use per LR, not same contest.*"
+    },
+    {
+      "base": "candidate.maneuver.balance_break",
+      "rank": 5,
+      "target": "candidate.refinement.balance_break.r5",
+      "description": "Measured Disruption: replace d4 with d6 on its legal Shove."
+    },
+    {
+      "base": "candidate.maneuver.balance_break",
+      "rank": 15,
+      "target": "candidate.refinement.balance_break.r15",
+      "description": "Adaptive Disruption: instead allow bonus on Controlled Throw contest when owned; same use group."
+    },
+    {
+      "base": "candidate.maneuver.controlled_drag",
+      "rank": 5,
+      "target": "candidate.refinement.controlled_drag.r5",
+      "description": "Efficient Drag: waive first 10ft additional cost instead of 5ft, no extra movement."
+    },
+    {
+      "base": "candidate.maneuver.controlled_drag",
+      "rank": 15,
+      "target": "candidate.refinement.controlled_drag.r15",
+      "description": "Protective Drag: instead during valid drag grant held willing creature +1AC vs next eligible attack before next turn (only if willing hold supported); blocked otherwise."
+    },
+    {
+      "base": "candidate.maneuver.flow_reversal",
+      "rank": 5,
+      "target": "candidate.refinement.flow_reversal.r5",
+      "description": "Measured Reversal: +1 to its initiating contest before roll, shared modifier group."
+    },
+    {
+      "base": "candidate.maneuver.flow_reversal",
+      "rank": 15,
+      "target": "candidate.refinement.flow_reversal.r15",
+      "description": "Fluid Reversal: +1d4 instead, not cumulative with Counter Mastery; same reaction/SR.*"
+    },
+    {
+      "base": "candidate.maneuver.controlled_throw",
+      "rank": 5,
+      "target": "candidate.refinement.controlled_throw.r5",
+      "description": "Precise Throw: +1 to its legal contest."
+    },
+    {
+      "base": "candidate.maneuver.controlled_throw",
+      "rank": 15,
+      "target": "candidate.refinement.controlled_throw.r15",
+      "description": "Measured Landing: on success choose prone target's legal adjacent space within reach if unoccupied; no added damage or displacement hazard; movement rule approval required.*"
+    },
+    {
+      "base": "candidate.maneuver.ground_transition",
+      "rank": 5,
+      "target": "candidate.refinement.ground_transition.r5",
+      "description": "Patient Control: +1 to its contest."
+    },
+    {
+      "base": "candidate.maneuver.ground_transition",
+      "rank": 15,
+      "target": "candidate.refinement.ground_transition.r15",
+      "description": "Secure Ground: +1d4 instead, same modifier group.*"
+    },
+    {
+      "base": "candidate.maneuver.counterhold",
+      "rank": 5,
+      "target": "candidate.refinement.counterhold.r5",
+      "description": "Measured Counter: +1 to counter contest."
+    },
+    {
+      "base": "candidate.maneuver.counterhold",
+      "rank": 15,
+      "target": "candidate.refinement.counterhold.r15",
+      "description": "Counter Discipline: +1d4 instead, no chaining.*"
+    },
+    {
+      "base": "candidate.maneuver.protective_restraint",
+      "rank": 5,
+      "target": "candidate.refinement.protective_restraint.r5",
+      "description": "Measured Restraint: +1 to establishment contest."
+    },
+    {
+      "base": "candidate.maneuver.protective_restraint",
+      "rank": 15,
+      "target": "candidate.refinement.protective_restraint.r15",
+      "description": "Protective Focus: +1d4 instead, no stronger ongoing condition.*"
+    },
+    {
+      "base": "candidate.maneuver.positional_sweep",
+      "rank": 5,
+      "target": "candidate.refinement.positional_sweep.r5",
+      "description": "Measured Sweep: +1 to reversal contest."
+    },
+    {
+      "base": "candidate.maneuver.positional_sweep",
+      "rank": 15,
+      "target": "candidate.refinement.positional_sweep.r15",
+      "description": "Adaptive Sweep: +1d4 instead, legal reciprocal hold unchanged.*"
+    },
+    {
+      "base": "candidate.maneuver.adaptive_grip",
+      "rank": 5,
+      "target": "candidate.refinement.adaptive_grip.r5",
+      "description": "Settled Grip: +1 on its replacement die (not original)."
+    },
+    {
+      "base": "candidate.maneuver.adaptive_grip",
+      "rank": 15,
+      "target": "candidate.refinement.adaptive_grip.r15",
+      "description": "Persistent Grip: instead one additional reroll use per LR, never same contest.*"
+    },
+    {
+      "base": "candidate.maneuver.control_transition",
+      "rank": 5,
+      "target": "candidate.refinement.control_transition.r5",
+      "description": "Measured Transition: +1 to its contest."
+    },
+    {
+      "base": "candidate.maneuver.control_transition",
+      "rank": 15,
+      "target": "candidate.refinement.control_transition.r15",
+      "description": "Seamless Transition: +1d4 instead, Main unchanged.*"
+    },
+    {
+      "base": "candidate.maneuver.blade_transition",
+      "rank": 5,
+      "target": "candidate.refinement.blade_transition.r5",
+      "description": "Measured Blade: +1 on its follow-up attack, declared pre-roll."
+    },
+    {
+      "base": "candidate.maneuver.blade_transition",
+      "rank": 15,
+      "target": "candidate.refinement.blade_transition.r15",
+      "description": "Precision Transition: +1d4 instead, shares enhancement group with Transitional Release; reconcile equivalent effect rather than duplicate.*"
+    },
+    {
+      "base": "candidate.maneuver.counter_mastery",
+      "rank": 5,
+      "target": "candidate.refinement.counter_mastery.r5",
+      "description": "Counter Focus: replace d4 with d6."
+    },
+    {
+      "base": "candidate.maneuver.counter_mastery",
+      "rank": 15,
+      "target": "candidate.refinement.counter_mastery.r15",
+      "description": "Counter Versatility: instead extend to legal Positional Sweep if owned, same use group."
+    },
+    {
+      "base": "candidate.maneuver.superior_control",
+      "rank": 5,
+      "target": "candidate.refinement.superior_control.r5",
+      "description": "Measured Reposition: may choose to reposition self 5ft with target only if legal drag, uses next-turn movement debt; no extra reaction."
+    },
+    {
+      "base": "candidate.maneuver.superior_control",
+      "rank": 15,
+      "target": "candidate.refinement.superior_control.r15",
+      "description": "Protective Reposition: instead grant adjacent willing ally +1AC vs controlled target next melee attack before next turn when reposition succeeds; same activation."
+    },
+    {
+      "base": "candidate.maneuver.compound_maneuvers",
+      "rank": 5,
+      "target": "candidate.refinement.compound_maneuvers.r5",
+      "description": "Measured Compound: +1 initiating contest."
+    },
+    {
+      "base": "candidate.maneuver.compound_maneuvers",
+      "rank": 15,
+      "target": "candidate.refinement.compound_maneuvers.r15",
+      "description": "Compound Precision: +1d4 instead, both actions spent.*"
+    },
+    {
+      "base": "candidate.maneuver.uncatchable",
+      "rank": 5,
+      "target": "candidate.refinement.uncatchable.r5",
+      "description": "Evasive Focus: +1 on replacement defense die."
+    },
+    {
+      "base": "candidate.maneuver.uncatchable",
+      "rank": 15,
+      "target": "candidate.refinement.uncatchable.r15",
+      "description": "Evasive Reserve: instead one extra use per LR, separate contest only.*"
+    },
+    {
+      "base": "candidate.maneuver.perfect_hold",
+      "rank": 5,
+      "target": "candidate.refinement.perfect_hold.r5",
+      "description": "Perfect Timing: replace d6 with d8 on one activation."
+    },
+    {
+      "base": "candidate.maneuver.perfect_hold",
+      "rank": 15,
+      "target": "candidate.refinement.perfect_hold.r15",
+      "description": "Perfect Reserve: instead one extra d6 use per LR, separate contest only.*"
+    },
+    {
+      "base": "candidate.maneuver.adaptive_grappler",
+      "rank": 5,
+      "target": "candidate.refinement.adaptive_grappler.r5",
+      "description": "Adaptive Focus: +1 to legal substituted contest."
+    },
+    {
+      "base": "candidate.maneuver.adaptive_grappler",
+      "rank": 15,
+      "target": "candidate.refinement.adaptive_grappler.r15",
+      "description": "Adaptive Reserve: instead one extra substitution use per LR; no substitution outside approved map.*"
+    },
+    {
+      "base": "candidate.maneuver.grip_break",
+      "rank": 5,
+      "target": "candidate.refinement.grip_break.r5",
+      "description": "d6 instead of d4"
+    },
+    {
+      "base": "candidate.maneuver.grip_break",
+      "rank": 15,
+      "target": "candidate.refinement.grip_break.r15",
+      "description": "alternative extra use per LR*"
+    },
+    {
+      "base": "candidate.maneuver.composed_escape",
+      "rank": 5,
+      "target": "candidate.refinement.composed_escape.r5",
+      "description": "+1 on replacement die"
+    },
+    {
+      "base": "candidate.maneuver.composed_escape",
+      "rank": 15,
+      "target": "candidate.refinement.composed_escape.r15",
+      "description": "alternative extra use per LR*, still requires named distraction"
+    },
+    {
+      "base": "candidate.maneuver.defensive_recovery",
+      "rank": 5,
+      "target": "candidate.refinement.defensive_recovery.r5",
+      "description": "d6 instead of d4"
+    },
+    {
+      "base": "candidate.maneuver.defensive_recovery",
+      "rank": 15,
+      "target": "candidate.refinement.defensive_recovery.r15",
+      "description": "alternative extra use per LR*"
+    },
+    {
+      "base": "candidate.maneuver.guarded_release",
+      "rank": 5,
+      "target": "candidate.refinement.guarded_release.r5",
+      "description": "+2AC instead of +1 vs same attack"
+    },
+    {
+      "base": "candidate.maneuver.guarded_release",
+      "rank": 15,
+      "target": "candidate.refinement.guarded_release.r15",
+      "description": "alternative extra use per LR*"
+    },
+    {
+      "base": "candidate.maneuver.deliberate_release",
+      "rank": 5,
+      "target": "candidate.refinement.deliberate_release.r5",
+      "description": "d6 instead of d4 on same eligible social check"
+    },
+    {
+      "base": "candidate.maneuver.deliberate_release",
+      "rank": 15,
+      "target": "candidate.refinement.deliberate_release.r15",
+      "description": "alternative extend expiration to one minute, target agency unchanged"
+    },
+    {
+      "base": "candidate.maneuver.clear_space",
+      "rank": 5,
+      "target": "candidate.refinement.clear_space.r5",
+      "description": "use current remaining movement if on own turn instead of debt"
+    },
+    {
+      "base": "candidate.maneuver.clear_space",
+      "rank": 15,
+      "target": "candidate.maneuver.disengaging_release",
+      "description": "alternative Disengaging Release node, same identity if equivalent"
+    },
+    {
+      "base": "candidate.maneuver.fluid_escape",
+      "rank": 5,
+      "target": "candidate.refinement.fluid_escape.r5",
+      "description": "use current remaining movement if own turn instead of debt"
+    },
+    {
+      "base": "candidate.maneuver.fluid_escape",
+      "rank": 15,
+      "target": "candidate.refinement.fluid_escape.r15",
+      "description": "alternative extra use per LR*, reaction still required"
+    },
+    {
+      "base": "candidate.maneuver.adaptive_escape",
+      "rank": 5,
+      "target": "candidate.refinement.adaptive_escape.r5",
+      "description": "+1 legal substituted contest"
+    },
+    {
+      "base": "candidate.maneuver.adaptive_escape",
+      "rank": 15,
+      "target": "candidate.refinement.adaptive_escape.r15",
+      "description": "alternative extra use per LR*"
+    },
+    {
+      "base": "candidate.maneuver.protective_release",
+      "rank": 5,
+      "target": "candidate.refinement.protective_release.r5",
+      "description": "+2AC instead of +1 vs same attack"
+    },
+    {
+      "base": "candidate.maneuver.protective_release",
+      "rank": 15,
+      "target": "candidate.refinement.protective_release.r15",
+      "description": "alternative extra use per LR*"
+    },
+    {
+      "base": "candidate.maneuver.masterful_escape",
+      "rank": 5,
+      "target": "candidate.refinement.masterful_escape.r5",
+      "description": "+1 replacement die"
+    },
+    {
+      "base": "candidate.maneuver.masterful_escape",
+      "rank": 15,
+      "target": "candidate.refinement.masterful_escape.r15",
+      "description": "alternative extra use per LR*"
+    },
+    {
+      "base": "candidate.maneuver.force_assisted_escape",
+      "rank": 5,
+      "target": "candidate.refinement.force_assisted_escape.r5",
+      "description": "+1 to bonus die result (not another roll), same FP cost"
+    },
+    {
+      "base": "candidate.maneuver.force_assisted_escape",
+      "rank": 15,
+      "target": "candidate.refinement.force_assisted_escape.r15",
+      "description": "alternative d6 instead of d4, same FP/shared cap*"
+    },
+    {
+      "base": "candidate.maneuver.coordinated_handoff",
+      "rank": 5,
+      "target": "candidate.refinement.coordinated_handoff.r5",
+      "description": "+1 on receiver's contest, both agree"
+    },
+    {
+      "base": "candidate.maneuver.coordinated_handoff",
+      "rank": 15,
+      "target": "candidate.refinement.coordinated_handoff.r15",
+      "description": "alternative d4 instead of +1*, no extra action or reaction"
+    }
+  ],
+  "edges": [
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.secure_grip",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.balance_break",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.controlled_drag",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.flow_reversal",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.controlled_throw",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.ground_transition",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.counterhold",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.protective_restraint",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.positional_sweep",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.adaptive_grip",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.control_transition",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.control_transition",
+      "to": "candidate.maneuver.ground_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.control_transition",
+      "to": "candidate.maneuver.protective_restraint"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.blade_transition",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.counter_mastery",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.superior_control",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.compound_maneuvers",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.compound_maneuvers",
+      "to": "candidate.maneuver.controlled_throw"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.uncatchable",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.perfect_hold",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.adaptive_grappler",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.grip_break",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.composed_escape",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.defensive_recovery",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.guarded_release",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.deliberate_release",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.clear_space",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.fluid_escape",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.adaptive_escape",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.disengaging_release",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.disengaging_release",
+      "to": "candidate.maneuver.clear_space"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.protective_release",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.masterful_escape",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.force_assisted_escape",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.transitional_release",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.transitional_release",
+      "to": "candidate.maneuver.blade_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.protective_separation",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.protective_separation",
+      "to": "candidate.maneuver.clear_space"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.maneuver.protective_separation",
+      "to": "candidate.maneuver.protective_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.maneuver.coordinated_handoff",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.secure_grip.r5",
+      "to": "candidate.maneuver.secure_grip"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.secure_grip.r5",
+      "to": "candidate.maneuver.secure_grip"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.secure_grip.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.secure_grip.r15",
+      "to": "candidate.maneuver.secure_grip"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.secure_grip.r15",
+      "to": "candidate.maneuver.secure_grip"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.secure_grip.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.balance_break.r5",
+      "to": "candidate.maneuver.balance_break"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.balance_break.r5",
+      "to": "candidate.maneuver.balance_break"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.balance_break.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.balance_break.r15",
+      "to": "candidate.maneuver.balance_break"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.balance_break.r15",
+      "to": "candidate.maneuver.balance_break"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.balance_break.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.controlled_drag.r5",
+      "to": "candidate.maneuver.controlled_drag"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.controlled_drag.r5",
+      "to": "candidate.maneuver.controlled_drag"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.controlled_drag.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.controlled_drag.r15",
+      "to": "candidate.maneuver.controlled_drag"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.controlled_drag.r15",
+      "to": "candidate.maneuver.controlled_drag"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.controlled_drag.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.flow_reversal.r5",
+      "to": "candidate.maneuver.flow_reversal"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.flow_reversal.r5",
+      "to": "candidate.maneuver.flow_reversal"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.flow_reversal.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.flow_reversal.r15",
+      "to": "candidate.maneuver.flow_reversal"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.flow_reversal.r15",
+      "to": "candidate.maneuver.flow_reversal"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.flow_reversal.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.controlled_throw.r5",
+      "to": "candidate.maneuver.controlled_throw"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.controlled_throw.r5",
+      "to": "candidate.maneuver.controlled_throw"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.controlled_throw.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.controlled_throw.r15",
+      "to": "candidate.maneuver.controlled_throw"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.controlled_throw.r15",
+      "to": "candidate.maneuver.controlled_throw"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.controlled_throw.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.ground_transition.r5",
+      "to": "candidate.maneuver.ground_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.ground_transition.r5",
+      "to": "candidate.maneuver.ground_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.ground_transition.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.ground_transition.r15",
+      "to": "candidate.maneuver.ground_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.ground_transition.r15",
+      "to": "candidate.maneuver.ground_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.ground_transition.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.counterhold.r5",
+      "to": "candidate.maneuver.counterhold"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.counterhold.r5",
+      "to": "candidate.maneuver.counterhold"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.counterhold.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.counterhold.r15",
+      "to": "candidate.maneuver.counterhold"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.counterhold.r15",
+      "to": "candidate.maneuver.counterhold"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.counterhold.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.protective_restraint.r5",
+      "to": "candidate.maneuver.protective_restraint"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.protective_restraint.r5",
+      "to": "candidate.maneuver.protective_restraint"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.protective_restraint.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.protective_restraint.r15",
+      "to": "candidate.maneuver.protective_restraint"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.protective_restraint.r15",
+      "to": "candidate.maneuver.protective_restraint"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.protective_restraint.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.positional_sweep.r5",
+      "to": "candidate.maneuver.positional_sweep"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.positional_sweep.r5",
+      "to": "candidate.maneuver.positional_sweep"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.positional_sweep.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.positional_sweep.r15",
+      "to": "candidate.maneuver.positional_sweep"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.positional_sweep.r15",
+      "to": "candidate.maneuver.positional_sweep"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.positional_sweep.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.adaptive_grip.r5",
+      "to": "candidate.maneuver.adaptive_grip"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.adaptive_grip.r5",
+      "to": "candidate.maneuver.adaptive_grip"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.adaptive_grip.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.adaptive_grip.r15",
+      "to": "candidate.maneuver.adaptive_grip"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.adaptive_grip.r15",
+      "to": "candidate.maneuver.adaptive_grip"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.adaptive_grip.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.control_transition.r5",
+      "to": "candidate.maneuver.control_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.control_transition.r5",
+      "to": "candidate.maneuver.control_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.control_transition.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.control_transition.r15",
+      "to": "candidate.maneuver.control_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.control_transition.r15",
+      "to": "candidate.maneuver.control_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.control_transition.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.blade_transition.r5",
+      "to": "candidate.maneuver.blade_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.blade_transition.r5",
+      "to": "candidate.maneuver.blade_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.blade_transition.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.blade_transition.r15",
+      "to": "candidate.maneuver.blade_transition"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.blade_transition.r15",
+      "to": "candidate.maneuver.blade_transition"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.blade_transition.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.counter_mastery.r5",
+      "to": "candidate.maneuver.counter_mastery"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.counter_mastery.r5",
+      "to": "candidate.maneuver.counter_mastery"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.counter_mastery.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.counter_mastery.r15",
+      "to": "candidate.maneuver.counter_mastery"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.counter_mastery.r15",
+      "to": "candidate.maneuver.counter_mastery"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.counter_mastery.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.superior_control.r5",
+      "to": "candidate.maneuver.superior_control"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.superior_control.r5",
+      "to": "candidate.maneuver.superior_control"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.superior_control.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.superior_control.r15",
+      "to": "candidate.maneuver.superior_control"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.superior_control.r15",
+      "to": "candidate.maneuver.superior_control"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.superior_control.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.compound_maneuvers.r5",
+      "to": "candidate.maneuver.compound_maneuvers"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.compound_maneuvers.r5",
+      "to": "candidate.maneuver.compound_maneuvers"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.compound_maneuvers.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.compound_maneuvers.r15",
+      "to": "candidate.maneuver.compound_maneuvers"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.compound_maneuvers.r15",
+      "to": "candidate.maneuver.compound_maneuvers"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.compound_maneuvers.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.uncatchable.r5",
+      "to": "candidate.maneuver.uncatchable"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.uncatchable.r5",
+      "to": "candidate.maneuver.uncatchable"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.uncatchable.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.uncatchable.r15",
+      "to": "candidate.maneuver.uncatchable"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.uncatchable.r15",
+      "to": "candidate.maneuver.uncatchable"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.uncatchable.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.perfect_hold.r5",
+      "to": "candidate.maneuver.perfect_hold"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.perfect_hold.r5",
+      "to": "candidate.maneuver.perfect_hold"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.perfect_hold.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.perfect_hold.r15",
+      "to": "candidate.maneuver.perfect_hold"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.perfect_hold.r15",
+      "to": "candidate.maneuver.perfect_hold"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.perfect_hold.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.adaptive_grappler.r5",
+      "to": "candidate.maneuver.adaptive_grappler"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.adaptive_grappler.r5",
+      "to": "candidate.maneuver.adaptive_grappler"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.adaptive_grappler.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.adaptive_grappler.r15",
+      "to": "candidate.maneuver.adaptive_grappler"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.adaptive_grappler.r15",
+      "to": "candidate.maneuver.adaptive_grappler"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.adaptive_grappler.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.grip_break.r5",
+      "to": "candidate.maneuver.grip_break"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.grip_break.r5",
+      "to": "candidate.maneuver.grip_break"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.grip_break.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.grip_break.r15",
+      "to": "candidate.maneuver.grip_break"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.grip_break.r15",
+      "to": "candidate.maneuver.grip_break"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.grip_break.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.composed_escape.r5",
+      "to": "candidate.maneuver.composed_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.composed_escape.r5",
+      "to": "candidate.maneuver.composed_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.composed_escape.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.composed_escape.r15",
+      "to": "candidate.maneuver.composed_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.composed_escape.r15",
+      "to": "candidate.maneuver.composed_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.composed_escape.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.defensive_recovery.r5",
+      "to": "candidate.maneuver.defensive_recovery"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.defensive_recovery.r5",
+      "to": "candidate.maneuver.defensive_recovery"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.defensive_recovery.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.defensive_recovery.r15",
+      "to": "candidate.maneuver.defensive_recovery"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.defensive_recovery.r15",
+      "to": "candidate.maneuver.defensive_recovery"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.defensive_recovery.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.guarded_release.r5",
+      "to": "candidate.maneuver.guarded_release"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.guarded_release.r5",
+      "to": "candidate.maneuver.guarded_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.guarded_release.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.guarded_release.r15",
+      "to": "candidate.maneuver.guarded_release"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.guarded_release.r15",
+      "to": "candidate.maneuver.guarded_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.guarded_release.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.deliberate_release.r5",
+      "to": "candidate.maneuver.deliberate_release"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.deliberate_release.r5",
+      "to": "candidate.maneuver.deliberate_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.deliberate_release.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.deliberate_release.r15",
+      "to": "candidate.maneuver.deliberate_release"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.deliberate_release.r15",
+      "to": "candidate.maneuver.deliberate_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.deliberate_release.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.clear_space.r5",
+      "to": "candidate.maneuver.clear_space"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.clear_space.r5",
+      "to": "candidate.maneuver.clear_space"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.clear_space.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.fluid_escape.r5",
+      "to": "candidate.maneuver.fluid_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.fluid_escape.r5",
+      "to": "candidate.maneuver.fluid_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.fluid_escape.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.fluid_escape.r15",
+      "to": "candidate.maneuver.fluid_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.fluid_escape.r15",
+      "to": "candidate.maneuver.fluid_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.fluid_escape.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.adaptive_escape.r5",
+      "to": "candidate.maneuver.adaptive_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.adaptive_escape.r5",
+      "to": "candidate.maneuver.adaptive_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.adaptive_escape.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.adaptive_escape.r15",
+      "to": "candidate.maneuver.adaptive_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.adaptive_escape.r15",
+      "to": "candidate.maneuver.adaptive_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.adaptive_escape.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.protective_release.r5",
+      "to": "candidate.maneuver.protective_release"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.protective_release.r5",
+      "to": "candidate.maneuver.protective_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.protective_release.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.protective_release.r15",
+      "to": "candidate.maneuver.protective_release"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.protective_release.r15",
+      "to": "candidate.maneuver.protective_release"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.protective_release.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.masterful_escape.r5",
+      "to": "candidate.maneuver.masterful_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.masterful_escape.r5",
+      "to": "candidate.maneuver.masterful_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.masterful_escape.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.masterful_escape.r15",
+      "to": "candidate.maneuver.masterful_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.masterful_escape.r15",
+      "to": "candidate.maneuver.masterful_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.masterful_escape.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.force_assisted_escape.r5",
+      "to": "candidate.maneuver.force_assisted_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.force_assisted_escape.r5",
+      "to": "candidate.maneuver.force_assisted_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.force_assisted_escape.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.force_assisted_escape.r15",
+      "to": "candidate.maneuver.force_assisted_escape"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.force_assisted_escape.r15",
+      "to": "candidate.maneuver.force_assisted_escape"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.force_assisted_escape.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.coordinated_handoff.r5",
+      "to": "candidate.maneuver.coordinated_handoff"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.coordinated_handoff.r5",
+      "to": "candidate.maneuver.coordinated_handoff"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.coordinated_handoff.r5",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "modifies",
+      "from": "candidate.refinement.coordinated_handoff.r15",
+      "to": "candidate.maneuver.coordinated_handoff"
+    },
+    {
+      "type": "requires",
+      "from": "candidate.refinement.coordinated_handoff.r15",
+      "to": "candidate.maneuver.coordinated_handoff"
+    },
+    {
+      "type": "shares_xp_with",
+      "from": "candidate.refinement.coordinated_handoff.r15",
+      "to": "candidate.capability.grappling"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.flow_reversal",
+      "to": "candidate.maneuver.controlled_throw",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.flow_reversal",
+      "to": "candidate.maneuver.counter_mastery",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.controlled_throw",
+      "to": "candidate.maneuver.ground_transition",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.ground_transition",
+      "to": "candidate.maneuver.positional_sweep",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.protective_restraint",
+      "to": "candidate.maneuver.superior_control",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.superior_control",
+      "to": "candidate.maneuver.protective_restraint",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.counter_mastery",
+      "to": "candidate.maneuver.flow_reversal",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.counterhold",
+      "to": "candidate.maneuver.counter_mastery",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    },
+    {
+      "type": "synergy_candidate",
+      "from": "candidate.maneuver.positional_sweep",
+      "to": "candidate.maneuver.control_transition",
+      "note": "Requires current legal state and action budget; not an extra grant"
+    }
+  ],
+  "checks": {
+    "primary18": true,
+    "linked18": true,
+    "refinement60": true,
+    "uniqueIds": true,
+    "internalEdgesResolve": true,
+    "placementTargetsResolve": true,
+    "refinementTargetsResolve": true,
+    "anyGatesResolve": true,
+    "milestonePools": true,
+    "prerequisiteGraphAcyclic": true
+  }
+}
