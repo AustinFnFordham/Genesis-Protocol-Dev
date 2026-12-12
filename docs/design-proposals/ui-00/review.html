@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Genesis Protocol UI-00 visual authority review">
+  <title>Genesis Protocol · Visual Authority</title>
+  <link rel="stylesheet" href="review.css">
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="ceramic" x2=".72" y2="1" gradientUnits="objectBoundingBox">
+        <stop stop-color="#778387"/><stop offset=".24" stop-color="#3c4a50"/><stop offset=".58" stop-color="#222e35"/><stop offset="1" stop-color="#10161a"/>
+      </linearGradient>
+      <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#e6c396"/><stop offset=".32" stop-color="#ae865c"/><stop offset=".66" stop-color="#544331"/><stop offset="1" stop-color="#ac8a62"/>
+      </linearGradient>
+      <linearGradient id="screen" x1=".15" y1="0" x2=".72" y2="1">
+        <stop stop-color="#314449"/><stop offset=".55" stop-color="#17272d"/><stop offset="1" stop-color="#12191d"/>
+      </linearGradient>
+      <radialGradient id="well" cx=".36" cy=".30" r=".7"><stop stop-color="#3a5a62"/><stop offset="1" stop-color="#13232a"/></radialGradient>
+      <symbol id="die" viewBox="0 0 160 160">
+        <path d="M80 12 138 44 145 110 80 148 15 110 22 44Z" fill="#11191d" stroke="#8b7659" stroke-width="1.3"/>
+        <path d="M80 12 114 58 138 44Z" fill="#8d7655"/>
+        <path d="M80 12 46 58 22 44Z" fill="#bea77b"/>
+        <path d="M80 12 114 58H46Z" fill="#64553d"/>
+        <path d="M46 58 80 124 114 58Z" fill="url(#well)" stroke="#a99473" stroke-width="1.3"/>
+        <path d="M22 44 46 58 15 110Z" fill="#34464b"/>
+        <path d="M138 44 145 110 114 58Z" fill="#2d393b"/>
+        <path d="M15 110 46 58 80 124Z" fill="#455c60"/>
+        <path d="M145 110 114 58 80 124Z" fill="#242e32"/>
+        <path d="M15 110 80 124V148Z" fill="#293b40"/><path d="M80 148 80 124 145 110Z" fill="#152027"/>
+        <path d="M80 12 46 58 15 110 80 124 145 110M80 12l34 46 31 52M46 58h68M46 58l34 66 34-66" fill="none" stroke="#d6ae76" stroke-opacity=".65" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="token" viewBox="0 0 160 160">
+        <path d="M25 45V26h20m70 0h20v19M25 115v19h20m70 0h20v-19" fill="none" stroke="#a2d8db" stroke-width="2"/>
+        <circle cx="80" cy="83" r="49" fill="#0f171b" stroke="#11181b" stroke-width="4"/>
+        <circle cx="80" cy="79" r="48" fill="url(#brass)"/>
+        <circle cx="80" cy="79" r="42" fill="url(#ceramic)" stroke="#101518" stroke-width="1.4"/>
+        <circle cx="80" cy="79" r="34" fill="url(#well)" stroke="#82949a" stroke-width="1.2"/>
+        <path d="M61 95 80 53 100 95H89l-9-20-9 20Z" fill="#b8d7d8"/>
+        <path d="M74 94h12l-6 7Z" fill="#b8d7d8"/>
+        <path d="M70 119h20l-10 11Z" fill="#e7c695" stroke="#293137" stroke-width="1.3"/>
+        <circle cx="118" cy="44" r="13" fill="#1c2d34" stroke="#9ec3c6" stroke-width="1.4"/>
+        <path d="M113 40h10v6l-5 4-5-4Z" fill="none" stroke="#c9e7e2" stroke-width="1.2"/>
+      </symbol>
+      <symbol id="key" viewBox="0 0 310 132">
+        <path data-part="shadow" d="M28 63 61 26h210l28 25v50l-22 20H58l-30-26Z" fill="#070b0e" opacity=".8"/>
+        <path data-part="housing" d="M20 51 57 16h212l27 24v48l-23 21H56L20 85Z" fill="url(#ceramic)" stroke="#697879" stroke-width="1.5"/>
+        <path data-part="housing" d="M20 51 57 16h212l27 24M20 85l36 24h217l23-21" fill="none" stroke="#c0aa88" stroke-opacity=".69"/>
+        <path data-part="frame" d="M61 23h203l24 22v38l-20 17H61L34 81V54Z" fill="url(#screen)" stroke="#10161a" stroke-width="2"/>
+        <path data-part="frame" d="M60 30h201l20 18v31l-17 14H64L42 78V58Z" fill="none" stroke="#8b9c9d" stroke-opacity=".39"/>
+        <path data-part="illumination" d="M230 93h33l15-13" fill="none" stroke="#a2d8db" stroke-width="3"/>
+        <path data-part="content" d="M63 49h23v15c0 8-11 17-11 17s-12-9-12-17Z" fill="none" stroke="#d6dbd2" stroke-width="2"/><path data-part="content" d="m69 62 5 4 7-8" fill="none" stroke="#d6dbd2" stroke-width="2"/>
+        <path data-part="frame" d="M102 43v37M49 56l10-11m-10 20 8-8m-7 17 8-7" fill="none" stroke="#8d9b9a" stroke-opacity=".46"/>
+        <circle data-part="frame" cx="271" cy="48" r="2" fill="#c8aa85"/><circle data-part="frame" cx="271" cy="76" r="2" fill="#c8aa85"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="bar shell">
+    <a class="wordmark" href="README.md"><span class="brand-mark" aria-hidden="true">◇</span> Genesis Protocol</a>
+    <nav aria-label="Visual review">
+      <a href="#objects">Objects</a><a href="#anatomy">Anatomy</a><a href="#motion">Motion</a><a href="#references">References</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">UI-00 · Direction for review</p>
+        <h1 id="hero-title">Visual<br>Authority</h1>
+        <p class="lede">A field instrument in a place with a story. Graphite housings, warm scene light and a quiet cyan projection give Genesis a visual language across narrative, combat and inspection.</p>
+        <a class="link-button" href="#objects">Inspect the objects <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-object">
+        <svg viewBox="0 0 640 470" role="img" aria-label="Graphite Datapad study holding a faceted die, a minted token, and a keyed command object">
+          <defs>
+            <linearGradient id="housing-edge" x2=".55" y2="1"><stop stop-color="#c5aa8e"/><stop offset=".26" stop-color="#7f8987"/><stop offset=".75" stop-color="#425359"/><stop offset="1" stop-color="#10181c"/></linearGradient>
+            <radialGradient id="desk-glow" cx=".32" cy=".34" r=".66"><stop stop-color="#524330" stop-opacity=".87"/><stop offset=".52" stop-color="#213139" stop-opacity=".7"/><stop offset="1" stop-color="#0b1115" stop-opacity="0"/></radialGradient>
+            <pattern id="etched-grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0H30M0 0V30" stroke="#608185" stroke-opacity=".22" stroke-width="1"/><circle cx="0" cy="0" r="2" fill="#829e9f" fill-opacity=".45"/></pattern>
+            <pattern id="ceramic-lines" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h4M3 3h1" stroke="#9aaba8" stroke-opacity=".07" stroke-width=".65"/></pattern>
+            <clipPath id="display-cut"><path d="M97 115 130 76H523l39 33v195l-43 25H130l-33-26Z"/></clipPath>
+          </defs>
+          <ellipse cx="323" cy="240" rx="310" ry="228" fill="url(#desk-glow)"/>
+          <path d="M63 154 121 88h424l42 40v263l-46 36H115l-52-42Z" fill="#090d10" opacity=".79"/>
+          <path d="M59 128 117 65h434l44 37v269l-51 44H112l-53-44Z" fill="#111a1f" stroke="#304147" stroke-width="2"/>
+          <path d="M50 121 114 52h435l46 38v265l-55 45H106l-56-45Z" fill="url(#ceramic)" stroke="url(#housing-edge)" stroke-width="2.5"/>
+          <path d="M50 121 114 52h435l46 38v265l-55 45H106l-56-45Z" fill="url(#ceramic-lines)"/>
+          <path d="M62 128 120 64h423l41 35v250l-47 38H113l-51-39Z" fill="none" stroke="#a7a28e" stroke-opacity=".35"/>
+          <path d="M97 115 130 76H523l39 33v195l-43 25H130l-33-26Z" fill="url(#screen)" stroke="#0a0f13" stroke-width="6"/>
+          <g clip-path="url(#display-cut)">
+            <path d="M97 76h465v253H97Z" fill="url(#etched-grid)"/>
+            <ellipse cx="276" cy="231" rx="180" ry="140" fill="url(#desk-glow)" opacity=".82"/>
+            <ellipse cx="267" cy="270" rx="101" ry="15" fill="#0a1014" opacity=".7"/>
+            <path d="M167 249h198m-99-132v180" stroke="#9ebcbe" stroke-opacity=".19" stroke-dasharray="4 7"/>
+            <use href="#die" x="178" y="106" width="177" height="177"/>
+            <use href="#token" x="383" y="132" width="136" height="136"/>
+            <path d="M124 129v-24h23m366 0h23v24m0 156v22h-23m-366 0h-23v-22" fill="none" stroke="#a2d8db" stroke-opacity=".62"/>
+          </g>
+          <path d="M130 329h389M83 125v168m490-169v169" stroke="#a1b5b6" stroke-opacity=".41"/>
+          <path d="M83 131v54m490 50v56" stroke="#a2d8db" stroke-width="2" stroke-opacity=".65"/>
+          <use href="#key" x="224" y="320" width="185" height="79"/>
+          <path d="M137 351h61m-52 6h48m237-6h65m-60 6h52" stroke="#788c8e" stroke-opacity=".53"/>
+          <circle cx="108" cy="95" r="3" fill="url(#brass)"/><circle cx="549" cy="98" r="3" fill="url(#brass)"/>
+          <circle cx="106" cy="351" r="3" fill="url(#brass)"/><circle cx="550" cy="351" r="3" fill="url(#brass)"/>
+        </svg>
+        <figcaption>Datapad aperture · ceramic, brass, recessed glass</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="objects" aria-labelledby="objects-title">
+      <div class="section-head"><div><p class="eyebrow">Visual DNA</p><h2 id="objects-title">Objects with weight</h2></div><a href="direction.md">Read the specification ↗</a></div>
+      <div class="specimens">
+        <figure><div class="plinth"><svg viewBox="0 0 310 132" role="img" aria-label="Keyed command housing with shield glyph and state rail"><use href="#key"/></svg></div><figcaption><h3>Command key</h3><p>Keyed housing and recessed verb plane.</p></figcaption></figure>
+        <figure><div class="plinth"><svg viewBox="0 0 160 160" role="img" aria-label="Dark faceted die with brass edges and a blank face"><use href="#die"/></svg></div><figcaption><h3>Roll Theater die</h3><p>Facets and light carry the reveal. The result has its own plane.</p></figcaption></figure>
+        <figure><div class="plinth"><svg viewBox="0 0 160 160" role="img" aria-label="Minted actor token with a bottom turn notch, shield badge and target corners"><use href="#token"/></svg></div><figcaption><h3>Tactical token</h3><p>Distinct sockets for identity, turn and condition.</p></figcaption></figure>
+      </div>
+      <ul class="palette" aria-label="Proposed foundation palette">
+        <li><i style="--sample:#101518" aria-hidden="true"></i><span>Carbon<small>#101518</small></span></li>
+        <li><i style="--sample:#242e34" aria-hidden="true"></i><span>Graphite<small>#242E34</small></span></li>
+        <li><i style="--sample:#d6ae76" aria-hidden="true"></i><span>Brass<small>#D6AE76</small></span></li>
+        <li><i style="--sample:#a2d8db" aria-hidden="true"></i><span>Projection<small>#A2D8DB</small></span></li>
+        <li><i style="--sample:#f0e8d9" aria-hidden="true"></i><span>Bone<small>#F0E8D9</small></span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="section-head"><div><p class="eyebrow">Layer study</p><h2 id="anatomy-title">Anatomy of a command key</h2></div><p>Inspect each layer and its purpose.</p></div>
+      <div class="anatomy-grid">
+        <figure class="assembly">
+          <svg viewBox="0 0 430 330" role="img" aria-label="Exploded key with shadow below graphite housing, frame, native label, illumination and rectangular input boundary">
+            <g class="assembly-layer" data-layer="shadow" transform="translate(87 175) skewX(-15) scale(.84)"><path d="M20 51 57 16h212l27 24v48l-23 21H56L20 85Z" fill="#080d10" stroke="#4f6266"/></g>
+            <g class="assembly-layer" data-layer="housing" transform="translate(87 149) skewX(-15) scale(.84)"><path d="M20 51 57 16h212l27 24v48l-23 21H56L20 85Z" fill="url(#ceramic)" stroke="#c2aa86"/></g>
+            <g class="assembly-layer" data-layer="frame" transform="translate(87 117) skewX(-15) scale(.84)"><path d="M61 23h203l24 22v38l-20 17H61L34 81V54Z" fill="url(#screen)" stroke="#91a6a6"/><path d="M66 31h191l21 19v28l-16 14H66L45 77V58Z" fill="none" stroke="#657b7d"/></g>
+            <g class="assembly-layer" data-layer="content" transform="translate(87 84) skewX(-15) scale(.84)"><path d="M54 45h28v18c0 10-14 19-14 19S54 73 54 63Z" fill="none" stroke="#f0e8d9" stroke-width="2"/><text x="102" y="69" fill="#f0e8d9" font-size="24" letter-spacing="2">Inspect</text></g>
+            <g class="assembly-layer" data-layer="illumination" transform="translate(87 56) skewX(-15) scale(.84)"><path d="M218 94h45l17-15" fill="none" stroke="#a2d8db" stroke-width="3"/></g>
+            <g class="assembly-layer" data-layer="boundary" transform="translate(87 26) skewX(-15) scale(.84)"><path d="M10 18h294v94H10Z" fill="#a2d8db" fill-opacity=".04" stroke="#a2d8db" stroke-dasharray="4 5"/></g>
+          </svg>
+          <figcaption>Exploded view · normalized anchors hold each layer in place.</figcaption>
+        </figure>
+        <div class="layers">
+          <div class="layer-controls" role="group" aria-label="Layers to highlight">
+            <button type="button" data-select="all" aria-pressed="true">All layers</button>
+            <button type="button" data-select="boundary" aria-pressed="false">Input boundary</button>
+            <button type="button" data-select="illumination" aria-pressed="false">Illumination</button>
+            <button type="button" data-select="content" aria-pressed="false">Live content</button>
+            <button type="button" data-select="frame" aria-pressed="false">Frame</button>
+            <button type="button" data-select="housing" aria-pressed="false">Housing</button>
+            <button type="button" data-select="shadow" aria-pressed="false">Contact shadow</button>
+          </div>
+          <p id="layer-note" class="annotation" aria-live="polite">The illustration, lighting, content and touch region share registration and can change independently.</p>
+          <a href="command-key.example.json">Open the object manifest specimen ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="motion" aria-labelledby="motion-title">
+      <div class="section-head"><div><p class="eyebrow">Feedback study</p><h2 id="motion-title">Motion with a reason</h2></div><p>Replay local cues. The label stays visible.</p></div>
+      <div class="anatomy-grid">
+        <figure class="assembly motion-stage" data-effect="idle">
+          <svg viewBox="0 0 310 225" aria-hidden="true">
+            <ellipse cx="155" cy="165" rx="72" ry="15" fill="#080d10" opacity=".7"/>
+            <use class="motion-object" href="#token" x="76" y="20" width="158" height="158"/>
+            <path class="motion-guard" d="M98 94Q154 29 212 94" fill="none" stroke="#a2d8db" stroke-width="6" stroke-linecap="round"/>
+            <path class="motion-hit" d="m117 50 75 72" fill="none" stroke="#f19d95" stroke-width="5" stroke-linecap="round"/>
+            <circle class="motion-reveal" cx="155" cy="99" r="66" fill="none" stroke="#d6ae76" stroke-width="2"/>
+          </svg>
+          <figcaption id="motion-result" role="status">Resting</figcaption>
+        </figure>
+        <div class="layers">
+          <label class="checkbox"><input id="reduce-motion" type="checkbox"> Reduce motion</label>
+          <div class="layer-controls" role="group" aria-label="Motion samples">
+            <button type="button" data-effect-choice="select">Selection</button>
+            <button type="button" data-effect-choice="guard">Guard</button>
+            <button type="button" data-effect-choice="impact">Impact</button>
+            <button type="button" data-effect-choice="reveal">Reveal</button>
+          </div>
+          <p class="annotation">Selection settles. Guard braces. Impact marks one object. A reveal gets a brief held edge.</p>
+          <a href="direction.md#motion-and-feedback">Open the full motion language ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portrait" aria-labelledby="portrait-title">
+      <div class="section-head"><div><p class="eyebrow">Portrait scale</p><h2 id="portrait-title">One clear read</h2></div><p>390 pt Datapad specimen · isolated presentation study</p></div>
+      <div class="portrait-grid">
+        <figure class="device">
+          <div class="device-top"><span>Datapad</span><span>Scene</span></div>
+          <svg class="scene" viewBox="0 0 360 218" role="img" aria-label="A field station door marked by a warm light">
+            <defs>
+              <radialGradient id="door-light" cx=".57" cy=".47" r=".54"><stop stop-color="#e1b676"/><stop offset=".21" stop-color="#7b583d"/><stop offset=".60" stop-color="#233138"/><stop offset="1" stop-color="#11181c"/></radialGradient>
+              <linearGradient id="wall" x2=".45" y2="1"><stop stop-color="#35454b"/><stop offset="1" stop-color="#12191e"/></linearGradient>
+            </defs>
+            <path d="M0 0h360v218H0Z" fill="url(#door-light)"/>
+            <path d="M5 40 144 20v160L5 205Zm350 0L225 20v160l130 25Z" fill="url(#wall)" stroke="#3e5053"/>
+            <path d="M12 65l128-25M9 112l132-18m-132 64 132-14M348 65l-121-25m122 71-122-18m121 63-121-14" stroke="#839192" stroke-opacity=".22"/>
+            <path d="M141 176V61l15-21h56l17 21v115Z" fill="#674e3d" stroke="#cfaa76"/>
+            <path d="M149 174V64l12-15h47l13 15v110Z" fill="#2e3132" stroke="#8b7458"/>
+            <path d="M176 49v125m-21-68h60m-6 30h7" stroke="#bd9a71" stroke-opacity=".73"/>
+            <path d="m0 210 141-36h89l130 36m-219-36-43 44m132-44 44 44m-99-44-11 44m29-44 13 44" stroke="#90a0a0" stroke-opacity=".32"/>
+            <circle cx="203" cy="109" r="3.5" fill="#f0c97d"/>
+            <path d="M82 57h10v19H82Zm187 0h10v19h-10Z" fill="#74888a" fill-opacity=".49"/>
+          </svg>
+          <div class="device-copy"><h3>The relay vestibule</h3><p>Warm light spills from the seam of a closed door.</p></div>
+          <button id="portrait-action" type="button" aria-expanded="false" aria-controls="portrait-detail">Inspect the door <span aria-hidden="true">↗</span></button>
+          <p id="portrait-detail" class="device-detail" hidden>The inspection aperture keeps the same door in focus.</p>
+          <figcaption>Original UI-00 scene fixture</figcaption>
+        </figure>
+        <div class="portrait-notes">
+          <h3>Keep the scene recognizable</h3>
+          <p>Preserve the door’s silhouette as the visual focus. Keep the single next action within thumb reach. Put persistent prose on its own solid reading surface.</p>
+          <h3>Keep the instrument legible</h3>
+          <p>Let the label reflow at large text sizes. Hold the frame steady when artwork, states or optional detail changes.</p>
+          <a href="direction.md#iphone-portrait-acceptance-targets">Read the mobile acceptance targets ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="references" aria-labelledby="references-title">
+      <div class="section-head"><div><p class="eyebrow">Recovered from the Genesis Gallery</p><h2 id="references-title">Reference boards</h2></div><a href="recovery.md#three-supplied-mobile-concept-images">Read the image analysis ↗</a></div>
+      <div class="references">
+        <figure><a href="evidence/cockpit.webp" aria-label="Open Combat cockpit at full size"><img src="evidence/cockpit.webp" width="941" height="1672" loading="lazy" alt="Combat cockpit with two actor panels, large roll card, tactical scene and action dock"></a><figcaption>Combat cockpit</figcaption></figure>
+        <figure><a href="evidence/language.webp" aria-label="Open Token visual language at full size"><img src="evidence/language.webp" width="1122" height="1402" loading="lazy" alt="Annotated board of token anatomy, visible effects, combat HUD and an example enemy sheet"></a><figcaption>Token visual language</figcaption></figure>
+        <figure><a href="evidence/flow.webp" aria-label="Open Mobile combat flow at full size"><img src="evidence/flow.webp" width="1122" height="1402" loading="lazy" alt="Three portrait mockups progressing from scene and encounter through initiative to tactical combat"></a><figcaption>Mobile combat flow</figcaption></figure>
+      </div>
+      <p class="reference-note">Original concept art and illustrative values from the supplied Gallery. <a href="references.md">Open the 15-game reference library ↗</a></p>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a href="README.md">UI-00 review and approval gate ↗</a>
+    <a href="forge.md">Asset Forge architecture ↗</a>
+    <a href="comfyui.md">Local ComfyUI report ↗</a>
+  </footer>
+</body>
+</html>

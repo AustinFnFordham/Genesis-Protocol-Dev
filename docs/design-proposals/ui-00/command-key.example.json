@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "0.1.0",
+  "id": "ui.command.key",
+  "revision": "0.1.0",
+  "status": "draft",
+  "specRevision": "0.1.0",
+  "materials": [
+    "graphite-ceramic",
+    "oxide-brass",
+    "recessed-glass"
+  ],
+  "bounds": {
+    "widthPt": 112,
+    "heightPt": 50,
+    "hitWidthPt": 112,
+    "hitHeightPt": 50
+  },
+  "scaling": {
+    "mode": "reflow",
+    "densities": [
+      1,
+      2,
+      3
+    ]
+  },
+  "anchors": {
+    "center": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "grip": {
+      "x": 0.12,
+      "y": 0.5
+    },
+    "glyph": {
+      "x": 0.26,
+      "y": 0.5
+    },
+    "label": {
+      "x": 0.56,
+      "y": 0.5
+    },
+    "light": {
+      "x": 0.87,
+      "y": 0.78
+    }
+  },
+  "layers": [
+    {
+      "id": "contact",
+      "role": "shadow",
+      "kind": "procedural",
+      "z": 0,
+      "anchor": "center",
+      "optional": true
+    },
+    {
+      "id": "shell",
+      "role": "housing",
+      "kind": "procedural",
+      "z": 10,
+      "anchor": "grip",
+      "optional": false
+    },
+    {
+      "id": "recess",
+      "role": "frame",
+      "kind": "procedural",
+      "z": 20,
+      "anchor": "center",
+      "optional": false
+    },
+    {
+      "id": "status-light",
+      "role": "emission",
+      "kind": "procedural",
+      "z": 30,
+      "anchor": "light",
+      "optional": true
+    },
+    {
+      "id": "action-glyph",
+      "role": "content",
+      "kind": "native",
+      "z": 40,
+      "anchor": "glyph",
+      "optional": true,
+      "slot": "action-glyph"
+    },
+    {
+      "id": "verb",
+      "role": "content",
+      "kind": "native",
+      "z": 50,
+      "anchor": "label",
+      "optional": false,
+      "slot": "verb"
+    },
+    {
+      "id": "focus-outline",
+      "role": "selection",
+      "kind": "native",
+      "z": 60,
+      "anchor": "center",
+      "optional": false,
+      "slot": "focus"
+    }
+  ],
+  "slots": [
+    {
+      "id": "action-glyph",
+      "kind": "glyph",
+      "anchor": "glyph",
+      "dynamic": true
+    },
+    {
+      "id": "verb",
+      "kind": "label",
+      "anchor": "label",
+      "dynamic": true
+    },
+    {
+      "id": "focus",
+      "kind": "focus",
+      "anchor": "center",
+      "dynamic": true
+    }
+  ],
+  "fallback": {
+    "mode": "native",
+    "description": "Use the same live verb and accessible native button when the object styling is unavailable."
+  },
+  "lineage": {
+    "method": "authored",
+    "recipeId": "ui-00-review-command-key",
+    "recipeVersion": "0.1.0",
+    "sourceRefs": [
+      "review.html#anatomy",
+      "direction.md#composable-object-anatomy"
+    ]
+  }
+}
