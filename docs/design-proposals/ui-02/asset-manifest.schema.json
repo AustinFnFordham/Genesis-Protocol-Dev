@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genesis UI-02 static collection manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "0.3.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^ui\\.[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "candidate",
+        "approved",
+        "retired"
+      ]
+    },
+    "specRevision": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "ui.material.carbon",
+          "ui.material.graphite-ceramic",
+          "ui.material.brushed-steel",
+          "ui.material.oxide-brass",
+          "ui.material.recessed-glass",
+          "ui.material.frosted-emitter",
+          "ui.material.projection-surface",
+          "ui.material.technical-woven-backing"
+        ]
+      }
+    },
+    "bounds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "widthPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "heightPt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "hitWidthPt": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hitHeightPt": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "widthPt",
+        "heightPt",
+        "hitWidthPt",
+        "hitHeightPt"
+      ]
+    },
+    "scaling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "fit",
+            "fixed",
+            "nine-slice",
+            "reflow"
+          ]
+        },
+        "densities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              1,
+              2,
+              3
+            ]
+          }
+        },
+        "sliceInsetsPt": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "top": {
+              "type": "number",
+              "minimum": 0
+            },
+            "right": {
+              "type": "number",
+              "minimum": 0
+            },
+            "bottom": {
+              "type": "number",
+              "minimum": 0
+            },
+            "left": {
+              "type": "number",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ]
+        }
+      },
+      "required": [
+        "mode",
+        "densities"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "nine-slice"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "sliceInsetsPt"
+            ]
+          }
+        }
+      ]
+    },
+    "anchors": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "x": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "y": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "x",
+          "y"
+        ]
+      }
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/layer"
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "kind": {
+            "enum": [
+              "label",
+              "glyph",
+              "number",
+              "state",
+              "description",
+              "focus",
+              "result"
+            ]
+          },
+          "anchor": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "dynamic": {
+            "const": true
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "anchor",
+          "dynamic"
+        ]
+      }
+    },
+    "fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "native",
+            "transparent",
+            "static"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "mode",
+        "description"
+      ]
+    },
+    "lineage": {
+      "$ref": "#/$defs/lineage"
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "decision": {
+          "const": "approved"
+        },
+        "evidence": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "reviewer",
+        "reviewedAt",
+        "decision",
+        "evidence"
+      ]
+    },
+    "designSystemVersion": {
+      "const": "1.0.0"
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "keyed-cartridge",
+            "shallow-shoulder-plate",
+            "open-index-rail",
+            "recessed-instrument-stud",
+            "corner-brace",
+            "thumb-key",
+            "latch-assembly",
+            "recessed-aperture",
+            "double-stepped-vault",
+            "asymmetric-safeguard",
+            "pointer-annotation-plate",
+            "offset-receipt-plate",
+            "inset-telemetry-rail"
+          ]
+        },
+        "outlinePt": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "touchOwner": {
+          "enum": [
+            "component",
+            "children"
+          ]
+        },
+        "safeContentInsetsPt": {
+          "type": "number",
+          "minimum": 4
+        }
+      },
+      "required": [
+        "shape",
+        "outlinePt",
+        "touchOwner",
+        "safeContentInsetsPt"
+      ]
+    },
+    "stateOverlays": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "default",
+          "pressed",
+          "focused",
+          "selected",
+          "disabled",
+          "pending",
+          "confirmed",
+          "warning",
+          "destructive"
+        ]
+      }
+    },
+    "candidate": {
+      "enum": [
+        "a-procedural",
+        "b-ceramic-detail"
+      ]
+    },
+    "exportConvention": {
+      "const": "srgb-straight-alpha"
+    },
+    "batch": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "illumination": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultTreatment": {
+          "enum": [
+            "dormant",
+            "ambient",
+            "focal",
+            "selected",
+            "warning",
+            "destructive",
+            "disabled"
+          ]
+        },
+        "budget": {
+          "const": "one-focal-cue"
+        },
+        "maskLayer": {
+          "const": "emission"
+        }
+      },
+      "required": [
+        "defaultTreatment",
+        "budget",
+        "maskLayer"
+      ]
+    },
+    "readingInsetsPt": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "registrationRevision": {
+      "const": "UI-01.1"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "revision",
+    "status",
+    "specRevision",
+    "materials",
+    "bounds",
+    "scaling",
+    "anchors",
+    "layers",
+    "slots",
+    "fallback",
+    "lineage",
+    "designSystemVersion",
+    "geometry",
+    "stateOverlays",
+    "candidate",
+    "exportConvention",
+    "batch",
+    "illumination",
+    "readingInsetsPt",
+    "registrationRevision"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "approval"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[a-zA-Z0-9_-][a-zA-Z0-9_.@-]*(?:/[a-zA-Z0-9_-][a-zA-Z0-9_.@-]*)*$"
+        },
+        "mime": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "mime",
+        "sha256"
+      ]
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "role": {
+          "enum": [
+            "shadow",
+            "silhouette",
+            "housing",
+            "texture",
+            "frame",
+            "art",
+            "emission",
+            "content",
+            "status",
+            "selection",
+            "highlight",
+            "effect",
+            "input"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "vector",
+            "native",
+            "procedural",
+            "raster",
+            "geometry"
+          ]
+        },
+        "z": {
+          "type": "integer"
+        },
+        "anchor": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "optional": {
+          "type": "boolean"
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "slot": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "maskChannel": {
+          "enum": [
+            "alpha",
+            "luma"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "density": {
+                "enum": [
+                  2,
+                  3
+                ]
+              },
+              "widthPx": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "heightPx": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "file": {
+                "$ref": "#/$defs/source"
+              }
+            },
+            "required": [
+              "density",
+              "widthPx",
+              "heightPx",
+              "file"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "kind",
+        "z",
+        "anchor",
+        "optional"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "vector",
+                  "raster",
+                  "geometry"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "content"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {
+                "const": "native"
+              }
+            },
+            "required": [
+              "slot"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "raster"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "variants"
+            ]
+          }
+        }
+      ]
+    },
+    "lineage": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "authored",
+            "generated",
+            "mixed"
+          ]
+        },
+        "recipeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "recipeVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "sourceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "runRecord": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "method",
+        "recipeId",
+        "recipeVersion",
+        "sourceRefs"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "generated",
+                  "mixed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "runRecord"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

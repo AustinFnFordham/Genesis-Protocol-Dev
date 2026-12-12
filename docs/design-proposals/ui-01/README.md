@@ -35,3 +35,5 @@ The laboratory uses fourteen Genesis fixture labels and keeps gameplay outside i
 The original [UI-00 review](../ui-00/review.html), historical sources, proposed motion language and Forge architecture remain the milestone archive. The Explorer runs as local static files, with its two sample objects composed from individual layers and native HTML. Exact workspace lineage begins at the UI-00 commit `69653a6`.
 
 The owner approval gate covers the reference specimens, finish, and manufacturing rules before additional families are produced.
+
+Continue to the [UI-02 collection review](../ui-02/README.md) and [portrait lab](../ui-02/collection.html#portrait).

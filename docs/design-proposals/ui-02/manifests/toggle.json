@@ -1,0 +1,380 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "ui.control.toggle",
+  "revision": "0.2.0",
+  "status": "candidate",
+  "designSystemVersion": "1.0.0",
+  "specRevision": "1.0.0",
+  "registrationRevision": "UI-01.1",
+  "batch": "B",
+  "candidate": "a-procedural",
+  "materials": [
+    "ui.material.graphite-ceramic",
+    "ui.material.brushed-steel",
+    "ui.material.recessed-glass",
+    "ui.material.frosted-emitter"
+  ],
+  "bounds": {
+    "widthPt": 194,
+    "heightPt": 52,
+    "hitWidthPt": 194,
+    "hitHeightPt": 52
+  },
+  "geometry": {
+    "shape": "latch-assembly",
+    "outlinePt": [
+      [
+        3,
+        11
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        179,
+        3
+      ],
+      [
+        191,
+        15
+      ],
+      [
+        191,
+        34
+      ],
+      [
+        179,
+        46
+      ],
+      [
+        11,
+        46
+      ],
+      [
+        3,
+        38
+      ]
+    ],
+    "touchOwner": "component",
+    "safeContentInsetsPt": 12
+  },
+  "readingInsetsPt": [
+    15,
+    24,
+    12,
+    12
+  ],
+  "scaling": {
+    "mode": "nine-slice",
+    "densities": [
+      2,
+      3
+    ],
+    "sliceInsetsPt": {
+      "top": 17,
+      "right": 17,
+      "bottom": 17,
+      "left": 17
+    }
+  },
+  "anchors": {
+    "center": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "label": {
+      "x": 0.5,
+      "y": 0.44
+    },
+    "identity": {
+      "x": 0.2,
+      "y": 0.44
+    },
+    "status": {
+      "x": 0.74,
+      "y": 0.5
+    },
+    "detail": {
+      "x": 0.26,
+      "y": 0.6
+    },
+    "dismiss": {
+      "x": 0.85,
+      "y": 0.22
+    }
+  },
+  "layers": [
+    {
+      "id": "shadow",
+      "role": "shadow",
+      "kind": "raster",
+      "z": 0,
+      "anchor": "center",
+      "optional": true,
+      "source": {
+        "path": "ui-02/assets/toggle/shadow@3x.png",
+        "mime": "image/png",
+        "sha256": "ef0676404e97a55e78ba8afa54e9f8ca28df1d9e9493cc5de1cd965408341a97"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 388,
+          "heightPx": 104,
+          "file": {
+            "path": "ui-02/assets/toggle/shadow@2x.png",
+            "mime": "image/png",
+            "sha256": "2457124f63c2460ba544464b340a7c92433a3e2a5983c62413d11a3cd04b84ac"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 582,
+          "heightPx": 156,
+          "file": {
+            "path": "ui-02/assets/toggle/shadow@3x.png",
+            "mime": "image/png",
+            "sha256": "ef0676404e97a55e78ba8afa54e9f8ca28df1d9e9493cc5de1cd965408341a97"
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "role": "housing",
+      "kind": "raster",
+      "z": 10,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "ui-02/assets/toggle/housing@3x.png",
+        "mime": "image/png",
+        "sha256": "5f3dd3952dbb1e3ebe86c5de6a9ea713d081c1556df950a12d050b090d086b9e"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 388,
+          "heightPx": 104,
+          "file": {
+            "path": "ui-02/assets/toggle/housing@2x.png",
+            "mime": "image/png",
+            "sha256": "05694adea7344176074362b958396b9388e585a7778420f416eb30bb2973c749"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 582,
+          "heightPx": 156,
+          "file": {
+            "path": "ui-02/assets/toggle/housing@3x.png",
+            "mime": "image/png",
+            "sha256": "5f3dd3952dbb1e3ebe86c5de6a9ea713d081c1556df950a12d050b090d086b9e"
+          }
+        }
+      ]
+    },
+    {
+      "id": "well",
+      "role": "frame",
+      "kind": "raster",
+      "z": 20,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "ui-02/assets/toggle/well@3x.png",
+        "mime": "image/png",
+        "sha256": "9998b89beb89e0ab5a68f8788f46b77abf65f1fb1680506d378bcb83aa33a240"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 388,
+          "heightPx": 104,
+          "file": {
+            "path": "ui-02/assets/toggle/well@2x.png",
+            "mime": "image/png",
+            "sha256": "ee4ea955d73fbeaf8b25a22983851a21afecd96e3e9ab58e7ceee6c1999e7fcb"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 582,
+          "heightPx": 156,
+          "file": {
+            "path": "ui-02/assets/toggle/well@3x.png",
+            "mime": "image/png",
+            "sha256": "9998b89beb89e0ab5a68f8788f46b77abf65f1fb1680506d378bcb83aa33a240"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "role": "frame",
+      "kind": "raster",
+      "z": 30,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "ui-02/assets/toggle/trim@3x.png",
+        "mime": "image/png",
+        "sha256": "a038d9c76f6dbb8978bb38c9864aa8a0ed2e1e06b70cae8c358192dcac041f02"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 388,
+          "heightPx": 104,
+          "file": {
+            "path": "ui-02/assets/toggle/trim@2x.png",
+            "mime": "image/png",
+            "sha256": "192d20ec53d280cb3d5aa7bf92ed88a0105b0dfb8343acbf1bcfefac37bc9118"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 582,
+          "heightPx": 156,
+          "file": {
+            "path": "ui-02/assets/toggle/trim@3x.png",
+            "mime": "image/png",
+            "sha256": "a038d9c76f6dbb8978bb38c9864aa8a0ed2e1e06b70cae8c358192dcac041f02"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emission",
+      "role": "emission",
+      "kind": "raster",
+      "z": 40,
+      "anchor": "center",
+      "optional": true,
+      "source": {
+        "path": "ui-02/assets/toggle/emission@3x.png",
+        "mime": "image/png",
+        "sha256": "6dabe898b83fd6e4ab8d28fd44f29bfcb6151a5d1a0beaf391062dfae6281c10"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 388,
+          "heightPx": 104,
+          "file": {
+            "path": "ui-02/assets/toggle/emission@2x.png",
+            "mime": "image/png",
+            "sha256": "3fab296f52e28390f1c1decf88e8f8e1aae2e39060234e83986c8395019ef323"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 582,
+          "heightPx": 156,
+          "file": {
+            "path": "ui-02/assets/toggle/emission@3x.png",
+            "mime": "image/png",
+            "sha256": "6dabe898b83fd6e4ab8d28fd44f29bfcb6151a5d1a0beaf391062dfae6281c10"
+          }
+        }
+      ],
+      "maskChannel": "alpha"
+    },
+    {
+      "id": "identity",
+      "role": "content",
+      "kind": "native",
+      "z": 55,
+      "anchor": "identity",
+      "optional": true,
+      "slot": "identity"
+    },
+    {
+      "id": "label",
+      "role": "content",
+      "kind": "native",
+      "z": 60,
+      "anchor": "label",
+      "optional": false,
+      "slot": "label"
+    },
+    {
+      "id": "status",
+      "role": "content",
+      "kind": "native",
+      "z": 65,
+      "anchor": "status",
+      "optional": true,
+      "slot": "status"
+    },
+    {
+      "id": "state-frame",
+      "role": "status",
+      "kind": "native",
+      "z": 90,
+      "anchor": "status",
+      "optional": true,
+      "slot": "status"
+    },
+    {
+      "id": "hit-plane",
+      "role": "input",
+      "kind": "native",
+      "z": 100,
+      "anchor": "center",
+      "optional": false
+    }
+  ],
+  "slots": [
+    {
+      "id": "identity",
+      "kind": "glyph",
+      "anchor": "identity",
+      "dynamic": true
+    },
+    {
+      "id": "label",
+      "kind": "label",
+      "anchor": "label",
+      "dynamic": true
+    },
+    {
+      "id": "status",
+      "kind": "state",
+      "anchor": "status",
+      "dynamic": true
+    }
+  ],
+  "stateOverlays": [
+    "default",
+    "pressed",
+    "focused",
+    "selected",
+    "disabled",
+    "pending",
+    "confirmed",
+    "warning",
+    "destructive"
+  ],
+  "illumination": {
+    "defaultTreatment": "selected",
+    "budget": "one-focal-cue",
+    "maskLayer": "emission"
+  },
+  "exportConvention": "srgb-straight-alpha",
+  "fallback": {
+    "mode": "native",
+    "description": "Use the same native slots and target over a full opaque reading surface."
+  },
+  "lineage": {
+    "method": "authored",
+    "recipeId": "ui-02-static-collection",
+    "recipeVersion": "1.0.0",
+    "sourceRefs": [
+      "ui-02/catalog.json",
+      "ui-02/forge/manufacture.py",
+      "ui-01/forge/render_layers.py"
+    ]
+  }
+}

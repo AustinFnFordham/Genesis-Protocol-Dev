@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Static Component Collection</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="collection.css">
+  <script src="../ui-01/button-specimens.js" defer></script>
+  <script src="catalog-data.js" defer></script>
+  <script src="collection.js" defer></script>
+</head>
+<body>
+  <svg class="u2-filters" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter id="u2-projection" color-interpolation-filters="sRGB"><feFlood flood-color="#A2D8DB" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter>
+      <filter id="u2-brass" color-interpolation-filters="sRGB"><feFlood flood-color="#D6AE76" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter>
+      <filter id="u2-threat" color-interpolation-filters="sRGB"><feFlood flood-color="#F19D95" result="ink"/><feComposite in="ink" in2="SourceAlpha" operator="in"/></filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-01/explorer.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Collection explorer">
+      <a href="#collection">Collection</a><a href="#light">Illumination</a><a href="#inspector">Layers</a><a href="#portrait">Portrait</a><a href="#review">Review</a>
+    </nav>
+  </header>
+  <main class="shell" id="main">
+    <section class="u2-hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">UI-02 · Static candidates</p>
+        <h1 id="title">Static component<br>collection</h1>
+        <p class="lede">Thirteen controls and housings share the Genesis material language. See how their silhouettes and illumination guide attention when assembled on a Datapad.</p>
+        <a class="review-link" href="#portrait">Compare portrait compositions <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="u2-hero-frame">
+        <div class="u2-hero-art"><img src="scenes/current-room.webp" width="1448" height="1086" alt="The warm lantern of a timber watch post viewed through its open doorway"></div>
+        <div class="u2-hero-reading">
+          <div><p class="eyebrow">Watch post · Approach</p><h2>Light at the door</h2></div>
+          <div id="hero-command"></div>
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="section-head"><div><p class="eyebrow">Candidate library</p><h2>Four batches</h2></div><a href="families.md">Read family specifications ↗</a></div>
+      <div id="batches"></div>
+    </section>
+
+    <section class="section" id="light">
+      <div class="section-head"><div><p class="eyebrow">Illumination ownership</p><h2>One focal cue</h2></div><a href="illumination.md">Read the proposed standard ↗</a></div>
+      <p class="lede u2-section-copy">A composition gives one object the strongest light. Other states retain their shape and wording when their masks dim.</p>
+      <div id="treatments" class="u2-treatment-grid"></div>
+    </section>
+
+    <section class="section" id="inspector">
+      <div class="section-head"><div><p class="eyebrow">Object inspector</p><h2>Registered layers</h2></div><a href="manufacturing.md">Open exports and provenance ↗</a></div>
+      <div class="u2-lab">
+        <div class="controls">
+          <label>Candidate <select id="asset-picker"></select></label>
+          <label>Treatment <select id="treatment-picker"></select></label>
+          <label>Static state <select id="state-picker"></select></label>
+          <label>Layer <select id="layer-picker"><option value="all">All layers</option><option value="shadow">Contact shadow</option><option value="housing">Housing</option><option value="well">Reading well</option><option value="trim">Rim and trim</option><option value="emission">Emitter mask</option><option value="content">Native content</option><option value="state">State treatment</option><option value="boundary">Visual or touch bounds</option></select></label>
+          <label class="check"><input type="checkbox" id="explode"> Exploded arrangement</label>
+          <p id="object-spec" class="muted" role="status"></p>
+          <a id="object-manifest" href="manifests/primary.json">Open candidate manifest ↗</a>
+        </div>
+        <div class="u2-lit-stage">
+          <div id="layer-view"></div>
+          <div id="exploded-view" class="u2-exploded" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portrait">
+      <div class="section-head"><div><p class="eyebrow">Portrait compositions</p><h2>On the Datapad</h2></div><a href="visual-qa.md">View rendered QA evidence ↗</a></div>
+      <div class="u2-lab">
+        <div class="controls">
+          <label>Composition <select id="scene-picker"><option value="approach">Watch-post approach</option><option value="inspection">Signal coupler inspection</option><option value="journal">Field journal</option><option value="confirmation">Discard draft confirmation</option></select></label>
+          <label>Portrait width <select id="width-picker"><option>320</option><option>375</option><option selected>390</option><option>430</option></select></label>
+          <label>Illumination budget <select id="budget-picker"></select></label>
+          <label class="check"><input type="checkbox" id="big-type"> 200% specimen text</label>
+          <label class="check"><input type="checkbox" id="grayscale"> Grayscale</label>
+          <label class="check"><input type="checkbox" id="fallback"> Native fallback</label>
+          <p id="scene-width" class="muted" role="status"></p>
+          <p id="cue-owner" class="muted" role="status"></p>
+        </div>
+        <div class="u2-lit-stage u2-portrait-stage" id="portrait-stage">
+          <div class="u2-device" id="device"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="review">
+      <div class="section-head"><div><p class="eyebrow">Owner review</p><h2>Collection gate</h2></div><a href="approval.md">Open the decision record ↗</a></div>
+      <div class="u2-review-grid">
+        <article><h3>UI-02 candidates</h3><p>Review each silhouette in isolation, then compare the role and light budget in portrait. All thirteen remain candidates.</p><a href="README.md">Package and deliverables ↗</a></article>
+        <article><h3>Standards and prior proof</h3><p>The original material swatches, Finish A/B comparisons, anatomy, states, typography and UI-01.1 laboratory are available in the Explorer archive.</p><a href="../ui-01/explorer.html">Open the prior Explorer ↗</a></article>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="../ui-01/explorer.html#materials">Material library ↗</a><a href="../ui-01/explorer.html#typography">Typography specimens ↗</a><a href="../ui-01/approval.md">Prior approval history ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,389 @@
+{
+  "schemaVersion": "0.3.0",
+  "id": "ui.command.key",
+  "revision": "0.2.0",
+  "status": "candidate",
+  "designSystemVersion": "1.0.0",
+  "specRevision": "1.0.0",
+  "registrationRevision": "UI-01.1",
+  "batch": "A",
+  "candidate": "b-ceramic-detail",
+  "materials": [
+    "ui.material.graphite-ceramic",
+    "ui.material.brushed-steel",
+    "ui.material.recessed-glass",
+    "ui.material.frosted-emitter"
+  ],
+  "bounds": {
+    "widthPt": 176,
+    "heightPt": 56,
+    "hitWidthPt": 176,
+    "hitHeightPt": 56
+  },
+  "geometry": {
+    "shape": "keyed-cartridge",
+    "outlinePt": [
+      [
+        3,
+        19
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        165,
+        3
+      ],
+      [
+        173,
+        11
+      ],
+      [
+        173,
+        42
+      ],
+      [
+        165,
+        50
+      ],
+      [
+        18,
+        50
+      ],
+      [
+        3,
+        34
+      ]
+    ],
+    "touchOwner": "component",
+    "safeContentInsetsPt": 10
+  },
+  "readingInsetsPt": [
+    34,
+    24,
+    10,
+    16
+  ],
+  "scaling": {
+    "mode": "nine-slice",
+    "densities": [
+      2,
+      3
+    ],
+    "sliceInsetsPt": {
+      "top": 18,
+      "right": 18,
+      "bottom": 18,
+      "left": 18
+    }
+  },
+  "anchors": {
+    "center": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "label": {
+      "x": 0.5,
+      "y": 0.44
+    },
+    "identity": {
+      "x": 0.2,
+      "y": 0.44
+    },
+    "status": {
+      "x": 0.74,
+      "y": 0.5
+    },
+    "detail": {
+      "x": 0.26,
+      "y": 0.6
+    },
+    "dismiss": {
+      "x": 0.85,
+      "y": 0.22
+    }
+  },
+  "layers": [
+    {
+      "id": "shadow",
+      "role": "shadow",
+      "kind": "raster",
+      "z": 0,
+      "anchor": "center",
+      "optional": true,
+      "source": {
+        "path": "ui-01/proof/cartridge/shadow@3x.png",
+        "mime": "image/png",
+        "sha256": "b368d8c727fbc28c2b21bd1e6808475af65425b38b26ba63a2601611f989904f"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "ui-01/proof/cartridge/shadow@2x.png",
+            "mime": "image/png",
+            "sha256": "18ff54d67cb82e17f6e409508a78548878ed72bcfeb5c673af8e3b54aeb52c8d"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "ui-01/proof/cartridge/shadow@3x.png",
+            "mime": "image/png",
+            "sha256": "b368d8c727fbc28c2b21bd1e6808475af65425b38b26ba63a2601611f989904f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing",
+      "role": "housing",
+      "kind": "raster",
+      "z": 10,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "ui-01/proof/cartridge/housing-b@3x.png",
+        "mime": "image/png",
+        "sha256": "f919665222c076e5c31d50a0d07e2deaeb73197b5905cb879ce47cbde9b75289"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "ui-01/proof/cartridge/housing-b@2x.png",
+            "mime": "image/png",
+            "sha256": "e9828b1bda3a902b6c8f31dc4462ab54fdba3cd37d81579fe2eda2555b760178"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "ui-01/proof/cartridge/housing-b@3x.png",
+            "mime": "image/png",
+            "sha256": "f919665222c076e5c31d50a0d07e2deaeb73197b5905cb879ce47cbde9b75289"
+          }
+        }
+      ]
+    },
+    {
+      "id": "well",
+      "role": "frame",
+      "kind": "raster",
+      "z": 20,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "ui-01/proof/cartridge/well@3x.png",
+        "mime": "image/png",
+        "sha256": "30046830722c93e9b736d65f805f27b5c7f25d076d1a0e287b261d0a57b0de93"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "ui-01/proof/cartridge/well@2x.png",
+            "mime": "image/png",
+            "sha256": "4383baed91c5041fc063193596150869fea7b30d26019528e12783b77dd98c1c"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "ui-01/proof/cartridge/well@3x.png",
+            "mime": "image/png",
+            "sha256": "30046830722c93e9b736d65f805f27b5c7f25d076d1a0e287b261d0a57b0de93"
+          }
+        }
+      ]
+    },
+    {
+      "id": "trim",
+      "role": "frame",
+      "kind": "raster",
+      "z": 30,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "ui-01/proof/cartridge/rim@3x.png",
+        "mime": "image/png",
+        "sha256": "aad5b62aeb8a6596589abbdc8827c984e57191be0a14280283b18b59d9106c67"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "ui-01/proof/cartridge/rim@2x.png",
+            "mime": "image/png",
+            "sha256": "b054c364ecc0265250a5bb4562bd9aac678127d923dabe92b216e99eef89ef06"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "ui-01/proof/cartridge/rim@3x.png",
+            "mime": "image/png",
+            "sha256": "aad5b62aeb8a6596589abbdc8827c984e57191be0a14280283b18b59d9106c67"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emission",
+      "role": "emission",
+      "kind": "raster",
+      "z": 40,
+      "anchor": "center",
+      "optional": true,
+      "source": {
+        "path": "ui-01/proof/cartridge/emission@3x.png",
+        "mime": "image/png",
+        "sha256": "da694e9d32f30b1dc7d406f315dbe7e35c98ffd83b545d09287a5bd6b1d88ebe"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "ui-01/proof/cartridge/emission@2x.png",
+            "mime": "image/png",
+            "sha256": "074fce83b5cc9836fcedb64c86149814879744c75508ad57fc25b829606fb6ac"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "ui-01/proof/cartridge/emission@3x.png",
+            "mime": "image/png",
+            "sha256": "da694e9d32f30b1dc7d406f315dbe7e35c98ffd83b545d09287a5bd6b1d88ebe"
+          }
+        }
+      ],
+      "maskChannel": "alpha"
+    },
+    {
+      "id": "identity",
+      "role": "content",
+      "kind": "native",
+      "z": 55,
+      "anchor": "identity",
+      "optional": true,
+      "slot": "identity"
+    },
+    {
+      "id": "label",
+      "role": "content",
+      "kind": "native",
+      "z": 60,
+      "anchor": "label",
+      "optional": false,
+      "slot": "label"
+    },
+    {
+      "id": "status",
+      "role": "content",
+      "kind": "native",
+      "z": 65,
+      "anchor": "status",
+      "optional": true,
+      "slot": "status"
+    },
+    {
+      "id": "state-frame",
+      "role": "status",
+      "kind": "native",
+      "z": 90,
+      "anchor": "status",
+      "optional": true,
+      "slot": "status"
+    },
+    {
+      "id": "hit-plane",
+      "role": "input",
+      "kind": "native",
+      "z": 100,
+      "anchor": "center",
+      "optional": false
+    }
+  ],
+  "slots": [
+    {
+      "id": "identity",
+      "kind": "glyph",
+      "anchor": "identity",
+      "dynamic": true
+    },
+    {
+      "id": "label",
+      "kind": "label",
+      "anchor": "label",
+      "dynamic": true
+    },
+    {
+      "id": "status",
+      "kind": "state",
+      "anchor": "status",
+      "dynamic": true
+    }
+  ],
+  "stateOverlays": [
+    "default",
+    "pressed",
+    "focused",
+    "selected",
+    "disabled",
+    "pending",
+    "confirmed",
+    "warning",
+    "destructive"
+  ],
+  "illumination": {
+    "defaultTreatment": "focal",
+    "budget": "one-focal-cue",
+    "maskLayer": "emission"
+  },
+  "exportConvention": "srgb-straight-alpha",
+  "fallback": {
+    "mode": "native",
+    "description": "Use the same native slots and target over a full opaque reading surface."
+  },
+  "lineage": {
+    "method": "mixed",
+    "recipeId": "ui-02-static-collection",
+    "recipeVersion": "1.0.0",
+    "sourceRefs": [
+      "ui-02/catalog.json",
+      "ui-02/forge/manufacture.py",
+      "ui-01/forge/render_layers.py",
+      "ui-01/proof/references/conditioned.png",
+      "ui-01/manifests/cartridge-b.json",
+      "ui-01/refinement/plain-rim@2x.png",
+      "ui-01/refinement/plain-rim@3x.png"
+    ],
+    "runRecord": {
+      "path": "ui-01/proof/run-record.json",
+      "mime": "application/json",
+      "sha256": "6090f11f67dc3249febb4c97f11aa4644591edc5e0ab906567b0ead79dc4456e"
+    }
+  }
+}
