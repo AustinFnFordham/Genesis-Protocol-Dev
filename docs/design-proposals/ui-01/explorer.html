@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Design System Explorer</title>
+  <link rel="stylesheet" href="explorer.css">
+  <script src="design-data.js" defer></script>
+  <script src="explorer.js" defer></script>
+</head>
+<body>
+  <svg class="art-filters" width="0" height="0" aria-hidden="true">
+    <defs><filter id="emitter-tint" color-interpolation-filters="sRGB">
+      <feFlood flood-color="#A2D8DB" result="tint" />
+      <feComposite in="tint" in2="SourceAlpha" operator="in" />
+    </filter></defs>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="#main"><span aria-hidden="true">◇</span> Genesis Protocol</a>
+    <nav aria-label="Explorer">
+      <a href="#foundations">Foundations</a>
+      <a href="#materials">Materials</a>
+      <a href="#components">Components</a>
+      <a href="#anatomy">Layer inspector</a>
+      <a href="#candidates">Review</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">UI-01 · Static standard · v1.0.0</p>
+        <h1 id="title">Design System<br>Explorer</h1>
+        <p class="lede">Graphite instruments in warm scene light. Explore the material references and inspect the layers of the first two static component candidates.</p>
+        <a class="review-link" href="#anatomy">Inspect the proof <span aria-hidden="true">↘</span></a>
+      </div>
+      <figure class="hero-preview">
+        <div id="hero-proof" class="hero-instrument"></div>
+        <figcaption>Inspection housing and command cartridge · ceramic detail candidate</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="foundations">
+      <div class="section-head"><div><p class="eyebrow">Standard</p><h2>Foundations</h2></div><a href="standard.md">Read the system specification ↗</a></div>
+      <div class="foundation-grid" id="tokens">
+        <div><h3>Color tokens</h3><ul id="palette" class="palette"></ul></div>
+        <div><h3>Reading and touch</h3><dl class="metrics" id="metrics"></dl><a href="design-system.json">Open the design tokens ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="materials">
+      <div class="section-head"><div><p class="eyebrow">Material library</p><h2>Surfaces and light</h2></div><p>Each swatch repeats at 48 pt for a compact read.</p></div>
+      <div class="material-grid" id="material-grid"></div>
+    </section>
+
+    <section class="section" id="geometry">
+      <div class="section-head"><div><p class="eyebrow">Shape grammar</p><h2>Shared primitives</h2></div><p>Keep the outer cut, content well and touch boundary independent.</p></div>
+      <div class="primitive-grid" id="primitive-grid"></div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="section-head"><div><p class="eyebrow">Static component families</p><h2>Buttons and overlays</h2></div><a href="standard.md#component-families">Read the family standard ↗</a></div>
+      <div class="foundation-grid">
+        <div id="buttons"><h3>Buttons and controls</h3><div class="family-list" id="control-list"></div></div>
+        <div id="overlays"><h3>Overlays and containers</h3><div class="family-list" id="overlay-list"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="states">
+      <div class="section-head"><div><p class="eyebrow">Static feedback</p><h2>Component states</h2></div><p>Shape, type and glyph identify each state alongside color.</p></div>
+      <div class="state-grid" id="state-grid"></div>
+    </section>
+
+    <section class="section" id="anatomy">
+      <div class="section-head"><div><p class="eyebrow">Layer inspector</p><h2>Inside the housing</h2></div><a href="manufacturing.md">Read the manufacturing standard ↗</a></div>
+      <div class="inspector">
+        <div class="controls">
+          <label>Object <select id="choose-object"><option value="cartridge">Command cartridge</option><option value="overlay">Inspection overlay</option></select></label>
+          <label>Finish <select id="choose-finish"><option value="a">A · Procedural graphite</option><option value="b" selected>B · Ceramic detail</option></select></label>
+          <label>State <select id="choose-state"></select></label>
+          <label>Layer <select id="choose-layer"><option value="all">All layers</option><option value="shadow">Contact shadow</option><option value="housing">Housing</option><option value="well">Recessed well</option><option value="rim">Rim and trim</option><option value="emission">Illumination mask</option><option value="content">Live content</option><option value="state">State overlay</option><option value="boundary">Touch or visual bounds</option></select></label>
+          <label class="check"><input type="checkbox" id="explode"> Exploded view</label>
+          <label class="check"><input type="checkbox" id="grayscale"> Grayscale</label>
+          <p id="inspector-info" class="muted" role="status"></p>
+        </div>
+        <div class="art-stage" id="art-stage"><div id="layer-preview"></div><div class="exploded" id="exploded-grid" hidden></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="mobile">
+      <div class="section-head"><div><p class="eyebrow">Portrait scale</p><h2>Actual-size mobile preview</h2></div><a href="mobile-qa.md">Read visual QA ↗</a></div>
+      <div class="mobile-layout">
+        <div class="controls">
+          <label>Portrait width <select id="choose-width"><option>320</option><option>375</option><option selected>390</option><option>430</option></select></label>
+          <label class="check"><input type="checkbox" id="large-text"> Large text</label>
+          <label class="check"><input type="checkbox" id="fallback"> Native fallback</label>
+          <p id="preview-width" class="muted" role="status"></p>
+        </div>
+        <div class="mobile-stage" id="mobile-stage">
+          <div class="mobile-window" id="mobile-window"><p class="mobile-top">Datapad · Object inspection</p><div id="mobile-proof"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="candidates">
+      <div class="section-head"><div><p class="eyebrow">Owner review</p><h2>Candidate comparison</h2></div><a href="approval.md">Open the approval record ↗</a></div>
+      <div id="candidate-grid" class="candidate-grid"></div>
+      <p class="muted recommendation">Review finish B first at normal size. Its material grain adds quieter depth on the overlay. Finish A is the precision baseline and the path for devices or sizes where the grain disappears.</p>
+      <details class="source-details"><summary>Geometry conditioning evidence</summary>
+        <div class="source-grid">
+          <figure><a href="proof/references/geometry-guide.png"><img src="proof/references/geometry-guide.png" width="640" height="384" loading="lazy" alt="Gray clipped-corner geometry guide on a dark field"></a><figcaption>Exact guide</figcaption></figure>
+          <figure><a href="proof/references/conditioned.png"><img src="proof/references/conditioned.png" width="640" height="384" loading="lazy" alt="Conditioned graphite texture coupon with upper-left key light"></a><figcaption>Reference-conditioned coupon</figcaption></figure>
+          <figure><a href="proof/references/unconditioned.png"><img src="proof/references/unconditioned.png" width="640" height="384" loading="lazy" alt="Unconditioned graphite coupon with a wider and taller outline"></a><figcaption>Same seed without reference</figcaption></figure>
+        </div>
+        <a href="comfyui-proof.md">Open the ComfyUI qualification report ↗</a>
+      </details>
+    </section>
+
+    <section class="section archive-grid" aria-label="Asset records">
+      <div id="approved"><p class="eyebrow">Asset registry</p><h2>Approved assets</h2><p>The UI-00 direction is approved for this proof. Zero static asset revisions have been promoted.</p><a href="approval.md#decisions">Review the decision record ↗</a></div>
+      <div id="archive"><p class="eyebrow">History</p><h2>Archived alternatives</h2><p>Recover the original concept boards, object anatomy, and deferred motion guidance.</p><a href="../ui-00/review.html">Open the original UI-00 review ↗</a></div>
+    </section>
+  </main>
+  <footer class="shell footer"><a href="README.md">Deliverables and review gate ↗</a><a href="../ui-00/references.md">UI-00 reference library ↗</a></footer>
+</body>
+</html>

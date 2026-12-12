@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "0.2.0",
+  "designSystemVersion": "1.0.0",
+  "id": "ui.command.key",
+  "revision": "0.1.0",
+  "status": "candidate",
+  "candidate": "a-procedural",
+  "specRevision": "1.0.0",
+  "materials": [
+    "ui.material.carbon",
+    "ui.material.graphite-ceramic",
+    "ui.material.brushed-steel",
+    "ui.material.oxide-brass",
+    "ui.material.recessed-glass",
+    "ui.material.frosted-emitter"
+  ],
+  "bounds": {
+    "widthPt": 176,
+    "heightPt": 56,
+    "hitWidthPt": 176,
+    "hitHeightPt": 56
+  },
+  "geometry": {
+    "shape": "keyway",
+    "outlinePt": [
+      [
+        3,
+        19
+      ],
+      [
+        18,
+        3
+      ],
+      [
+        165,
+        3
+      ],
+      [
+        173,
+        11
+      ],
+      [
+        173,
+        42
+      ],
+      [
+        165,
+        50
+      ],
+      [
+        18,
+        50
+      ],
+      [
+        3,
+        34
+      ]
+    ],
+    "touchOwner": "component",
+    "safeContentInsetsPt": 14
+  },
+  "scaling": {
+    "mode": "nine-slice",
+    "densities": [
+      2,
+      3
+    ],
+    "sliceInsetsPt": {
+      "top": 18,
+      "right": 18,
+      "bottom": 18,
+      "left": 18
+    }
+  },
+  "anchors": {
+    "glyph": {
+      "x": 0.145,
+      "y": 0.5
+    },
+    "label": {
+      "x": 0.49,
+      "y": 0.48
+    },
+    "status": {
+      "x": 0.84,
+      "y": 0.46
+    },
+    "emission": {
+      "x": 0.903409,
+      "y": 0.678571
+    },
+    "focus": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "center": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "layers": [
+    {
+      "id": "shadow",
+      "role": "shadow",
+      "kind": "raster",
+      "z": 0,
+      "anchor": "center",
+      "optional": true,
+      "source": {
+        "path": "proof/cartridge/shadow@3x.png",
+        "mime": "image/png",
+        "sha256": "b368d8c727fbc28c2b21bd1e6808475af65425b38b26ba63a2601611f989904f"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "proof/cartridge/shadow@2x.png",
+            "mime": "image/png",
+            "sha256": "18ff54d67cb82e17f6e409508a78548878ed72bcfeb5c673af8e3b54aeb52c8d"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "proof/cartridge/shadow@3x.png",
+            "mime": "image/png",
+            "sha256": "b368d8c727fbc28c2b21bd1e6808475af65425b38b26ba63a2601611f989904f"
+          }
+        }
+      ]
+    },
+    {
+      "id": "housing-a",
+      "role": "housing",
+      "kind": "raster",
+      "z": 10,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "proof/cartridge/housing-a@3x.png",
+        "mime": "image/png",
+        "sha256": "5cceee50ffdc955601beef9837a067a099ba724ea02e9537fa1c7fbe6c1bca41"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "proof/cartridge/housing-a@2x.png",
+            "mime": "image/png",
+            "sha256": "ece21ce1e99e8c711afda9f43f3ab3acc582970eaed856fb5f74c3567072ef8d"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "proof/cartridge/housing-a@3x.png",
+            "mime": "image/png",
+            "sha256": "5cceee50ffdc955601beef9837a067a099ba724ea02e9537fa1c7fbe6c1bca41"
+          }
+        }
+      ]
+    },
+    {
+      "id": "well",
+      "role": "frame",
+      "kind": "raster",
+      "z": 20,
+      "anchor": "center",
+      "optional": false,
+      "source": {
+        "path": "proof/cartridge/well@3x.png",
+        "mime": "image/png",
+        "sha256": "30046830722c93e9b736d65f805f27b5c7f25d076d1a0e287b261d0a57b0de93"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "proof/cartridge/well@2x.png",
+            "mime": "image/png",
+            "sha256": "4383baed91c5041fc063193596150869fea7b30d26019528e12783b77dd98c1c"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "proof/cartridge/well@3x.png",
+            "mime": "image/png",
+            "sha256": "30046830722c93e9b736d65f805f27b5c7f25d076d1a0e287b261d0a57b0de93"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rim",
+      "role": "frame",
+      "kind": "raster",
+      "z": 30,
+      "anchor": "center",
+      "optional": true,
+      "source": {
+        "path": "proof/cartridge/rim@3x.png",
+        "mime": "image/png",
+        "sha256": "aad5b62aeb8a6596589abbdc8827c984e57191be0a14280283b18b59d9106c67"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "proof/cartridge/rim@2x.png",
+            "mime": "image/png",
+            "sha256": "b054c364ecc0265250a5bb4562bd9aac678127d923dabe92b216e99eef89ef06"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "proof/cartridge/rim@3x.png",
+            "mime": "image/png",
+            "sha256": "aad5b62aeb8a6596589abbdc8827c984e57191be0a14280283b18b59d9106c67"
+          }
+        }
+      ]
+    },
+    {
+      "id": "emission",
+      "role": "emission",
+      "kind": "raster",
+      "z": 40,
+      "anchor": "emission",
+      "optional": true,
+      "source": {
+        "path": "proof/cartridge/emission@3x.png",
+        "mime": "image/png",
+        "sha256": "da694e9d32f30b1dc7d406f315dbe7e35c98ffd83b545d09287a5bd6b1d88ebe"
+      },
+      "variants": [
+        {
+          "density": 2,
+          "widthPx": 352,
+          "heightPx": 112,
+          "file": {
+            "path": "proof/cartridge/emission@2x.png",
+            "mime": "image/png",
+            "sha256": "074fce83b5cc9836fcedb64c86149814879744c75508ad57fc25b829606fb6ac"
+          }
+        },
+        {
+          "density": 3,
+          "widthPx": 528,
+          "heightPx": 168,
+          "file": {
+            "path": "proof/cartridge/emission@3x.png",
+            "mime": "image/png",
+            "sha256": "da694e9d32f30b1dc7d406f315dbe7e35c98ffd83b545d09287a5bd6b1d88ebe"
+          }
+        }
+      ],
+      "maskChannel": "alpha"
+    },
+    {
+      "id": "glyph",
+      "role": "content",
+      "kind": "native",
+      "z": 50,
+      "anchor": "glyph",
+      "slot": "glyph",
+      "optional": true
+    },
+    {
+      "id": "label",
+      "role": "content",
+      "kind": "native",
+      "z": 60,
+      "anchor": "label",
+      "slot": "label",
+      "optional": false
+    },
+    {
+      "id": "state",
+      "role": "status",
+      "kind": "native",
+      "z": 90,
+      "anchor": "status",
+      "slot": "status",
+      "optional": true
+    },
+    {
+      "id": "bounds",
+      "role": "input",
+      "kind": "native",
+      "z": 100,
+      "anchor": "center",
+      "optional": false
+    }
+  ],
+  "slots": [
+    {
+      "id": "glyph",
+      "kind": "glyph",
+      "anchor": "glyph",
+      "dynamic": true
+    },
+    {
+      "id": "label",
+      "kind": "label",
+      "anchor": "label",
+      "dynamic": true
+    },
+    {
+      "id": "status",
+      "kind": "state",
+      "anchor": "status",
+      "dynamic": true
+    }
+  ],
+  "stateOverlays": [
+    "default",
+    "pressed",
+    "focused",
+    "selected",
+    "disabled",
+    "pending",
+    "confirmed",
+    "warning",
+    "destructive"
+  ],
+  "exportConvention": "srgb-straight-alpha",
+  "fallback": {
+    "mode": "native",
+    "description": "Render the native labels and controls on an opaque recessed plane."
+  },
+  "lineage": {
+    "method": "authored",
+    "recipeId": "ui-01-static-housing",
+    "recipeVersion": "1.0.0",
+    "sourceRefs": [
+      "design-system.json",
+      "forge/render_layers.py"
+    ]
+  }
+}

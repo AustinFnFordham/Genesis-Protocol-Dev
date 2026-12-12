@@ -41,6 +41,8 @@ The owner can approve the material hierarchy, silhouette grammar, accent roles, 
 
 The current milestone ends at artistic review.
 
+The approved direction advances in the [UI-01 Design System Explorer](../ui-01/explorer.html).
+
 ## Review verification
 
 Chromium/Edge viewport emulation passed at 320, 375, 390 and 430 logical points at 3×. The review stayed within the viewport, specimen buttons measured at least 44×44 logical points, and the 390 pt large-text check reflowed at 200%. Layer selection, sample feedback, the system reduced-motion path, portrait disclosure and all three local image loads passed. Standard text and accent pairs tested against carbon and graphite ranged from 6.71:1 to 15.10:1. Asset manifest validation accepted the draft and rejected unreviewed approval and artwork-bound live content. Recovered image digests match the source bytes.
