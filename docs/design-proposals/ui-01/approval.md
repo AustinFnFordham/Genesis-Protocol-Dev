@@ -10,7 +10,30 @@
 | Command cartridge and inspection overlay, finishes A and B | Candidate. Approval for a release asset remains pending. | [Side-by-side comparison](explorer.html#candidates) |
 | Asset pack | Zero promoted static revisions. | [Manifest set](explorer.html#approved) |
 
-## Review decisions requested
+## Owner decisions · UI-01.1
+
+The owner approved the direction and manufacturing approach to continue through this registration proof. These decisions apply to the design system and review specimens.
+
+| Item | Owner direction |
+|---|---|
+| Finish A | Retain as the procedural precision baseline and compact-size alternative. |
+| Finish B | Prefer for material-rich presentation where the ceramic detail reads. |
+| Shape and light | Retain the 8/12 pt cut grammar and shared warm upper-left key. |
+| Illumination | Approve independently registered masks as an architectural principle. Final emission budget remains open until adjacent objects can be reviewed together. |
+| Slicing | The 18/20 pt fixed-slice standard remains conditional pending content and scaling validation across release contexts. |
+| Accessibility fallback | Retain native text, meaningful controls, focus and readable fallback when artwork is unavailable. |
+| Release status | Both existing specimens and UI-01.1 derivative treatments remain candidates. Zero static asset revisions have been promoted. |
+
+## Revised visual review gate
+
+1. Approve or annotate the registered icon and label groups at standard, compact and enlarged sizes. Compare short Inspect with dual-socket Review Turn Plan on both finishes.
+2. Review One focal cue, Off and All accents on an adjacent group. One focal cue is the default specimen treatment. Final group emission is an owner decision.
+3. Review the simplified enlarged rim. Confirm the overlay title and live close target still read as one composition on a handset.
+4. Record any release approval against the exact asset and content-registration revision after physical iPhone, WebKit, VoiceOver, and production licensing checks.
+
+[Open the revised specimen laboratory](explorer.html#lab) · [Open the revised contrast and mobile evidence](mobile-qa.md#ui-011-content-registration-qa)
+
+## Archived UI-01 review questions
 
 1. Select finish A or B for each specimen. B adds material detail to exposed graphite and is the proposed base finish. A is the control and an option for compact or performance-constrained sizes.
 2. Approve the 8/12 pt cut grammar, 18/20 pt fixed slicing and the shared warm-key direction across both specimens.

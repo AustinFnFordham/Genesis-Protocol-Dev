@@ -27,23 +27,21 @@ function previewArt(kind, part, finish) {
   return 'image-set(url("' + path + '@2x.png") 2x, url("' + path + '@3x.png") 3x)';
 }
 
-function renderObject(kind, finish, state, layer = 'all', action) {
+function renderObject(kind, finish, state, layer = 'all', action, fixture) {
   const spec = system.proof[kind];
-  const object = element('div', 'object' + (layer === 'all' ? '' : ' layer-only'));
+  const interactive = kind === 'cartridge' && action;
+  const object = element(interactive ? 'button' : 'div', 'object' + (layer === 'all' ? '' : ' layer-only'));
   object.dataset.object = kind;
   object.dataset.state = state;
   object.dataset.layer = layer;
+  object.dataset.finish = finish;
   object.style.setProperty('--object-width', spec.width + 'px');
   object.style.setProperty('--object-height', spec.height + 'px');
   object.style.setProperty('--slice', spec.margin + 'px');
   object.style.setProperty('--slice-x', (spec.margin / spec.width * 100) + '%');
   object.style.setProperty('--slice-y', (spec.margin / spec.height * 100) + '%');
-  for (const [name, [x, y]] of Object.entries(spec.anchors)) {
-    object.style.setProperty('--' + name + '-x', x * 100 + '%');
-    object.style.setProperty('--' + name + '-y', y * 100 + '%');
-  }
   for (const part of layerOrder) {
-    const image = element('div', 'art-layer');
+    const image = element('span', 'art-layer');
     image.dataset.part = part;
     image.dataset.inactive = String(layer !== 'all' && layer !== part);
     image.setAttribute('aria-hidden', 'true');
@@ -52,26 +50,24 @@ function renderObject(kind, finish, state, layer = 'all', action) {
   }
 
   const stateName = system.states.find(item => item.id === state).name;
-  const content = element('div', 'object-content');
+  const content = element(kind === 'cartridge' ? 'span' : 'div', 'object-content');
   if (kind === 'cartridge') {
-    const glyph = element('span', 'object-glyph', '◇');
-    glyph.setAttribute('aria-hidden', 'true');
-    const verb = state === 'destructive' ? 'Discard' : 'Inspect';
-    content.append(glyph, element('strong', '', verb));
-    if (action) {
-      const target = element('button', 'demo-hit');
-      target.type = 'button';
-      target.setAttribute('aria-label', 'Toggle inspection housing');
-      target.setAttribute('aria-expanded', 'true');
-      target.setAttribute('aria-controls', 'mobile-inspection');
-      target.addEventListener('click', action);
-      object.append(target);
+    const example = fixture || buttonFixtures.find(item => item.label === (state === 'destructive' ? 'Discard' : 'Inspect'));
+    registerButton(object, content, example, state);
+    if (interactive) {
+      object.type = 'button';
+      object.classList.add('demo-hit');
+      object.setAttribute('aria-expanded', 'true');
+      object.setAttribute('aria-controls', 'mobile-inspection');
+      object.addEventListener('click', action);
     }
   } else {
-    content.append(element('p', 'object-type', 'Field instrument'),
-      element('strong', '', 'Signal coupler'),
-      element('p', '', 'Carbon contact bed with a recessed ceramic shell.'));
-    const close = element(action ? 'button' : 'span', 'overlay-dismiss', '×');
+    const example = fixture || { context: 'Field instrument', title: 'Signal coupler', description: 'Carbon contact bed with a recessed ceramic shell.' };
+    const header = element('div', 'overlay-topline');
+    const title = element('div');
+    title.append(element('p', 'object-type', example.context), element('strong', 'type-heading', example.title));
+    const close = element(action ? 'button' : 'span', 'overlay-dismiss');
+    close.append(actionIcon('close'));
     if (action) {
       close.type = 'button';
       close.setAttribute('aria-label', 'Close inspection preview');
@@ -79,18 +75,23 @@ function renderObject(kind, finish, state, layer = 'all', action) {
     } else {
       close.setAttribute('aria-hidden', 'true');
     }
-    content.append(close);
+    header.append(title, close);
+    content.append(header, element('p', 'type-narrative', example.description));
+    if (statusLabels[state]) {
+      const note = element('p', 'button-status');
+      note.append(actionIcon(state === 'destructive' ? 'warning' : state, 'status-icon'), element('span', '', statusLabels[state]));
+      content.append(note);
+    }
   }
   object.append(content);
 
-  const frame = element('div', 'object-state-frame');
+  const frame = element('span', 'object-state-frame');
   frame.setAttribute('aria-hidden', 'true');
-  frame.append(element('span', 'state-cue', stateCues[state]));
-  const boundary = element('div', 'object-boundary');
+  const boundary = element('span', 'object-boundary');
   boundary.dataset.show = String(layer === 'boundary');
   boundary.setAttribute('aria-hidden', 'true');
   object.append(frame, boundary);
-  if (layer === 'all' && state !== 'default' && !action) {
+  if (layer === 'all' && state !== 'default' && !action && !fixture) {
     const figure = element('figure', 'objects-for-review');
     figure.append(object, element('figcaption', 'object-caption', stateName));
     return figure;
@@ -256,6 +257,9 @@ for (const [finish, title, summary] of [
   ['b', 'B · Ceramic detail', 'Both housings share one qualified texture source beneath the authored rim.']
 ]) {
   const comparison = element('article', 'candidate');
-  comparison.append(element('h3', '', title), ...combinedPreview(finish), element('p', 'muted', summary));
+  const stack = element('div', 'example-stack');
+  stack.append(...combinedPreview(finish), renderObject('cartridge', finish, 'default', 'all', undefined,
+    buttonFixtures.find(item => item.label === 'Review Turn Plan')));
+  comparison.append(element('h3', '', title), stack, element('p', 'muted', summary));
   byId('candidate-grid').append(comparison);
 }

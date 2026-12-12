@@ -6,8 +6,11 @@
   <meta name="color-scheme" content="dark">
   <title>Genesis Protocol · Design System Explorer</title>
   <link rel="stylesheet" href="explorer.css">
+  <link rel="stylesheet" href="button-lab.css">
   <script src="design-data.js" defer></script>
+  <script src="button-specimens.js" defer></script>
   <script src="explorer.js" defer></script>
+  <script src="button-lab.js" defer></script>
 </head>
 <body>
   <svg class="art-filters" width="0" height="0" aria-hidden="true">
@@ -23,7 +26,8 @@
       <a href="#foundations">Foundations</a>
       <a href="#materials">Materials</a>
       <a href="#components">Components</a>
-      <a href="#anatomy">Layer inspector</a>
+      <a href="#lab">Specimen lab</a>
+      <a href="#typography">Typography</a>
       <a href="#candidates">Review</a>
     </nav>
   </header>
@@ -31,10 +35,10 @@
   <main class="shell" id="main">
     <section class="hero" aria-labelledby="title">
       <div>
-        <p class="eyebrow">UI-01 · Static standard · v1.0.0</p>
+        <p class="eyebrow">UI-01.1 · Content registration</p>
         <h1 id="title">Design System<br>Explorer</h1>
-        <p class="lede">Graphite instruments in warm scene light. Explore the material references and inspect the layers of the first two static component candidates.</p>
-        <a class="review-link" href="#anatomy">Inspect the proof <span aria-hidden="true">↘</span></a>
+        <p class="lede">Graphite instruments in warm scene light. Inspect how live labels, icons and states register inside the cartridge and overlay candidates.</p>
+        <a class="review-link" href="#lab">Open the specimen lab <span aria-hidden="true">↘</span></a>
       </div>
       <figure class="hero-preview">
         <div id="hero-proof" class="hero-instrument"></div>
@@ -73,8 +77,107 @@
       <div class="state-grid" id="state-grid"></div>
     </section>
 
+    <section class="section" id="lab">
+      <div class="section-head">
+        <div><p class="eyebrow">Component refinement</p><h2>Button and Overlay Specimen Laboratory</h2></div>
+        <a href="button-registration.md">Read the registration standard ↗</a>
+      </div>
+      <div class="lab-layout">
+        <div class="lab-settings">
+          <fieldset>
+            <legend>Composition</legend>
+            <div class="controls">
+              <label>Scene <select id="lab-scene">
+                <option value="overlay">Object inspection</option><option value="review">Plan review</option><option value="single">Single control</option><option value="adjacent">Adjacent controls</option>
+              </select></label>
+              <label>Portrait width <select id="lab-width"><option>320</option><option>375</option><option selected>390</option><option>430</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset id="lab-single-choices" hidden>
+            <legend>Button content</legend>
+            <div class="controls">
+              <label>Label <select id="lab-label"></select></label>
+              <label>Placement <select id="lab-placement">
+                <option value="text">Text only</option><option value="icon">Icon only</option><option value="leading">Leading icon</option><option value="trailing">Trailing icon</option><option value="dual">Dual socket</option>
+              </select></label>
+              <label>Size <select id="lab-size"><option value="compact">Compact</option><option value="standard" selected>Standard</option><option value="extended">Extended</option></select></label>
+              <label>Hierarchy <select id="lab-hierarchy"><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="tertiary">Tertiary</option><option value="destructive">Destructive</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Surface and access</legend>
+            <div class="controls">
+              <label>Finish <select id="lab-finish"><option value="a">A · Procedural</option><option value="b" selected>B · Ceramic</option></select></label>
+              <label>Static state <select id="lab-state"></select></label>
+              <label>Illumination <select id="lab-light">
+                <option value="off">Off</option><option value="group" selected>One focal cue</option><option value="all">All accents</option>
+              </select></label>
+              <label class="check"><input type="checkbox" id="lab-large"> Enlarged text</label>
+              <label class="check"><input type="checkbox" id="lab-gray"> Grayscale</label>
+              <label class="check"><input type="checkbox" id="lab-fallback"> Native fallback</label>
+            </div>
+          </fieldset>
+          <p id="lab-size-readout" class="muted" role="status"></p>
+        </div>
+        <div class="lab-stage-wrap">
+          <div class="lab-stage" id="lab-stage">
+            <p class="lab-stage-label" id="lab-stage-label"></p>
+            <div id="lab-preview" aria-label="Static specimen composition"></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="source-details">
+        <summary>All 14 Genesis labels at specimen size</summary>
+        <div class="lab-lookups" id="lab-lookups"></div>
+      </details>
+    </section>
+
+    <section class="section" id="typography">
+      <div class="section-head">
+        <div><p class="eyebrow">Type specimens</p><h2>Reading the interface</h2></div>
+        <a href="typography.md">Read typography and licensing ↗</a>
+      </div>
+      <div class="type-comparison">
+        <h3>Button label weight</h3>
+        <div class="type-comparison-grid">
+          <div class="type-weight"><p style="font-weight:500">Inspect</p><p class="type-detail">Medium · 500</p></div>
+          <div class="type-weight"><p style="font-weight:650">Inspect</p><p class="type-detail">Selected · 650</p></div>
+          <div class="type-weight"><p style="font-weight:750">Inspect</p><p class="type-detail">Heavy · 750</p></div>
+        </div>
+      </div>
+      <div class="type-grid" id="type-grid"></div>
+    </section>
+
+
     <section class="section" id="anatomy">
       <div class="section-head"><div><p class="eyebrow">Layer inspector</p><h2>Inside the housing</h2></div><a href="manufacturing.md">Read the manufacturing standard ↗</a></div>
+      <figure class="geometry-figure">
+        <svg viewBox="0 0 660 265" role="img" aria-labelledby="button-datum-title button-datum-desc">
+          <title id="button-datum-title">Standard command cartridge content registration</title>
+          <desc id="button-datum-desc">A rectangular touch boundary encloses the stepped frame. The reading plane begins after the left grip. Two 20 point icon sockets share a row with the live label and 8 point gaps. The emitter sits below the reading plane.</desc>
+          <defs>
+            <pattern id="trim-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2 2 2-2m0 8 8-8m0 8 8-8" stroke="#9b8263" stroke-width="1" opacity=".55"/></pattern>
+          </defs>
+          <rect x="64" y="46" width="528" height="168" fill="none" stroke="#a2d8db" stroke-dasharray="6 6"/>
+          <path d="M73 103 118 55H559l24 24v102l-24 24H118l-45-48Z" fill="#2c3a41" stroke="#829597" stroke-width="2"/>
+          <path d="M73 103 118 55h46v150h-46l-45-48Z" fill="url(#trim-hatch)"/>
+          <rect x="166" y="76" width="354" height="90" fill="#19292f" stroke="#a2d8db"/>
+          <rect x="188" y="90" width="60" height="60" fill="#30464e" stroke="#a2d8db"/>
+          <path d="M207 107h22v27h-22Zm4 7h14m-14 6h14m-14 6h10" fill="none" stroke="#c2e0dc" stroke-width="2"/>
+          <text x="272" y="129" fill="#f0e8d9" font-family="system-ui,sans-serif" font-size="23" font-weight="650">Live label</text>
+          <rect x="428" y="90" width="60" height="60" fill="#30464e" stroke="#a2d8db"/>
+          <path d="M444 120h27m-10-9 10 9-10 9" stroke="#c2e0dc" stroke-width="2" fill="none"/>
+          <path d="M423 180h113l15-13" stroke="#a2d8db" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M186 127h313" stroke="#d6ae76" stroke-width="1" stroke-dasharray="3 6" opacity=".65"/>
+          <g font-family="system-ui,sans-serif" font-size="17" fill="#b6c4c5">
+            <text x="64" y="33">Independent 176 × 56 pt touch boundary</text>
+            <text x="73" y="242">Grip exclusion</text><text x="247" y="242">Reading plane · 118 × 30 pt</text><text x="493" y="242">Emitter lane</text>
+          </g>
+        </svg>
+        <figcaption>Standard datum at 3× diagram scale. The label and optional icon sockets form one native content group.</figcaption>
+      </figure>
+
       <div class="inspector">
         <div class="controls">
           <label>Object <select id="choose-object"><option value="cartridge">Command cartridge</option><option value="overlay">Inspection overlay</option></select></label>
@@ -107,7 +210,8 @@
     <section class="section" id="candidates">
       <div class="section-head"><div><p class="eyebrow">Owner review</p><h2>Candidate comparison</h2></div><a href="approval.md">Open the approval record ↗</a></div>
       <div id="candidate-grid" class="candidate-grid"></div>
-      <p class="muted recommendation">Review finish B first at normal size. Its material grain adds quieter depth on the overlay. Finish A is the precision baseline and the path for devices or sizes where the grain disappears.</p>
+      <p class="muted recommendation">Both finishes use the same revised content geometry. A is the precision baseline for compact controls. B carries ceramic grain at sizes where the material reads.</p>
+      <details class="source-details history-proof"><summary>Prior UI-01 composition</summary><p class="muted">The isolated leading glyph sat on the trim datum while the centered verb formed a separate group.</p><a href="evidence/ui-01-original.png"><img src="evidence/ui-01-original.png" width="603" height="380" loading="lazy" alt="Original UI-01 candidate with the Inspect diamond against the trim groove"></a></details>
       <details class="source-details"><summary>Geometry conditioning evidence</summary>
         <div class="source-grid">
           <figure><a href="proof/references/geometry-guide.png"><img src="proof/references/geometry-guide.png" width="640" height="384" loading="lazy" alt="Gray clipped-corner geometry guide on a dark field"></a><figcaption>Exact guide</figcaption></figure>
@@ -119,7 +223,7 @@
     </section>
 
     <section class="section archive-grid" aria-label="Asset records">
-      <div id="approved"><p class="eyebrow">Asset registry</p><h2>Approved assets</h2><p>The UI-00 direction is approved for this proof. Zero static asset revisions have been promoted.</p><a href="approval.md#decisions">Review the decision record ↗</a></div>
+      <div id="approved"><p class="eyebrow">Asset registry</p><h2>Approved assets</h2><p>The design direction is approved for refinement. Zero static asset revisions have been promoted.</p><a href="approval.md#decisions">Review the decision record ↗</a></div>
       <div id="archive"><p class="eyebrow">History</p><h2>Archived alternatives</h2><p>Recover the original concept boards, object anatomy, and deferred motion guidance.</p><a href="../ui-00/review.html">Open the original UI-00 review ↗</a></div>
     </section>
   </main>

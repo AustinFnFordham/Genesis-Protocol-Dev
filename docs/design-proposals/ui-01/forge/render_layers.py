@@ -60,7 +60,7 @@ def material_detail(path, size):
     return tiled.point(lambda level: round(128 + (level - 128) * .76))
 
 
-def make_layers(kind, spec, sample):
+def make_layers(kind, spec, sample, trim_detail=True):
     width, height = spec["width"], spec["height"]
     size = (width * SCALE, height * SCALE)
     outer = rgba_mask(size, silhouette(kind, width, height, 3))
@@ -87,12 +87,12 @@ def make_layers(kind, spec, sample):
     rim.alpha_composite(covered("#adb0a1", top_edge.point(lambda n: round(n * .7))))
     rim.alpha_composite(covered("#798e8e", ImageChops.subtract(inner, inner_edge).point(lambda n: round(n * .67))))
     accents = ImageDraw.Draw(rim)
-    if kind == "cartridge":
+    if kind == "cartridge" and trim_detail:
         for step in range(3):
             x = (10 + step * 2.6) * SCALE
             accents.line([(round(x), 24 * SCALE), (round(x), 32 * SCALE)], fill="#a28969", width=SCALE)
         accents.line([(27 * SCALE, 17 * SCALE), (27 * SCALE, 39 * SCALE)], fill="#51666b", width=SCALE)
-    else:
+    elif kind == "overlay":
         for x in (16, width - 17):
             accents.ellipse([(x * SCALE, 15 * SCALE), ((x + 2) * SCALE, 17 * SCALE)], fill="#a58a68")
         accents.line([(22 * SCALE, (height - 16) * SCALE), (62 * SCALE, (height - 16) * SCALE)], fill="#6d7978", width=SCALE)
@@ -113,7 +113,19 @@ def make_layers(kind, spec, sample):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sample", default=ROOT / "proof/references/conditioned.png", type=Path)
+    parser.add_argument("--registration-rim", action="store_true", help="Write only the undecorated review rim for enlarged controls")
     args = parser.parse_args()
+    if args.registration_rim:
+        spec = SYSTEM["proof"]["cartridge"]
+        rim = make_layers("cartridge", spec, args.sample, trim_detail=False)["rim"]
+        target = ROOT / "refinement"
+        target.mkdir(exist_ok=True)
+        for density in (2, 3):
+            size = (spec["width"] * density, spec["height"] * density)
+            metadata = PngImagePlugin.PngInfo()
+            metadata.add(b"sRGB", bytes([0]))
+            rim.resize(size, Image.Resampling.LANCZOS).save(target / f"plain-rim@{density}x.png", optimize=True, pnginfo=metadata)
+        return
     for kind, spec in SYSTEM["proof"].items():
         layers = make_layers(kind, spec, args.sample)
         target = ROOT / "proof" / kind

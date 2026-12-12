@@ -43,6 +43,8 @@ These are the UI-01 reference swatches derived from the approved direction. They
 
 ## Shape and geometry
 
+The [UI-01.1 content registration standard](button-registration.md) controls the current proof layout. The 18/20 pt fixed-slice values below are conditional. The table describes the original UI-01 manufacturing bounds.
+
 Use a keyed stepped cartridge for a command, a quiet shallow face for a secondary button, and a larger clipped shell for inspection. A left keyway communicates a physical insertion orientation. Reuse a basic cut and one ordered rim rather than using a unique shape for every action. Preserve 8 pt command corner cuts and 12 pt aperture corner cuts. Proof outer polylines use a 3 pt art buffer, then the material edge and recess. Use 1–2 pt bevels, registered independently of the reading plane. A legible glyph occupies 22–24 pt visually inside a separately sized control.
 
 | Proof | Visual bounds | Touch and scaling |
