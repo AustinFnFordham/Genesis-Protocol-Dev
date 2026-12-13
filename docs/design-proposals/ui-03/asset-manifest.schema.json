@@ -1,0 +1,291 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Genesis UI-03 registered vector collection, manifest v0.4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "version",
+    "designSystem",
+    "status",
+    "source",
+    "objects"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./asset-manifest.schema.json"
+    },
+    "version": {
+      "const": "0.4.0"
+    },
+    "designSystem": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "const": "candidate"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalog",
+        "recipe"
+      ],
+      "properties": {
+        "catalog": {
+          "const": "catalog.json"
+        },
+        "recipe": {
+          "const": "forge/manufacture.py"
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "pair": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "box": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)*$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^assets/[a-z-]+/[a-z-]+\\.svg$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anchor",
+        "protectedWell",
+        "optionalSockets",
+        "native",
+        "decorativeExclusion",
+        "touchMinimumCssPx",
+        "fit"
+      ],
+      "properties": {
+        "anchor": {
+          "$ref": "#/$defs/pair"
+        },
+        "protectedWell": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/box"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "optionalSockets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/box"
+          }
+        },
+        "native": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "decorativeExclusion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "touchMinimumCssPx": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 44
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fit": {
+          "const": "uniform-contain"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recipe",
+        "registration",
+        "materialSource",
+        "materialSourceSha256"
+      ],
+      "properties": {
+        "recipe": {
+          "const": "forge/manufacture.py"
+        },
+        "registration": {
+          "const": "../ui-01/button-registration.md"
+        },
+        "materialSource": {
+          "enum": [
+            "../ui-01/proof/references/conditioned.png",
+            null
+          ]
+        },
+        "materialSourceSha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "id",
+        "variant",
+        "batch",
+        "name",
+        "width",
+        "height",
+        "shape",
+        "tone",
+        "glyph",
+        "label",
+        "description",
+        "status",
+        "referenceCssPx",
+        "registration",
+        "layers",
+        "provenance"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)*$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^ui\\.[a-z]+\\.[a-z0-9-]+$"
+        },
+        "variant": {
+          "type": "string",
+          "pattern": "^[a-z]+(?:-[a-z]+)*$"
+        },
+        "batch": {
+          "enum": [
+            "core",
+            "tactical",
+            "spatial",
+            "instruments",
+            "feedback",
+            "resolution"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "shape": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tone": {
+          "enum": [
+            "cyan",
+            "brass",
+            "rose",
+            "mint",
+            "bone",
+            "mist"
+          ]
+        },
+        "glyph": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "candidate"
+        },
+        "referenceCssPx": {
+          "$ref": "#/$defs/pair"
+        },
+        "registration": {
+          "$ref": "#/$defs/registration"
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    }
+  }
+}
