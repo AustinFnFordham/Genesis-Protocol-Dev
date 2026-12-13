@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Portrait Composition Studies</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="../ui-03/objects.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="../ui-02/catalog-data.js" defer></script>
+  <script src="../ui-03/catalog-data.js" defer></script>
+  <script src="../ui-03/object-renderer.js" defer></script>
+  <script src="studies.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-03/game-objects.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Portrait composition studies">
+      <a href="#exploration">Exploration</a>
+      <a href="#tactical">Tactical</a>
+      <a href="#resolution">Resolution</a>
+    </nav>
+  </header>
+  <main class="shell studies" id="main">
+    <section class="studies-intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">Genesis Protocol · Portrait studies</p>
+        <h1 id="title">The watch post</h1>
+        <p class="lede">One encounter in three views. See how the scene, pieces, Command Core and outcome frame share attention on a phone.</p>
+      </div>
+      <div class="study-settings" aria-label="Study settings">
+        <label for="study-width">Preview width
+          <select id="study-width">
+            <option value="320">320 px</option>
+            <option value="375">375 px</option>
+            <option value="390" selected>390 px</option>
+            <option value="430">430 px</option>
+          </select>
+        </label>
+        <label for="study-light">Illumination
+          <select id="study-light">
+            <option>One Focal Cue</option>
+            <option>Off</option>
+            <option>All Accents</option>
+          </select>
+        </label>
+        <label class="large-text"><input type="checkbox" id="study-text"> 200% text</label>
+        <output id="study-actual" for="study-width"></output>
+      </div>
+    </section>
+
+    <div class="study-grid" id="study-grid">
+      <figure class="study" id="exploration">
+        <figcaption><h2>Exploration</h2></figcaption>
+        <div class="device exploration-device">
+          <div class="device-bar"><span>Field view</span><span>Watch post</span></div>
+          <div class="scene exploration-scene">
+            <img class="scene-image" src="../ui-02/scenes/watch-post-dusk.webp" alt="A lantern illuminates the entrance of a wooded watch post at dusk">
+            <div class="scene-heading"><p>North trail</p><h3>Light at the door</h3></div>
+            <div class="site-mark" data-object="spatial-marker" data-options='{"label":"Relay","level":0.88}'></div>
+          </div>
+          <div class="explore-reading">
+            <div class="rail"><span class="signal-icon" aria-hidden="true">◇</span><div><strong>Relay signal</strong><span>Intermittent</span></div></div>
+            <p>The lantern is still burning. A relay clicks from inside the post.</p>
+            <div class="action-row"><span class="quiet-control">Inspect relay</span><span class="quiet-control quiet-control--tertiary">Journal</span></div>
+          </div>
+        </div>
+        <p class="study-note">The environment leads. A single marker ties the readable signal to a place in the scene.</p>
+      </figure>
+
+      <figure class="study" id="tactical">
+        <figcaption><h2>Tactical review</h2></figcaption>
+        <div class="device tactical-device">
+          <div class="device-bar"><span>Field view</span><span>Watch post</span></div>
+          <div class="tactical-heading"><div><p>Contact</p><h3>At the threshold</h3></div><div data-object="initiative" data-options='{"label":"02","level":0.14}'></div></div>
+          <div class="field-board">
+            <img class="scene-image" src="../ui-02/scenes/watch-post-dusk.webp" alt="">
+            <div class="field-line" aria-hidden="true"></div>
+            <div class="field-pieces">
+              <div class="piece piece-warden" data-object="token-hostile" data-options='{"width":56,"actorState":"Targeted","caption":"Targeted","level":0.14}'></div>
+              <div class="piece piece-wick" data-object="token-ally" data-options='{"width":56,"level":0.14}'></div>
+              <div class="piece piece-aero" data-object="token-player" data-options='{"width":56,"actorState":"Selected","caption":"Selected","level":0.14}'></div>
+            </div>
+          </div>
+          <div class="command-dock">
+            <p class="dock-label">Draft turn</p>
+            <div class="core-stage" data-object="core-facet" data-options='{"label":"Review","glyphName":"review","sockets":true,"level":0.88}'></div>
+            <div class="dock-telemetry" data-object="resource-gauge" data-options='{"label":"Force reserve","level":0.14}'></div>
+          </div>
+        </div>
+        <p class="study-note">Identity and targeting stay on the board. The large Core gives the draft review its own focal point.</p>
+      </figure>
+
+      <figure class="study" id="resolution">
+        <figcaption><h2>Resolution</h2></figcaption>
+        <div class="device resolution-device">
+          <div class="device-bar"><span>Exchange record</span><span>Watch post</span></div>
+          <div class="scene resolution-scene">
+            <img class="scene-image" src="../ui-02/scenes/current-room.webp" alt="The open watch-post door and a lantern burning inside">
+            <div class="scene-heading"><p>Recorded outcome</p><h3>The doorway held</h3></div>
+            <div class="exchange">
+              <div class="exchange-actor" data-object="token-ally" data-options='{"width":48,"level":0}'></div>
+              <div class="exchange-outcome" data-object="guard" data-options='{"label":"Guard held","level":0.88}'></div>
+              <div class="exchange-actor" data-object="token-hostile" data-options='{"width":48,"level":0}'></div>
+            </div>
+          </div>
+          <div class="receipt">
+            <div data-object="resolution" data-options='{"label":"Exchange resolved","level":0.14}'></div>
+            <p>Wick blocked the Warden at the doorway. The relay remains within reach.</p>
+            <span class="quiet-control">Continue</span>
+          </div>
+        </div>
+        <p class="study-note">The scene returns to the foreground. The guard result connects the same two pieces to a concise record.</p>
+      </figure>
+    </div>
+    <footer class="study-footer">
+      <p>Static fixtures for review. Scene text, actor placements and the recorded outcome are illustrative.</p>
+      <a href="README.md">Study notes and remaining questions</a>
+    </footer>
+  </main>
+</body>
+</html>
