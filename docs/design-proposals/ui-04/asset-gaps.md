@@ -1,0 +1,15 @@
+# Composition-driven asset gaps
+
+The three studies reuse the UI-02 room, control housings and the UI-03 pieces, masks, feedback and Command Core. Temporary surfaces are compositional, with no asset promotion.
+
+| Missing object | Purpose and existing limit | Proposed dimensions and anatomy | Importance |
+|---|---|---|---|
+| Shared console substrate | A and C need a mounting surface around independent instruments. A stretched rectangular cartridge or modal would spoil the silhouette. The CSS study plane shows the relationship. | A, roughly 390 × 217 logical points including its bottom fade. C, roughly 390 × 205 depending on depth. Use separate graphite carrier, cut shoulders, recessed Core seat, quiet material lip and contact shadow. Keep all control ink and emitters independent. | Essential if A or C advances. |
+| Arena Core seat | B needs just enough footing to ground the Core without making a panel. The existing Core's contact shadow ends at its footprint. This study uses a broader seat. | About 150 × 120, recessed circular/faceted ring with low relief and its own unobstructed transparent outside plane. | Optional for B. The current shallow seat is sufficient for review. |
+| Clean cinematic crop | C uses a rectilinear crop of the recovered UI-00 concept illustration. Its source frame is a concept sheet and its natural envelope limits alternate crops. | About 390 × 120–155 visible, with overscan. Keep scene, foreground and any optional actor cutouts separate. Supply a controlled dark reading edge and a stand-alone source without embedded screens or labels. | Essential for a production-quality C. |
+| Spatial registration plane | The existing room is scene art. A perspective grid and example cell footprints align by eye, with no art-bound terrain, occlusion or collision metadata. | Fit the selected 350–460 point world envelope. Record camera anchors, grid origin and perspective, walkable display plane, optional blockers and occluding foreground as independent planes. | Essential before a future playable integration. |
+| Compact telemetry rail | The two identities and initiative use native text, health meters and existing identity sockets over minimal backing. The existing status rail serves one continuous reading well. This composition uses separated edge reads. | Two 120–170 × 46–52 reads. Optional 65 × 78 vertical initiative mount. Keep identity, health, Force, current actor and target state separately registered. | Optional art. The native fixture is already sufficient for composition review. |
+
+Scene imagery comes from [UI-02 current room](../ui-02/scenes/current-room.webp). The C artwork is the existing [UI-00 cockpit](../ui-00/evidence/cockpit.webp) displayed through a CSS crop. At the 390-point width it selects approximately source x 167–774 and y 408–591. The original bytes are reused by path. No live campaign data is used.
+
+The future owner-selected layout determines whether any of these studies merits a manufacturing job. Production gates continue to include exact fit, licensed artwork, device proof and separate asset promotion.

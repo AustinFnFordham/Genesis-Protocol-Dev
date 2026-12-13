@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Combat Cockpit Design Laboratory</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="laboratory.css">
+  <script src="layout-data.js" defer></script>
+  <script src="laboratory.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-03/game-objects.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Combat cockpit review">
+      <a href="#compare">Compare</a><a href="#wireframes">Wireframes</a><a href="#review">Selection</a>
+    </nav>
+  </header>
+  <main class="shell laboratory" id="main">
+    <section class="lab-intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">UI-04 · Owner review</p>
+        <h1 id="title">Combat Cockpit<br>Design Laboratory</h1>
+        <p class="lede">Three compositions for the same Hask Meadow confrontation. Compare the playable floor and the lower interaction region in each portrait specimen.</p>
+      </div>
+      <div class="lab-note">
+        <p><strong>Review fixture</strong> · Hask Meadow watch post</p>
+        <p>Aero and Wick face the Warden at the doorway. The scene, actors, available actions and state are shared across the three candidates.</p>
+        <a href="direction.md">Design brief and recovered references</a>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="compare" aria-labelledby="compare-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Portrait prototypes</p><h2 id="compare-title">One encounter, three layouts</h2></div>
+        <p>Static states · noncanonical fixture</p>
+      </div>
+      <div class="compare-tools">
+        <label>Viewport
+          <select id="viewport">
+            <option value="320x700">320 × 700</option>
+            <option value="375x812">375 × 812</option>
+            <option value="390x844" selected>390 × 844</option>
+            <option value="430x932">430 × 932</option>
+          </select>
+        </label>
+        <label>Combat specimen
+          <select id="state">
+            <option value="normal">Normal tactical</option>
+            <option value="selected">Aero selected</option>
+            <option value="target">Warden targeted</option>
+            <option value="ready">Primary command available</option>
+            <option value="draft" selected>Drafted sequence</option>
+            <option value="combination">Combination confirmed</option>
+            <option value="guard">Guard held</option>
+          </select>
+        </label>
+        <label>Illumination
+          <select id="light">
+            <option value="focal">One Focal Cue</option>
+            <option value="off">Off</option>
+            <option value="all">All Accents</option>
+          </select>
+        </label>
+        <label>Inspection
+          <select id="inspect">
+            <option value="art">Composed screen</option>
+            <option value="diagram">Visual hierarchy</option>
+            <option value="bounds">Touch envelopes</option>
+          </select>
+        </label>
+      </div>
+      <output id="preview-actual" class="preview-actual"></output>
+      <div id="candidate-screens" class="candidate-screens"></div>
+    </section>
+
+    <section class="section lab-section" id="wireframes" aria-labelledby="wireframes-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Layout before art</p><h2 id="wireframes-title">Space and priority</h2></div>
+        <a href="critique.md">Read the artistic critique</a>
+      </div>
+      <div class="wire-grid">
+        <figure><a href="wireframes/a.svg"><img src="wireframes/a.svg" width="390" height="844" alt="Command Cockpit wireframe with a 444-point field and paired controls around a 132-point Core"></a><figcaption>A · Command Cockpit</figcaption></figure>
+        <figure><a href="wireframes/b.svg"><img src="wireframes/b.svg" width="390" height="844" alt="Tactical Arena wireframe with a 460-point field and an action row above the 120-point Core"></a><figcaption>B · Tactical Arena</figcaption></figure>
+        <figure><a href="wireframes/c.svg"><img src="wireframes/c.svg" width="390" height="844" alt="Cinematic Hybrid wireframe featuring an encounter illustration, a 350-point field and a 122-point Core"></a><figcaption>C · Cinematic Hybrid</figcaption></figure>
+      </div>
+      <div class="artifact-links">
+        <a href="evidence/a-hierarchy.png">A · Hierarchy overlay</a>
+        <a href="evidence/b-hierarchy.png">B · Hierarchy overlay</a>
+        <a href="evidence/c-hierarchy.png">C · Hierarchy overlay</a>
+        <a href="evidence/core-arrangements.png">Core and supporting controls</a>
+        <a href="asset-gaps.md">Composition-driven asset gaps</a>
+        <a href="visual-qa.md">Viewport and visual QA</a>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="review" aria-labelledby="review-title">
+      <div class="section-head"><div><p class="eyebrow">Owner selection</p><h2 id="review-title">Choose a direction</h2></div><p>Candidate review · selection pending</p></div>
+      <div class="review-grid">
+        <form id="owner-form" class="owner-form">
+          <fieldset>
+            <legend>Which composition should develop further?</legend>
+            <label><input type="radio" name="direction" value="a" required> A · Command Cockpit</label>
+            <label><input type="radio" name="direction" value="b"> B · Tactical Arena</label>
+            <label><input type="radio" name="direction" value="c"> C · Cinematic Tactical Hybrid</label>
+          </fieldset>
+          <label for="owner-notes">Review notes
+            <textarea id="owner-notes" rows="3"></textarea>
+          </label>
+          <button type="submit">Download review note</button>
+          <output id="owner-result" aria-live="polite"></output>
+        </form>
+        <div class="review-context">
+          <p><strong>Author’s preference · A</strong></p>
+          <p>A gives the Core the strongest relationship to the surrounding instruments. B protects the most unbroken field space. C makes the confrontation clearest at the cost of field height.</p>
+          <p>The downloaded note captures a preference for this study and leaves promotion and canonical placement open.</p>
+          <div class="artifact-links">
+            <a href="critique.md">Candidate trade-offs</a>
+            <a href="../ui-03/approval.md">Existing candidate records</a>
+            <a href="../composition-studies/index.html">Previous composition evidence</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
