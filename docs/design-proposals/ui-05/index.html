@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Narrative Datapad Review</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="review.css">
+  <script src="fixtures.js" defer></script>
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-01/explorer.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Datapad review"><a href="#specimen">Specimen</a><a href="#studies">Studies</a><a href="#decision">Owner review</a></nav>
+  </header>
+  <main class="shell narrative-review" id="main">
+    <section class="review-stage" id="specimen" aria-labelledby="review-title">
+      <div class="review-intro">
+        <p class="eyebrow">UI-05 · Design review</p>
+        <h1 id="review-title">Narrative<br>Datapad</h1>
+        <p class="lede">A scene to inhabit, a place to write what you do, and one physical Core to review the intent.</p>
+        <p class="review-fixture">Threshold composition · Hask Meadow fixture</p>
+        <div class="review-tools" aria-label="Specimen settings">
+          <label>Scene state<select id="state"></select></label>
+          <label>Portrait size<select id="viewport">
+            <option value="320x700">320 × 700</option>
+            <option value="375x812">375 × 812</option>
+            <option value="390x844" selected>390 × 844</option>
+            <option value="430x932">430 × 932</option>
+          </select></label>
+          <label>Presentation<select id="entry">
+            <option value="rest">Resting</option>
+            <option value="reading">Expanded reading</option>
+            <option value="entry">Expanded intent</option>
+            <option value="keyboard">Keyboard specimen</option>
+          </select></label>
+          <label>Specimen text<select id="text"><option value="100">100%</option><option value="200">200%</option></select></label>
+          <label>Inspection<select id="inspection">
+            <option value="composed">Assembled</option>
+            <option value="environment">Environment plane</option>
+            <option value="character">Aero plane</option>
+            <option value="atmosphere">Atmosphere plane</option>
+            <option value="marker">Spatial marker plane</option>
+            <option value="bounds">Touch boundaries</option>
+          </select></label>
+        </div>
+        <p class="review-inspect" id="mode-note" hidden>The keyboard specimen reserves space for a simulated keyboard. Open the screen on a phone and focus the field to use the device keyboard.</p>
+        <a class="review-link" id="open-screen" href="screen.html">Open standalone <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure id="specimen-frame" class="specimen-frame">
+        <iframe id="phone" src="screen.html" title="Narrative Datapad specimen"></iframe>
+        <figcaption><span>Threshold · Narrative Datapad</span><output id="actual">390 × 844</output></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="studies" aria-labelledby="studies-title">
+      <div class="section-head"><div><p class="eyebrow">Composition studies</p><h2 id="studies-title">World, intent, Core</h2></div><a href="critique.md">Read the artistic critique</a></div>
+      <div class="design-studies">
+        <figure><a href="studies/threshold.svg"><img src="studies/threshold.svg" width="390" height="844" alt="Threshold composition diagram, with intent and central Core sharing an axis"></a><figcaption>Threshold · Refined for review</figcaption></figure>
+        <figure><a href="studies/field-lens.svg"><img src="studies/field-lens.svg" width="390" height="844" alt="Field Lens layout diagram, with a vertical contextual rail and radial controls"></a><figcaption>Field Lens · Initial study</figcaption></figure>
+      </div>
+      <div class="review-links">
+        <a href="direction.md">Design direction</a><a href="narrative-spec.md">Taxonomy and information rules</a>
+        <a href="asset-gaps.md">Assets and provenance</a><a href="visual-qa.md">Actual-size renders and QA</a>
+      </div>
+    </section>
+
+    <section class="section" id="decision" aria-labelledby="decision-title">
+      <div class="section-head"><h2 id="decision-title">Owner review</h2><p>Foundation decision pending</p></div>
+      <form class="decision-form" id="decision-form">
+        <fieldset>
+          <legend>Disposition for Threshold</legend>
+          <label><input type="radio" name="decision" value="Adopt Threshold as the Narrative Datapad visual foundation" required> Adopt as visual foundation</label>
+          <label><input type="radio" name="decision" value="Refine Threshold before adoption"> Request refinement</label>
+        </fieldset>
+        <label for="owner-note">Review notes<textarea id="owner-note" rows="3"></textarea></label>
+        <button type="submit">Download review note</button>
+        <output id="note-result" aria-live="polite"></output>
+      </form>
+      <div class="review-links"><a href="approval.md">Approval record and remaining gates</a><a href="../ui-04/index.html">UI-04 combat review archive</a></div>
+    </section>
+  </main>
+</body>
+</html>

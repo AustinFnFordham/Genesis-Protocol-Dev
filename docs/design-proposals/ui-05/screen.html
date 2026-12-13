@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · The watch post</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="../ui-03/objects.css">
+  <link rel="stylesheet" href="datapad.css">
+  <script src="../ui-01/button-specimens.js" defer></script>
+  <script src="../ui-03/catalog-data.js" defer></script>
+  <script src="../ui-03/object-renderer.js" defer></script>
+  <script src="fixtures.js" defer></script>
+  <script src="datapad.js" defer></script>
+</head>
+<body class="scene-page">
+  <main class="datapad" id="datapad" aria-labelledby="place-title">
+    <section class="world" aria-label="Watch-post scene">
+      <img class="environment" data-plane="environment" src="../ui-02/scenes/current-room.webp" alt="An open timber watch post lit by a single lantern">
+      <img class="foreground" data-plane="character" src="art/aero-standing-v2.webp" alt="Aero, a silver-haired figure in graphite robes">
+      <div class="atmosphere" data-plane="atmosphere" aria-hidden="true"></div>
+      <div class="world-hud" data-plane="interface">
+        <p class="where" id="location">Hask Meadow</p>
+        <div class="telemetry" aria-label="Aero’s resources">
+          <div id="identity" aria-hidden="true"></div>
+          <div><strong>Aero</strong><div class="resource-line"><span>HP 42/58</span><span>Force 3/5</span></div></div>
+        </div>
+      </div>
+      <div id="landmark" class="landmark" data-plane="marker" hidden></div>
+      <div class="world-title" data-plane="interface"><h1 id="place-title">The watch post</h1></div>
+    </section>
+
+    <section class="story" aria-label="Scene and player intent">
+      <header class="reading-header">
+        <span id="story-mode" class="story-mode">Scene</span>
+        <button id="read-toggle" type="button" aria-expanded="false" aria-controls="passage">Read scene</button>
+      </header>
+      <div class="read-pane" id="passage" tabindex="0" aria-label="Scene narrative">
+        <div id="beats"></div>
+        <p id="keyboard-context" class="narrative keyboard-context"></p>
+      </div>
+      <div class="contexts" id="contexts" aria-label="Contextual approaches"></div>
+      <div class="writer" id="writer">
+        <div class="writer-head">
+          <label for="intent">Your intent</label>
+          <button type="button" class="write-expand" id="write-expand" aria-expanded="false" aria-controls="intent">Expand entry</button>
+        </div>
+        <textarea id="intent" rows="1" spellcheck="true" placeholder="What do you do?"></textarea>
+      </div>
+    </section>
+
+    <section class="command" aria-label="Narrative command assembly">
+      <div class="assembly" aria-hidden="true"></div>
+      <div class="access-wing access-left" id="left-wing" aria-label="Character and inventory access"></div>
+      <div class="core-seat">
+        <button type="button" class="core-control" id="core" aria-label="Review your intent"></button>
+      </div>
+      <div class="access-wing access-right" id="right-wing" aria-label="Journal and intent plan access"></div>
+    </section>
+    <div id="keyboard" class="keyboard" aria-hidden="true" hidden></div>
+  </main>
+
+  <dialog id="draft-dialog" aria-labelledby="draft-title">
+    <header><h2 id="draft-title">Intent plan</h2><form method="dialog"><button value="close">Close</button></form></header>
+    <p class="draft-state">Draft</p><p id="draft-preview"></p>
+  </dialog>
+  <noscript>This static specimen uses JavaScript to compose the registered art and native text.</noscript>
+</body>
+</html>
