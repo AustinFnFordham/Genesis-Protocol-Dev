@@ -1,0 +1,10 @@
+# UI-05.1 composition gaps and provenance
+
+| Gap | Why a dedicated surface matters | Study treatment and potential dimensions |
+|---|---|---|
+| Differentiate a reply from an action | Registered actions have a physical housing. A quoted answer needs unobstructed native text at an unpredictable length. | Reuse the Threshold reading rail and independent speech glyph. A quiet reply datum needs a 44-point minimum row with free vertical growth. A new manufactured reply asset is optional. |
+| Compact proposed action mount | UI-03 Ability provides a small tapered silhouette. Proposals also need independent status, glyph, actor, target and support words. | At review scale the existing housing appears as a 32–42-point object. The word plane grows separately with a 44-point minimum inspect envelope. A production mount could use a 42 × 48 seat with independent contact shadow, status/edge and a clear native glyph socket. |
+| Sequence and branch connectors | The combination spine registers outcome objects. A draft path needs group boundaries and visible conditions without implying success. | Reuse its quiet trim and an Initiative marker. The draft rail and branch uses an authored graphite rule and native words. A possible manufacture would use a 38 × 44 group shoe and 12–20-point connector widths with independent caps, reserved text bounds and optical joins. |
+| Preflight and receipt status | Existing notification and resolution families handle concise feedback. Long reasons, retries and explicit publication state need flexible native slots. | Keep a plain revision rail with native wrap and use the existing resolution casing for the final receipt. Classification, reason, receipt and emitter remain separate. Qualified dynamic placement is open. |
+
+The specimens reuse the existing [UI-01 glyphs and registration standard](../ui-01/button-registration.md), [UI-03 game objects and manifests](../ui-03/asset-manifest.json), and [UI-05 scene, character and assembly sources](../ui-05/asset-gaps.md). The mechanism of the review is authored HTML, CSS and public visual fixture data. The production Forge and state contracts remain under their prior records.

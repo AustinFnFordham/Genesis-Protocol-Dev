@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Threshold interaction study</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="../ui-03/objects.css">
+  <link rel="stylesheet" href="../ui-05/datapad.css">
+  <link rel="stylesheet" href="interaction.css">
+  <script src="../ui-01/button-specimens.js" defer></script>
+  <script src="../ui-03/catalog-data.js" defer></script>
+  <script src="../ui-03/object-renderer.js" defer></script>
+  <script src="fixtures.js" defer></script>
+  <script src="interaction.js" defer></script>
+</head>
+<body class="scene-page">
+  <main class="datapad interaction-pad" id="threshold" aria-labelledby="place-title">
+    <section class="world" aria-label="Watch-post scene">
+      <img class="environment" src="../ui-02/scenes/current-room.webp" alt="The lantern at the watch post">
+      <img class="foreground" src="../ui-05/art/aero-standing-v2.webp" alt="Aero, in graphite robes">
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div class="world-hud"><p class="where">Hask Meadow</p>
+        <div class="telemetry"><div id="identity" aria-hidden="true"></div><div><strong>Aero</strong><div class="resource-line"><span>HP 42/58</span><span>Force 3/5</span></div></div></div>
+      </div>
+      <div class="landmark" id="presence" hidden></div>
+      <div class="world-title"><h1 id="place-title">The watch post</h1></div>
+    </section>
+    <section class="workbench" aria-labelledby="bench-title">
+      <header class="bench-head">
+        <div><p id="bench-kicker"></p><h2 id="bench-title"></h2></div>
+        <button type="button" id="bench-back" data-touch="Scene">Scene</button>
+      </header>
+      <div class="bench-scroll" id="bench-content" tabindex="0" aria-label="Current interaction"></div>
+      <div class="intent-bar" id="intent-bar">
+        <label id="intent-label" for="intent">Your intent</label>
+        <textarea id="intent" rows="1" placeholder="What do you do?"></textarea>
+        <button type="button" id="entry-toggle" aria-expanded="false" data-touch="Writing space">Expand<br>entry</button>
+      </div>
+    </section>
+    <section class="command" aria-label="Narrative command assembly">
+      <div class="assembly" aria-hidden="true"></div>
+      <div class="access-wing access-left" id="left-wing" aria-label="Character and inventory"></div>
+      <div class="core-seat"><div class="core-control" id="core"></div></div>
+      <div class="access-wing access-right" id="right-wing" aria-label="Journal and plan"></div>
+    </section>
+  </main>
+</body>
+</html>

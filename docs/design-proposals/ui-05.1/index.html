@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Narrative Interaction Lab</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="../ui-03/objects.css">
+  <link rel="stylesheet" href="review.css">
+  <script src="../ui-03/catalog-data.js" defer></script>
+  <script src="../ui-03/object-renderer.js" defer></script>
+  <script src="fixtures.js" defer></script>
+  <script src="review.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-01/explorer.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Interaction review"><a href="#specimen">Portrait</a><a href="#core-states">Core states</a><a href="#review">Owner review</a></nav>
+  </header>
+  <main class="shell interaction-lab" id="main">
+    <section class="specimen-review" id="specimen" aria-labelledby="title">
+      <div class="review-copy">
+        <p class="eyebrow">UI-05.1 · Threshold design review</p>
+        <h1 id="title">Narrative<br>Interaction Lab</h1>
+        <p class="lede">A conversation becomes a draft. The draft gets an order, a review, and a clear point of commitment.</p>
+        <p class="fixture-label">Hask Meadow · Fixed visual fixtures</p>
+        <div class="review-controls">
+          <label>Presentation<select id="view"></select></label>
+          <label>Plan example<select id="case"></select></label>
+          <label>Portrait viewport<select id="size">
+            <option value="320x700">320 × 700</option><option value="375x812">375 × 812</option>
+            <option value="390x844" selected>390 × 844</option><option value="430x932">430 × 932</option>
+          </select></label>
+          <label>Specimen text<select id="text"><option value="100">100%</option><option value="200">200%</option></select></label>
+          <label class="envelopes"><input id="bounds" type="checkbox"> Show touch envelopes</label>
+        </div>
+        <p class="fixture-note">The specimen accepts local writing. Interpretations, validations and outcomes are prepared examples tied to the selected fixture.</p>
+        <a href="screen.html?view=dialogue" class="review-link" id="open">Open portrait specimen <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="phone-figure">
+        <iframe id="phone" src="screen.html?view=dialogue" title="Threshold interaction specimen"></iframe>
+        <figcaption><span id="caption">Dialogue choices</span><output id="actual">390 × 844</output></figcaption>
+      </figure>
+    </section>
+    <section class="section" id="core-states" aria-labelledby="core-heading">
+      <div class="section-head"><div><p class="eyebrow">One instrument, distinct authority</p><h2 id="core-heading">Command Core states</h2></div>
+        <p>Scene and combat fixtures retain their own permissions.</p></div>
+      <h3 class="state-header">Datapad · Draft to committed record</h3>
+      <div class="mode-gallery" id="scene-cores"></div>
+      <h3 class="state-header">Combat references · Isolated specimens</h3>
+      <div class="mode-gallery" id="combat-cores"></div>
+      <aside class="contract-rail" aria-labelledby="economy-title">
+        <div><h3 id="economy-title">Combat-only economy references</h3><p>Separate source fixtures for budget, a granted Bonus option, and a reported roll.</p></div>
+        <div class="budget-exhibits">
+          <section><strong>Movement</strong><span>10 of 30 ft planned</span><small>20 ft left after this plan</small></section>
+          <section><strong>Bonus · Taunt</strong><span>Preview grant enabled</span><small>Target choice required</small></section>
+          <section><strong>Secondary activity</strong><span>“Wave Wick back toward the crates”</span><small>GM rules its cost</small></section>
+          <section><strong>Brief speech</strong><span>Free in this combat fixture</span><small>A longer exchange may use an action</small></section>
+          <section><strong>Primary action</strong><span>Reserved for the GM</span><small>Provisional reservation fixture</small></section>
+        </div>
+      </aside>
+    </section>
+    <section class="section" id="review" aria-labelledby="owner-title">
+      <div class="section-head"><div><p class="eyebrow">Review gate</p><h2 id="owner-title">Owner disposition</h2></div><p>Direction pending</p></div>
+      <div class="work-links">
+        <a href="application-inventory.md">Application inventory</a><a href="interaction-standard.md">Interaction taxonomy and state map</a>
+        <a href="critique.md">Artistic and usability critique</a><a href="asset-gaps.md">Composition asset gaps</a>
+        <a href="visual-qa.md">Actual-size evidence and QA</a><a href="approval.md">Approval record</a>
+      </div>
+      <form id="owner-form" class="owner-form">
+        <fieldset><legend>Presentation direction</legend>
+          <label><input type="radio" name="decision" value="Advance the Threshold interaction architecture" required> Advance the visual direction</label>
+          <label><input type="radio" name="decision" value="Refine the Threshold interaction architecture"> Request refinement</label>
+        </fieldset>
+        <label for="owner-note">Review notes<textarea id="owner-note" rows="3"></textarea></label>
+        <button type="submit">Download review note</button><output id="note-status" aria-live="polite"></output>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
