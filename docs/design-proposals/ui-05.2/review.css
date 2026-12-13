@@ -1,0 +1,67 @@
+.console-review {
+  color: #eee8dc;
+  background: radial-gradient(ellipse at 77% 12%, #30383c, transparent 45rem), #111619;
+}
+.console-review .masthead { border-color: #62615b; gap: 18px; }
+.console-review .masthead nav { flex-wrap: wrap; }
+.console-review .masthead nav a { color: #e1dbcd; }
+.portrait-review {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, auto);
+  gap: clamp(26px, 6vw, 92px);
+  align-items: start;
+  padding-block: clamp(32px, 6vw, 83px) 54px;
+}
+.review-copy { padding-block: clamp(6px, 4.2vw, 58px); }
+.fixture-name { color: #d9b98d; margin-bottom: 12px; font-size: .77rem; letter-spacing: .15em; text-transform: uppercase; }
+.console-review h1, .console-review h2, .console-review h3 { color: #f1eadc; }
+.console-review h1 { font: 400 clamp(51px, 7.6vw, 115px)/.94 Georgia, serif; letter-spacing: -.067em; }
+.review-intro { max-width: 36ch; margin: 20px 0 26px; font-size: clamp(1rem, 1.45vw, 1.18rem); color: #d2d7d7; }
+.controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; max-width: 500px; }
+.controls label, .section-head label { display: grid; gap: 3px; color: #dedcd5; font-size: .84rem; font-weight: 650; }
+.console-review select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  font: 550 14px system-ui;
+  color: #f5efe4;
+  background: #1c252b;
+  border: 1px solid #798587;
+  padding: 6px 7px;
+}
+.console-review :is(a, select, input):focus-visible { outline: 2px solid #b8eeed; outline-offset: 2px; }
+.controls .switch { grid-column: 1 / -1; display: flex; gap: 8px; min-height: 44px; align-items: center; }
+.switch input { accent-color: #b8eeed; width: 18px; height: 18px; }
+.portrait-scroll { max-width: 100%; overflow: auto; background: #0b1013; outline: 1px solid #93826c; box-shadow: 0 17px 60px #08090a99; }
+#portrait-frame { display: block; margin-inline: auto; border: 0; color-scheme: dark; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 11px 22px; margin-top: 16px; }
+.console-review .quick-links a { color: #d6e3e5; text-decoration: underline; text-underline-offset: 4px; }
+.review-section { padding-block: 32px; border-top: 1px solid #5a6668; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 22px; margin-bottom: 18px; }
+.console-review h2 { font: 400 clamp(31px, 4.45vw, 52px)/1.05 Georgia, serif; letter-spacing: -.045em; }
+.console-review h3 { font: 400 25px/1.1 Georgia, serif; }
+.review-section p { margin-top: 6px; max-width: 75ch; color: #cbd2d3; }
+.key-study, .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.key-card { display: grid; justify-items: start; align-items: center; gap: 5px; padding: 13px; background: #20272b; border-block-end: 1px solid #7b7a6c; }
+.key-card p { font-size: .85rem; }
+.key-card .instrument-key { justify-self: center; width: min(100%, 112px); height: 62px; margin: 6px 0 9px; }
+.theme-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.theme-card { min-width: 0; }
+.theme-card a { display: grid; gap: 7px; color: #f0e8d8; }
+.theme-card img { display: block; width: 100%; aspect-ratio: 390 / 844; border: 1px solid #6d7674; }
+.state-title { margin-top: 25px; margin-bottom: 5px; }
+.state-row { display: grid; grid-template-columns: minmax(105px, 180px) repeat(5, minmax(44px, 1fr)); align-items: center; gap: 5px; border-bottom: 1px solid #606665; padding-block: 7px; }
+.state-row .instrument-key { width: min(100%, 110px); justify-self: center; background: var(--theme-material-base); }
+
+.state-row .state-palette { color: var(--theme-reading-text); }
+.gate { padding-bottom: 60px; }
+@media (max-width: 860px) {
+  .portrait-review { grid-template-columns: 1fr; }
+  .portrait-scroll { width: max-content; max-width: 100%; }
+}
+@media (max-width: 620px) {
+  .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .key-study { grid-template-columns: 1fr; }
+  .state-row { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
+  .state-row .state-palette { grid-column: 1 / -1; }
+}

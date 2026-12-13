@@ -141,7 +141,9 @@ function list(items, treatment) {
 
 function contextPane() {
   const node = element("div");
-  node.append(element("p","bench-copy","Wick, the shed door and the cart are in the current scene."),list(study.opportunities,"opportunity"));
+  const entries = window.GenesisConsoleAdapter?.opportunities(study.opportunities);
+  node.append(element("p","bench-copy",entries?.summary || "Wick, the shed door and the cart are in the current scene."),
+    list(entries?.items || study.opportunities,"opportunity"));
   return node;
 }
 
@@ -285,6 +287,7 @@ function renderCore() {
     level:energy==="active"?.88:.14,enlarged:large}));
   if (energy==="active") press.dataset.owner="core";
   node.replaceChildren(press);
+  window.GenesisConsoleAdapter?.themeCore(node);
 }
 
 function show(next) {
@@ -292,7 +295,7 @@ function show(next) {
   pad.dataset.view = view;
   setReadingWords();
   const [signal,title] = headings[view];
-  get("bench-title").textContent = title;
+  get("bench-title").textContent = window.GenesisConsoleAdapter?.title(view) || title;
   get("bench-kicker").textContent = signal;
   get("bench-back").hidden = view==="reading";
   const isPlanning = ["proposals","sequencer","review","revision","approval","submitted","syncing"].includes(view);
@@ -306,6 +309,7 @@ function show(next) {
   if (!presence.hidden) presence.append(art(view==="dialogue"?"token-ally":"spatial-marker",{
     width:49,label:view==="dialogue"?"Wick":"Cart",level:.14}));
   renderCore();
+  window.GenesisConsoleAdapter?.render({view, show, input, drawer});
 }
 
 function setReadingWords() {
@@ -317,14 +321,17 @@ function bindAccess(id, items) {
   const wing = get(id);
   for (const [label,glyph,route] of items) wing.append(button(label,"access",route ? () => show(route) : null,glyph));
 }
-bindAccess("left-wing",[["Character","guard"],["Inventory","equip"]]);
-bindAccess("right-wing",[["Journal","plan"],["Plan","inspect","sequencer"]]);
+if (!window.GenesisConsoleAdapter) {
+  bindAccess("left-wing",[["Character","guard"],["Inventory","equip"]]);
+  bindAccess("right-wing",[["Journal","plan"],["Plan","inspect","sequencer"]]);
+}
 get("bench-back").addEventListener("click",() => show("reading"));
 get("entry-toggle").addEventListener("click", event => {
   expanded=!expanded;
   pad.dataset.entry=expanded?"open":"rest";
   event.currentTarget.setAttribute("aria-expanded",String(expanded));
   event.currentTarget.textContent=expanded?"Collapse entry":"Expand entry";
+  window.GenesisConsoleAdapter?.entryExpanded(expanded);
   if (expanded) input.focus();
 });
 show(view);

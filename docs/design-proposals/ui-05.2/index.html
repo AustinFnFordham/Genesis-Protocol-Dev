@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Design System · Adaptive Command Console</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="console.css">
+  <link rel="stylesheet" href="review.css">
+  <script src="../ui-01/button-specimens.js" defer></script>
+  <script src="../ui-05.1/fixtures.js" defer></script>
+  <script src="theme-data.js" defer></script>
+  <script src="theme.js" defer></script>
+  <script src="review.js" defer></script>
+</head>
+<body class="console-review">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-01/explorer.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Console review navigation">
+      <a href="#portrait">Portrait</a><a href="#instrument-keys">Keys</a><a href="#palettes">Themes</a><a href="#gate">Review gate</a>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <section id="portrait" class="portrait-review" aria-labelledby="review-title">
+      <div class="review-copy">
+        <p class="fixture-name">Hask Meadow · The watch post</p>
+        <h1 id="review-title">Adaptive<br>Command Console</h1>
+        <p class="review-intro">The Command Core stays raised while the four instruments around it change with the scene. Tap Aero at the top to open Character Access.</p>
+        <div class="controls">
+          <label>Presentation<select id="view">
+            <option value="reading">Resting Narrative Datapad</option>
+            <option value="dialogue">Dialogue choices</option>
+            <option value="writing">Freeform intent</option>
+            <option value="proposals">Proposed action review</option>
+            <option value="sequencer">Turn Sequencer</option>
+            <option value="review">Turn Plan Review</option>
+            <option value="revision">Revision required</option>
+            <option value="character">Character Access</option>
+          </select></label>
+          <label>Theme<select id="theme"></select></label>
+          <label>Viewport<select id="size">
+            <option value="320x700">320 × 700</option><option value="375x812">375 × 812</option>
+            <option value="390x844" selected>390 × 844</option><option value="430x932">430 × 932</option>
+          </select></label>
+          <label>Text specimen<select id="text"><option value="100">Standard</option><option value="200">Enlarged</option></select></label>
+          <label>Illumination<select id="lighting"><option value="focal">One Focal Cue</option><option value="off">Off</option><option value="all">All Accents</option></select></label>
+          <label>Safe-area model<select id="safe"><option value="auto">Browser inset</option><option value="34">Minimum 34 px</option></select></label>
+          <label class="switch"><input id="bounds" type="checkbox"> Show touch boundaries</label>
+        </div>
+        <div class="quick-links"><a id="open-specimen" href="screen.html?view=reading">Open portrait on its own</a><a href="../ui-05.1/index.html">UI-05.1 reference</a></div>
+      </div>
+      <div class="portrait-scroll">
+        <iframe id="portrait-frame" title="Actual-size Threshold viewport" width="390" height="844"></iframe>
+      </div>
+    </section>
+    <section class="review-section" id="instrument-keys" aria-labelledby="key-title">
+      <div class="section-head">
+        <div><h2 id="key-title">Console Instrument Keys</h2><p>Compare the same native label and glyph across three physical housings.</p></div>
+        <label>Inspect layer<select id="layer">
+          <option value="">Assembled</option><option value="shadow">Contact shadow</option>
+          <option value="housing">Housing</option><option value="trim">Metallic trim</option>
+          <option value="well">Protected plane</option><option value="emission">Emitter mask</option>
+          <option value="native">Native ink / fallback</option>
+        </select></label>
+      </div>
+      <div class="key-study" id="key-study"></div>
+    </section>
+    <section class="review-section" id="palettes" aria-labelledby="theme-title">
+      <div class="section-head"><div><h2 id="theme-title">One scene, four themes</h2><p>390 × 844 resting fixture in every frame. Open any portrait at full size.</p></div></div>
+      <div class="theme-grid" id="theme-grid"></div>
+      <h3 class="state-title">State details</h3>
+      <div id="state-study"></div>
+    </section>
+    <section class="review-section gate" id="gate" aria-labelledby="gate-title">
+      <h2 id="gate-title">Visual review gate</h2>
+      <p>UI-05.1 is the owner-approved composition basis. The refined console, faceted keys, character access and palettes are candidates awaiting review.</p>
+      <div class="quick-links">
+        <a href="README.md">Specification and configuration</a>
+        <a href="evidence/QA.md">Visual QA and portrait captures</a>
+        <a href="asset-audit.md">Asset and mask audit</a>
+        <a href="approval.md">Owner review record</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
