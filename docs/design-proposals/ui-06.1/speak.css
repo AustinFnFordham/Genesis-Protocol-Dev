@@ -1,3 +1,18 @@
+.scene-page.expressive-scene {
+  position:fixed;
+  inset:0;
+  width:auto;
+  height:auto;
+}
+.expressive-scene .expressive-workspace {
+  width:100%;
+  max-width:460px;
+  height:100%;
+}
+@media (max-width:520px) and (orientation:portrait) {
+  .expressive-scene .expressive-workspace { max-width:none; }
+}
+
 .expressive-workspace[data-workspace] {
   --safe-bottom: max(10px, env(safe-area-inset-bottom), var(--modeled-bottom, 0px));
   --header-inset: max(6px, env(safe-area-inset-top));

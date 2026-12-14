@@ -4,7 +4,7 @@
 
 ## Narrative and composition
 
-The narrative owns the full framed reading region. The Turn Sequencer opens in its own framed workspace from the small corner button beside Character Access. At 320 px the header still fits and Speak leaves more than 215 px for the narrative frame. The original scene art and warm scene grade carry across the interface themes. [320 px Speak portrait](speak-320.png) · [Default portrait](default.png)
+The narrative owns the full framed reading region. The Turn Sequencer opens in its own framed workspace from the small corner button beside Character Access. At 320 px the header still fits and Speak leaves more than 215 px for the narrative frame. The original scene art and warm scene grade carry across the interface themes. [320 px Speak portrait](speak-320.png) · [Default portrait](default.png) · [440 × 956 Speak portrait](speak-440.png)
 
 Each of the four contextual keys replaces the default console face. The tapered shoulder, centerline and lower lip continue through every state. Act, Skill and Move use four positions. Speak retains the six complementary controls with its native reply readout mounted directly above. Skill’s vacant fourth position is physically present and inactive. The stock controls return on Back or Escape. [Assembled Speak surface at 3×](assembly-3x.png) · [Housing, material and mask geometry](../../README.md#geometry-gate)
 
@@ -12,7 +12,7 @@ The eight-position assembly uses the same Core and is available for dense menus 
 
 ## Browser verification
 
-Desktop WebKit 26.4 and Edge 159.0.4402.55 exercised 320 × 700, 375 × 812, 390 × 844 and 430 × 932 CSS px. The Speak target rectangles clear 44 × 44 CSS px, remain independent and contain the native glyph and label within the protected registration envelopes. The rim uses a 10 px baseline at the bottom and honors both the actual safe-area environment value and the modeled 34 px inset. The framed story holds its scroll position across command changes. Returning from the Turn Sequencer restores the reading workspace.
+Desktop WebKit 26.4 and Edge 159.0.4402.55 exercised 320 × 700, 375 × 812, 390 × 844, 430 × 932, 440 × 956 and 489 × 1062 CSS px. The wider 489 px case represents the space a 440 px-wide device can report at 90% page zoom. The harness verifies that the portrait fills each viewport and that the Speak chassis sits flush with the bottom of the portrait. The Speak target rectangles clear 44 × 44 CSS px, remain independent and contain the native glyph and label within the protected registration envelopes. The rim uses a 10 px baseline at the bottom and honors both the actual safe-area environment value and the modeled 34 px inset. The framed story holds its scroll position across command changes. Returning from the Turn Sequencer restores the reading workspace.
 
 Checks covered complete published replies, direct insertion into the active sequence, editor configuration, restoration of unrestricted custom speech and placement, keyboard return focus, fitted Act and Move insertion, Skill configuration, and eight-position paging on resize. [Published replies](all-replies.png) · [Configuration](configure.png) · [Own words](own-words.png) · [Enlarged text](enlarged-320.png)
 

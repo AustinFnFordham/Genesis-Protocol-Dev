@@ -39,6 +39,8 @@ function footprint() {
   const header=document.querySelector(".world-hud").getBoundingClientRect();
   const world=document.querySelector(".world").getBoundingClientRect();
   return {
+    canvas:box(document.querySelector("main")),
+    viewport:[document.documentElement.clientWidth, document.documentElement.clientHeight],
     headerFits:header.bottom<=world.bottom && header.right<=world.right && header.left>=world.left,
     storyHeight:document.querySelector("#narrative").getBoundingClientRect().height,
     command:box(command), stock:command.querySelectorAll("[data-command-default]:not([hidden]) button").length,
@@ -125,14 +127,15 @@ async function inspect(engine,browser,address) {
 
   const records=[];
   let spec;
-  for (const [width,height] of [[320,700],[375,812],[390,844],[430,932]]) {
+  for (const [width,height] of [[320,700],[375,812],[390,844],[430,932],[440,956],[489,1062]]) {
     await page.setViewportSize({width,height});
     await go({view:"reading"},"ui-06/screen.html");
     const reference=await page.evaluate(footprint);
     await go({view:"reading"});
     const rest=await page.evaluate(footprint);
-    assert.equal(rest.command[2],reference.command[2]);
-    assert.deepEqual(rest.core.slice(2),reference.core.slice(2));
+    assert.equal(rest.command[2],width);
+    assert.deepEqual(rest.canvas,[0,0,...rest.viewport]);
+    if (width<=460) assert.deepEqual(rest.core.slice(2),reference.core.slice(2));
     assert.ok(rest.command[3]<reference.command[3]);
     assert.ok(rest.stockChassis && !rest.fittedChassis && rest.storyVisible && !rest.turnVisible && rest.headerFits);
     assert.equal(rest.stock,5);
@@ -140,6 +143,9 @@ async function inspect(engine,browser,address) {
     await open();
     const mounted=await page.evaluate(footprint);
     spec=await page.evaluate(()=>window.GenesisFittedAssets.parts);
+    assert.deepEqual(mounted.canvas,[0,0,...mounted.viewport]);
+    assert.ok(Math.abs(mounted.command[1]+mounted.command[3]-height)<.08);
+    assert.equal(mounted.board[2],width);
     assert.equal(mounted.stock,0);
     assert.ok(mounted.fittedChassis && !mounted.stockChassis && mounted.storyVisible && !mounted.turnVisible && mounted.headerFits);
     assert.ok(mounted.storyHeight>215);
@@ -169,6 +175,7 @@ async function inspect(engine,browser,address) {
       await capture("assembly-3x",".fitted-board","device");
     }
     if (width===320) await capture("speak-320");
+    if (width===440) await capture("speak-440");
     await back();
     assert.equal(await page.evaluate(()=>document.activeElement.textContent),"Speak");
     assert.deepEqual(await page.evaluate(footprint),rest);
