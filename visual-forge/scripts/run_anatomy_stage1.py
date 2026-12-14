@@ -1,0 +1,70 @@
+import sys
+sys.path.insert(0, "E:/StarWars/visual-forge/scripts")
+from genesis_vf import sdxl_t2i_graph, run_job
+
+CHECKPOINT = "cyberrealisticXL_v70.safetensors"
+
+POSITIVE_BASE = (
+    "studio anatomical reference sheet, single neutral adult masculine human figure, "
+    "light olive-tan skin, lean athletic idealized male build, naturalistic chiseled musculature, "
+    "correct skeletal proportions, broad natural shoulder-to-trapezius slope, believable chest and "
+    "back volume with visible serratus and lat insertion, anatomically correct pelvis with distinct "
+    "iliac crest and natural hip width, natural rounded gluteal volume, athletic thighs with correct "
+    "quadriceps and hamstring separation, natural knee alignment on a hip-knee-ankle plumb line, "
+    "defined calves, correctly oriented feet flat and grounded, stable weight-bearing standing pose, "
+    "arms relaxed at sides slightly away from torso, fitted dark athletic briefs, plain neutral grey "
+    "studio background, soft even studio lighting, sharp focus, photographic anatomical study quality, "
+    "full body head to feet in frame, {view}"
+)
+
+NEGATIVE = (
+    "bow-legged, bowed legs, knock-knees, square pelvis, boxy hips, flat buttocks, flattened glutes, "
+    "no gluteal volume, deformed hands, extra fingers, fused fingers, missing fingers, mutated hands, "
+    "narrow shoulders, overly wide joints, mismatched wrist to forearm thickness, floating feet, feet "
+    "not touching ground, inconsistent proportions, asymmetric body, disproportionate limbs, long torso "
+    "short legs, cartoon, anime, 3d render, plastic skin, mannequin, blurry, lowres, watermark, text, "
+    "logo, extra limbs, multiple people, nudity, nsfw, cropped feet, cropped head"
+)
+
+VIEWS = {
+    "front": "front orthographic view, facing camera directly",
+    "profile": "anatomical left profile view, facing screen-left, side view",
+    "rear": "rear orthographic view, back facing camera, standing straight",
+}
+
+SEED = 913048
+WIDTH, HEIGHT = 640, 960  # stage 1: low-res fast pass
+STEPS = 20
+
+for view_key, view_desc in VIEWS.items():
+    positive = POSITIVE_BASE.format(view=view_desc)
+    graph = sdxl_t2i_graph(
+        checkpoint=CHECKPOINT,
+        positive=positive,
+        negative=NEGATIVE,
+        seed=SEED,
+        width=WIDTH,
+        height=HEIGHT,
+        steps=STEPS,
+        cfg=6.0,
+        sampler_name="dpmpp_2m",
+        scheduler="karras",
+        filename_prefix=f"GenesisVF/anatomy_{view_key}_stage1",
+    )
+    run_job(
+        graph,
+        job_name=f"anatomy_{view_key}_stage1",
+        dest_dir="E:/StarWars/visual-forge/anatomy-reference/candidates",
+        meta={
+            "checkpoint": CHECKPOINT,
+            "seed": SEED,
+            "width": WIDTH,
+            "height": HEIGHT,
+            "steps": STEPS,
+            "view": view_key,
+            "positive_prompt": positive,
+            "negative_prompt": NEGATIVE,
+            "stage": "stage1_lowres",
+        },
+        timeout=300,
+    )
