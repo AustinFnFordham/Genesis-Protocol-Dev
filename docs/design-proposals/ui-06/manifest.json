@@ -1,0 +1,67 @@
+{
+  "scope": "UI-06 static review candidate",
+  "sourceCommit": "8864192cbfca420701ec6b5624c1c9519376c840",
+  "retained": [
+    {
+      "name": "Core and radial keys",
+      "source": "../ui-05.2/forge/manifest.json"
+    },
+    {
+      "name": "Scene, Aero and Character Access",
+      "source": "../ui-05.3/art/provenance.json"
+    },
+    {
+      "name": "D20 geometry",
+      "source": "../ui-03/catalog.json#die"
+    }
+  ],
+  "new": [
+    {
+      "file": "art/d6.svg",
+      "sha256": "dea7edc2d9b93953f18bb6cfd7219b79a3f73fbc96e321ca702636896e4d9f50",
+      "shape": "D6",
+      "viewBox": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "layers": [
+        "geometry",
+        "native face numeral"
+      ]
+    },
+    {
+      "file": "art/d8.svg",
+      "sha256": "6ce0d174fb9cb10f602e5891570c368d8bb634b7ee95ed687d5ead954273d2a1",
+      "shape": "D8",
+      "viewBox": [
+        0,
+        0,
+        64,
+        64
+      ],
+      "layers": [
+        "geometry",
+        "native face numeral"
+      ]
+    }
+  ],
+  "mount": {
+    "recipe": "workspace.css",
+    "plane": ".mount-ring",
+    "order": "above chassis, behind Core and keys",
+    "variants": [
+      "existing",
+      "none",
+      "mechanical"
+    ],
+    "selected": "mechanical",
+    "hitOwner": null
+  },
+  "fixture": {
+    "file": "fixture-data.js",
+    "sha256": "b10af29613d5590a0ad7636e475ca90c1520371c9bef09fdbdece614108bc0cc",
+    "sourceCommit": "3a0f0ec50250a524d1ade1417b0ade7ab69d4f6c"
+  }
+}

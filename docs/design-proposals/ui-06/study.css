@@ -1,0 +1,28 @@
+.instrument-study,.ring-study { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.roll-card,.ring-study figure { min-width:0; padding:11px; background:#20272b; border-bottom:1px solid #7b7a6c; }
+.roll-card h3 { margin-top:8px; }
+.roll-card p { font-size:.9rem; }
+.roll-seat {
+  position:relative;
+  display:grid;
+  place-items:center;
+  margin:auto;
+  width:150px;
+  max-width:100%;
+  aspect-ratio:1;
+  background:radial-gradient(ellipse, var(--theme-material-mid),var(--theme-reading-well) 76%);
+}
+.roll-seat .object-sample { width: min(100%,140px); }
+.roll-seat .native { min-width:0; }
+.roll-seat .native-label { color:var(--theme-reading-text); font-size:.88rem; }
+.die-stack { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:2px; pointer-events:none; }
+.die-face { display:grid; place-items:center; position:relative; width:46px; height:48px; }
+.die-face > * { grid-area:1/1; }
+.die-face img { display:block; width:100%; max-height:100%; }
+.die-face .object-sample { width:100%; }
+.die-ink { z-index:1; color:#f6efe4; text-shadow:0 1px 2px #0d1114; font:750 18px/1 system-ui; }
+.ring-study figure img { display:block; width:100%; height:auto; margin-bottom:5px; }
+.ring-study a { color:#d6e3e5; }
+#portrait-frame { outline:0; }
+@media (max-width:740px) { .instrument-study,.ring-study { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:440px) { .instrument-study,.ring-study { grid-template-columns:1fr; } }

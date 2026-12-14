@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-scene-light="separate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Design System · Narrative Workspace</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="../ui-03/objects.css">
+  <link rel="stylesheet" href="../ui-05.2/review.css">
+  <link rel="stylesheet" href="study.css">
+  <script src="../ui-03/catalog-data.js" defer></script>
+  <script src="../ui-03/object-renderer.js" defer></script>
+  <script src="../ui-05.2/theme-data.js" defer></script>
+  <script src="../ui-05.2/theme.js" defer></script>
+  <script src="study.js" defer></script>
+</head>
+<body class="console-review">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell masthead">
+    <a class="brand" href="../ui-01/explorer.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
+    <nav aria-label="Workspace review"><a href="#workspace">Workspace</a><a href="#die-study">Core and dice</a><a href="#mounting">Mounting ring</a><a href="#review">Review gate</a></nav>
+  </header>
+  <main class="shell" id="main">
+    <section class="portrait-review" id="workspace" aria-labelledby="title">
+      <div class="review-copy">
+        <p class="fixture-name">Hask Meadow · The watch post</p>
+        <h1 id="title">Narrative<br>Workspace</h1>
+        <p class="review-intro">Reread the scene while building a turn. Switch between Narrative and Turn at the top, or open a contextual tray beside the Core.</p>
+        <div class="controls">
+          <label>Workspace<select id="view"><option value="reading">Narrative focus</option><option value="build" selected>Turn-building focus</option><option value="expanded">Expanded narrative</option></select></label>
+          <label>Draft fixture<select id="case">
+            <option value="complex">Austin’s four sequences</option><option value="empty">Start with an empty draft</option>
+            <option value="conditional">Decision and fallback</option><option value="revision">Needs revision</option>
+            <option value="continuation">Not attempted · continuation</option><option value="processing">Stale context</option>
+          </select></label>
+          <label>Open surface<select id="surface"><option value="">None</option><option value="tray:speak">Speak tray</option><option value="tray:act">Act tray</option><option value="tray:skill">Skill tray</option><option value="tray:move">Move tray</option>
+            <option value="overlay:inspect">Inspect configuration</option><option value="overlay:speak">Custom dialogue</option><option value="overlay:character">Character Access</option></select></label>
+          <label>Theme<select id="theme"></select></label>
+          <label>Viewport<select id="size"><option value="320x700">320 × 700</option><option value="375x812">375 × 812</option><option value="390x844" selected>390 × 844</option><option value="430x932">430 × 932</option></select></label>
+          <label>Text specimen<select id="text"><option value="100">Standard</option><option value="200">Enlarged</option></select></label>
+          <label>Housing ring<select id="ring"><option value="mechanical">Mechanical mounting ring</option><option value="existing">Previous ring</option><option value="none">No ring</option></select></label>
+          <label>Illumination<select id="lighting"><option value="focal">One Focal Cue</option><option value="off">Off</option><option value="all">All Accents</option></select></label>
+          <label class="switch"><input id="bounds" type="checkbox"> Show touch boundaries</label>
+        </div>
+        <div class="quick-links"><a id="open-workspace" href="screen.html?view=build">Open the portrait on its own</a><a href="../ui-05.3/index.html">UI-05.3 reference</a></div>
+      </div>
+      <div class="portrait-scroll"><iframe id="portrait-frame" width="390" height="844" title="Actual-size Narrative Workspace"></iframe></div>
+    </section>
+    <section class="review-section" id="die-study" aria-labelledby="die-title">
+      <div class="section-head">
+        <div><h2 id="die-title">Command Core roll states</h2><p>Read the same authority sequence with a D20 or a D6 + D8 pair.</p></div>
+        <label>Dice specimen<select id="dice-set"><option value="d20">D20</option><option value="pair">D6 + D8</option></select></label>
+      </div>
+      <div class="instrument-study" id="die-states"></div>
+      <div class="quick-links"><a href="core-contract.md">Layer provenance and future Animation Forge contract</a></div>
+    </section>
+    <section class="review-section" id="mounting" aria-labelledby="ring-title">
+      <div class="section-head"><div><h2 id="ring-title">Core mounting ring</h2><p>Compare the installed console at the same scale and lighting.</p></div></div>
+      <div class="ring-study">
+        <figure><a href="screen.html?view=build&amp;ring=existing"><img src="evidence/ring-existing.png" alt="Bright continuous rim behind the Core" width="390" height="147">Previous ring</a></figure>
+        <figure><a href="screen.html?view=build&amp;ring=none"><img src="evidence/ring-none.png" alt="Core seated directly in the chassis" width="390" height="147">No ring</a></figure>
+        <figure><a href="screen.html?view=build&amp;ring=mechanical"><img src="evidence/ring-mechanical.png" alt="Dark bearing with two muted fasteners" width="390" height="147">Mechanical mounting ring</a></figure>
+      </div>
+    </section>
+    <section class="review-section gate" id="review" aria-labelledby="gate-title">
+      <h2 id="gate-title">Interaction design review</h2>
+      <div class="quick-links">
+        <a href="README.md">Narrative Anchoring and interaction specification</a>
+        <a href="workflow.md">Player-visible workflow and sources</a>
+        <a href="evidence/QA.md">Portrait captures and visual QA</a>
+        <a href="approval.md">Owner review record</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
