@@ -15,7 +15,9 @@ for variant in geometry["variants"].values():
     assert verify(variant["positions"])==variant["coveragePercent"]
 
 vectors=rasters=0
-for part in manifest["parts"]:
+parts=manifest["parts"]+[p for variant in manifest["alternateShoulders"].values() for p in variant]
+assert len({part["id"] for part in parts})==len(parts)
+for part in parts:
     for asset in [*part["vectors"].values(),*part["material"].values()]:
         path=FITTED/asset["file"]
         assert sha256(path.read_bytes()).hexdigest()==asset["sha256"],path
@@ -37,4 +39,4 @@ for part in manifest["parts"]:
     assert sha256(wire.read_bytes()).hexdigest()==part["wireSha256"]
 
 print(f"Verified {vectors} registered SVG planes, {rasters} transparent sRGB textures, "
-      f"{len(manifest['parts'])} wireframes and monochrome partition masks.")
+      f"{len(parts)} wireframes and monochrome partition masks.")

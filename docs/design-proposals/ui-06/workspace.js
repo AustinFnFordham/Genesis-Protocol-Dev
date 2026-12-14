@@ -12,6 +12,7 @@
   const story = get("story-scroll");
   const rail = get("plan-scroll");
   const tray = get("context-tray");
+  const singlePane = Boolean(get("turn-anchor").closest(".workspace-switch"));
   const speakInstrument = dialogueStudy && get("speak-instrument");
   const defaultCommand = speakInstrument ? [...get("command-instrument").querySelectorAll("[data-command-default]")] : [];
   const editor = get("configure");
@@ -89,12 +90,20 @@
     const reading = mode !== "build";
     get("narrative").toggleAttribute("data-collapsed", !reading);
     get("sequencer").toggleAttribute("data-collapsed", mode === "reading");
+    if (singlePane) {
+      get("narrative").hidden=!reading;
+      get("sequencer").hidden=reading;
+      get("read-anchor").hidden=reading;
+      get("turn-anchor").hidden=!reading;
+    }
     story.inert = !reading;
     rail.inert = mode === "reading";
     if (dialogueStudy) {
-      get("read-anchor").setAttribute("aria-pressed", String(mode === "reading"));
-      get("turn-anchor").setAttribute("aria-pressed", String(mode === "build"));
-      get("expand-read").setAttribute("aria-pressed", String(mode === "expanded"));
+      if (!singlePane) {
+        get("read-anchor").setAttribute("aria-pressed", String(mode === "reading"));
+        get("turn-anchor").setAttribute("aria-pressed", String(mode === "build"));
+        get("expand-read").setAttribute("aria-pressed", String(mode === "expanded"));
+      }
       get("plan-action").hidden = !review || mode === "reading";
     } else {
       get("read-anchor").setAttribute("aria-pressed", String(reading));
@@ -309,7 +318,8 @@
   function renderPlan() {
     const y = mode === "reading" ? offsets.rail : rail.scrollTop;
     const count = groups.reduce((sum,group) => sum+group.steps.length,0);
-    get("draft-count").textContent = count ? "Draft · "+count : "No draft";
+    get("draft-count").textContent = singlePane ? count || "" : count ? "Draft · "+count : "No draft";
+    if (singlePane) get("turn-anchor").setAttribute("aria-label","Turn Sequencer"+(count ? " · "+count+" draft activities" : ""));
     get("plan-heading").textContent = review ? "Turn Plan Review" : "Turn Sequencer";
     get("plan-heading").tabIndex=-1;
     get("plan-kicker").textContent = review ? "Before submission" : "Draft";
@@ -368,25 +378,29 @@
   const trayButtons = {};
   let trayReturn;
   let speakOffsets;
+  let disposeCommand;
 
-  function commandConfiguration(dialogue) {
+  function commandConfiguration(configuration) {
     if (!speakInstrument) return;
+    const mounted=Boolean(configuration);
     const scrollers=[story,rail].filter(node=>!node.inert);
     const offsets=scrollers.map(node=>[node,node.scrollTop]);
-    pad.dataset.console=dialogue ? "dialogue" : "default";
-    for (const region of defaultCommand) region.hidden=dialogue;
-    speakInstrument.hidden=!dialogue;
+    pad.dataset.console=configuration || "default";
+    for (const region of defaultCommand) region.hidden=mounted;
+    speakInstrument.hidden=!mounted;
     for (const [node,position] of offsets) {
       const before=speakOffsets?.get(node);
-      node.scrollTop=!dialogue && before && Math.abs(position-before.mounted)<2 ? before.rest : position;
+      node.scrollTop=!mounted && before && Math.abs(position-before.mounted)<2 ? before.rest : position;
     }
-    speakOffsets=dialogue ? new Map(offsets.map(([node,rest])=>[node,{rest,mounted:node.scrollTop}])) : undefined;
+    speakOffsets=mounted ? new Map(offsets.map(([node,rest])=>[node,{rest,mounted:node.scrollTop}])) : undefined;
   }
 
   function closeTray(restore=true) {
     tray.hidden=true;
-    if (trayId === "speak" && speakInstrument) {
+    if (trayId && speakInstrument && !speakInstrument.hidden) {
       commandConfiguration(false);
+      disposeCommand?.();
+      disposeCommand=undefined;
       speakInstrument.replaceChildren();
     }
     if (trayId) trayButtons[trayId].setAttribute("aria-expanded","false");
@@ -406,18 +420,33 @@
     get("tray-seat").textContent=insertion ? "Insert in "+group.label : "Add to "+group.label;
     const choices=get("tray-choices");
     choices.replaceChildren();
-    if (speakInstrument && id === "speak") {
-      dialogueStudy.render({
-        container:speakInstrument, rows:spec.rows, partner:targetById("wick"),
+    if (speakInstrument) {
+      const shared={
+        container:speakInstrument, rows:spec.rows,
         placement:get("tray-seat").textContent,
         sequence:{number:groups.indexOf(group)+1,label:group.label},
-        add:item => addTrayChoice("speech",item,group),
-        configure:(item,trigger) => startEdit("speech",item.id,null,trigger),
-        write:trigger => startEdit("speech",null,null,trigger),
         back:() => closeTray()
-      });
-      commandConfiguration(true);
-      speakInstrument.querySelector(".dial-hit[aria-pressed=true], .reply-list-row[aria-pressed=true], .return-command").focus({preventScroll:true});
+      };
+      if (id === "speak") {
+        dialogueStudy.render({
+          ...shared, partner:targetById("wick"),
+          add:item => addTrayChoice("speech",item,group),
+          configure:(item,trigger) => startEdit("speech",item.id,null,trigger),
+          write:trigger => startEdit("speech",null,null,trigger)
+        });
+      } else {
+        disposeCommand=dialogueStudy.renderCommand({
+          ...shared, id, title:spec.title,
+          choose:(item,index,trigger) => {
+            const type=spec.types[index] || spec.types[0];
+            if (item.id === "inspect_cart") startEdit(type,item.id,null,trigger);
+            else addTrayChoice(type,item,group);
+          },
+          write:id === "act" ? trigger => startEdit("free",null,null,trigger) : undefined
+        });
+      }
+      commandConfiguration(id);
+      speakInstrument.querySelector(".return-command").focus({preventScroll:true});
       return;
     }
     for (const [index,item] of spec.rows.entries()) {
@@ -513,12 +542,12 @@
   }
 
   function reopenEditor(trigger) {
-    const mountedSpeech = speakInstrument && trayId === "speak";
-    editorReturn=trayId && !mountedSpeech ? trayButtons[trayId] : trigger;
-    if (!mountedSpeech) closeTray(false);
+    const mountedCommand = speakInstrument && trayId;
+    editorReturn=trayId && !mountedCommand ? trayButtons[trayId] : trigger;
+    if (!mountedCommand) closeTray(false);
     drawEditor();
     editor.showModal();
-    if (mountedSpeech) speakInstrument.inert=true;
+    if (mountedCommand) speakInstrument.inert=true;
     const selector = editor.hasAttribute("data-speech-study") ? "#config-words:not([readonly]), .speech-placement summary" : "select,textarea";
     get("activity-fields").querySelector(selector)?.focus({preventScroll:true});
   }
@@ -675,17 +704,23 @@
 
   for (const [index,[id,spec]] of Object.entries(trays).entries()) {
     const control=theme.key({label:spec.label,glyph:spec.glyph,side:index<2?"left":"right",action:event=>showTray(id,event.currentTarget)});
-    control.setAttribute("aria-controls",speakInstrument && id === "speak" ? "speak-instrument" : "context-tray");
+    control.setAttribute("aria-controls",speakInstrument ? "speak-instrument" : "context-tray");
     control.setAttribute("aria-expanded","false");
     trayButtons[id]=control;
     get(index<2?"left-wing":"right-wing").append(control);
   }
   get("left-wing").setAttribute("aria-label","Speech and action");
   get("right-wing").setAttribute("aria-label","Skills and movement");
-  get("read-anchor").addEventListener("click",() => {closeTray(false);changeMode("reading");renderPlan();});
-  get("turn-anchor").addEventListener("click",() => {closeTray(false);changeMode("build");renderPlan();});
+  get("read-anchor").addEventListener("click",() => {
+    closeTray(false); changeMode("reading"); renderPlan();
+    if (singlePane) get("turn-anchor").focus({preventScroll:true});
+  });
+  get("turn-anchor").addEventListener("click",() => {
+    closeTray(false); changeMode("build"); renderPlan();
+    if (singlePane) get("read-anchor").focus({preventScroll:true});
+  });
   if (dialogueStudy) {
-    get("expand-read").addEventListener("click",() => {closeTray(false); changeMode("expanded"); renderPlan();});
+    get("expand-read")?.addEventListener("click",() => {closeTray(false); changeMode("expanded"); renderPlan();});
     get("plan-action").addEventListener("click",() => {review=false; changeMode("build"); renderPlan();});
   } else {
     get("expand-read").addEventListener("click",() => {expandReading();renderPlan();});
@@ -727,7 +762,8 @@
     avatar.focus({preventScroll:true});
   });
 
-  const initialMode=["reading","build","expanded"].includes(params.get("view")) ? params.get("view") : "reading";
+  const availableModes=singlePane ? ["reading","build"] : ["reading","build","expanded"];
+  const initialMode=availableModes.includes(params.get("view")) ? params.get("view") : "reading";
   pad.dataset.workspace="reading";
   pad.dataset.density="world";
   changeMode(initialMode);

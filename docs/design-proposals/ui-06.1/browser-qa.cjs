@@ -36,13 +36,20 @@ function footprint() {
   };
   const command=document.querySelector(".command");
   const board=document.querySelector(".fitted-board");
+  const header=document.querySelector(".world-hud").getBoundingClientRect();
+  const world=document.querySelector(".world").getBoundingClientRect();
   return {
+    headerFits:header.bottom<=world.bottom && header.right<=world.right && header.left>=world.left,
+    storyHeight:document.querySelector("#narrative").getBoundingClientRect().height,
     command:box(command), stock:command.querySelectorAll("[data-command-default]:not([hidden]) button").length,
     board:board?box(board):null,
     core:board?box(board.querySelector(".fitted-core")):box(command.querySelector("#core .object-art")),
     targets:[...command.querySelectorAll(".fitted-hit")].map(box),
     native:[...command.querySelectorAll(".fitted-hit [data-socket]")].map(node=>({part:node.closest("button").dataset.position,plane:node.dataset.socket,box:box(node)})),
-    decorativePlate:!!command.querySelector(".assembly").getClientRects().length,
+    stockChassis:!!command.querySelector(":scope > .assembly").getClientRects().length,
+    fittedChassis:!!command.querySelector(".fitted-chassis .assembly")?.getClientRects().length,
+    storyVisible:!document.querySelector("#narrative").hidden,
+    turnVisible:!document.querySelector("#sequencer").hidden,
     safeBottom:innerHeight-(board?.getBoundingClientRect().bottom??innerHeight),
     reader:board?box(command.querySelector(".speak-reader")):null
   };
@@ -124,19 +131,22 @@ async function inspect(engine,browser,address) {
     const reference=await page.evaluate(footprint);
     await go({view:"reading"});
     const rest=await page.evaluate(footprint);
-    assert.deepEqual(rest.command,reference.command);
-    assert.deepEqual(rest.core,reference.core);
+    assert.equal(rest.command[2],reference.command[2]);
+    assert.deepEqual(rest.core.slice(2),reference.core.slice(2));
+    assert.ok(rest.command[3]<reference.command[3]);
+    assert.ok(rest.stockChassis && !rest.fittedChassis && rest.storyVisible && !rest.turnVisible && rest.headerFits);
     assert.equal(rest.stock,5);
     if(width===390) await capture("default");
     await open();
     const mounted=await page.evaluate(footprint);
     spec=await page.evaluate(()=>window.GenesisFittedAssets.parts);
     assert.equal(mounted.stock,0);
-    assert.equal(mounted.decorativePlate,false);
+    assert.ok(mounted.fittedChassis && !mounted.stockChassis && mounted.storyVisible && !mounted.turnVisible && mounted.headerFits);
+    assert.ok(mounted.storyHeight>215);
     assert.equal(mounted.targets.length,7);
     assert.ok(mounted.targets.every(rect=>rect[2]>=44 && rect[3]>=44),JSON.stringify(mounted.targets));
-    assert.ok(mounted.safeBottom>=23-.055,mounted.safeBottom);
-    assert.ok(Math.abs(mounted.reader[1]+mounted.reader[3]-mounted.board[1])<.07);
+    assert.ok(mounted.safeBottom>=10-.055,mounted.safeBottom);
+    assert.ok(Math.abs(mounted.reader[1]+mounted.reader[3]+8-mounted.board[1])<.08);
     assert.ok(Math.abs(mounted.core[0]+mounted.core[2]/2-width/2)<.6);
     const overlap=mounted.targets.some((a,i)=>mounted.targets.slice(i+1).some(b=>
       Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])>.06 &&
@@ -152,8 +162,8 @@ async function inspect(engine,browser,address) {
         JSON.stringify({entry,protected:part.protected,width}));
     }
     records.push({width,height,rest,mounted});
+    await page.evaluate(()=>document.activeElement.blur());
     if (width===390) {
-      await page.evaluate(()=>document.activeElement.blur());
       await capture("speak");
       await capture("assembly",".fitted-board");
       await capture("assembly-3x",".fitted-board","device");
@@ -192,9 +202,9 @@ async function inspect(engine,browser,address) {
   await open();
 
   await get('.fitted-hit[data-reply-id="'+publishedId.assertive+'"]').click();
-  assert.match(await get("#draft-count").innerText(),/15/);
+  assert.match(await get("#draft-count").textContent(),/15/);
   await role("Add reply").click();
-  assert.match(await get("#draft-count").innerText(),/16/);
+  assert.match(await get("#draft-count").textContent(),/16/);
   assert.equal(await get("#step-local-1 .original-words").textContent(),published[1].text);
   assert.equal(await get("#step-local-1").evaluate(node=>node.closest(".sequence-group").querySelector(".sequence-title strong").textContent),"Return to the barn");
 
@@ -229,12 +239,81 @@ async function inspect(engine,browser,address) {
   await editor.getByRole("button",{name:"Add reply",exact:true}).click();
   assert.equal(await get("#step-local-2 .original-words").textContent(),words);
 
-  await go({view:"build"});
-  for(const name of ["Act","Skill","Move"]) {
+  await go();
+  for (const {name,first,second,verb,count,file} of [
+    {name:"Act",first:"Holster the blaster pistol",second:"Signal Wick to stay close",
+      verb:"Add to turn",count:5,file:"act"},
+    {name:"Skill",first:"Inspect the welding equipment on the cart",second:"Study the sealed door of Silo Three",
+      verb:"Add to turn",count:4,file:"skill"},
+    {name:"Move",first:"Stay at the shed door",second:"To the door of Silo Three",
+      verb:"Add move",count:5,file:"move"}
+  ]) {
+    await go();
     await role(name).click();
-    assert.ok(await get(".tray-option").count()>0);
-    await role("Close").click();
+    const view=await page.evaluate(footprint);
+    assert.equal(view.stock,0);
+    assert.ok(view.fittedChassis && !view.stockChassis && view.storyVisible && !view.turnVisible);
+    assert.equal(view.targets.length,count);
+    assert.ok(view.targets.every(rect=>rect[2]>=44 && rect[3]>=44));
+    assert.equal(await get(".fitted-board").getAttribute("data-positions"),"4");
+    assert.equal(await get(".contextual-preview strong").textContent(),first);
+    await role(second).click();
+    assert.equal(await get(".contextual-preview strong").textContent(),second);
+    await page.evaluate(()=>document.activeElement.blur());
+    await capture(file);
+    await role(verb).click();
+    assert.equal(await get("#step-local-1 summary h4").textContent(),second);
+    assert.ok(!(await page.evaluate(footprint)).storyVisible);
+    assert.ok((await page.evaluate(footprint)).turnVisible);
+    assert.ok((await page.evaluate(footprint)).headerFits);
+    if (name==="Move") await capture("sequencer");
+    await role("Narrative").click();
+    assert.ok((await page.evaluate(footprint)).storyVisible);
+    assert.ok(!(await page.evaluate(footprint)).turnVisible);
   }
+  await role("Skill").click();
+  await role("Configure").click();
+  assert.ok(await editor.isVisible());
+  await page.keyboard.press("Escape");
+  await editor.waitFor({state:"hidden"});
+  assert.ok(await get(".contextual-deck").isVisible());
+  await page.waitForFunction(()=>document.activeElement.matches(".contextual-deck .fitted-core"));
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(()=>document.activeElement.textContent==="Skill");
+
+  await role("Act").click();
+  await role("Write an intention").click();
+  await role("Write").click();
+  assert.ok(await editor.isVisible());
+  await page.keyboard.press("Escape");
+  await editor.waitFor({state:"hidden"});
+  await back();
+
+  await page.setViewportSize({width:430,height:932});
+  await go();
+  await page.evaluate(()=>{
+    const host=document.createElement("div");
+    host.id="test-dense-board";
+    host.style.cssText="position:absolute;inset:0 0 auto;z-index:9;background:#152024";
+    document.querySelector("main").append(host);
+    window.GenesisDialogueStudy.renderCommand({
+      container:host,id:"act",title:"Nearby activities",
+      rows:window.WorkspaceFixture.options.slice(0,8),choose(){},back(){}
+    });
+  });
+  const dense=get("#test-dense-board");
+  await dense.locator('.fitted-board[data-positions="8"]').waitFor();
+  const denseTargets=dense.locator(".fitted-hit");
+  assert.equal(await denseTargets.count(),9);
+  const heights=await denseTargets.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+  assert.ok(heights.every(height=>height>=44),JSON.stringify(heights));
+  await page.setViewportSize({width:320,height:700});
+  await dense.locator('.fitted-board[data-positions="6"]').waitFor();
+  assert.equal(await denseTargets.count(),7);
+  await dense.getByRole("button",{name:"Page 2"}).click();
+  assert.equal(await denseTargets.count(),3);
+  await dense.getByRole("button",{name:"All options ↗"}).click();
+  assert.equal(await dense.locator(".reply-list-row").count(),8);
 
   await page.setViewportSize({width:320,height:700});
   await go({tray:"speak",text:"200"});
@@ -267,7 +346,12 @@ async function inspect(engine,browser,address) {
 
   await page.setViewportSize({width:1100,height:920});
   await go({},"ui-06.1/index.html");
-  await page.frameLocator("#portrait-frame").locator(".fitted-board").waitFor();
+  const portrait=page.frameLocator("#portrait-frame");
+  await portrait.getByRole("button",{name:"Speak",exact:true}).waitFor();
+  await get("#surface").selectOption("act");
+  await portrait.locator('.contextual-deck[data-command="act"]').waitFor();
+  await get("#surface").selectOption("sequencer");
+  await portrait.locator("#sequencer").waitFor();
   assert.equal(await get(".endpoint-pair img").count(),2);
   await capture("comparison",".endpoint-pair");
   await get("#geometry-count").selectOption("8");
@@ -277,7 +361,7 @@ async function inspect(engine,browser,address) {
   assert.match(await get("#wireframe-image").getAttribute("src"),/core\/wireframe/);
   assert.deepEqual(errors,[]);
   await context.close();
-  return {engine,version:browser.version(),records,placements,contrast,verifiedFlows:["fitted reply","published configuration","custom speech","existing other trays"]};
+  return {engine,version:browser.version(),records,placements,contrast,verifiedFlows:["fitted reply","published configuration","custom speech","fitted Act, Skill and Move", "dedicated Sequencer"]};
 }
 
 (async () => {

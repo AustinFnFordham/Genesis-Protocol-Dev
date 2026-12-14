@@ -30,6 +30,7 @@
       <img class="foreground" src="../ui-05/art/aero-standing-v2.webp" alt="Aero, in graphite robes">
       <div class="atmosphere" aria-hidden="true"></div>
       <div class="world-hud"><p class="where">Hask Meadow</p>
+        <div class="hud-actions">
         <button type="button" class="telemetry avatar-entry" id="avatar" data-touch="Character access"
           aria-haspopup="dialog" aria-controls="character-access" aria-expanded="false"
           aria-label="Aero, character access · HP 42 of 58 · Force 3 of 5">
@@ -37,12 +38,17 @@
           <span><strong>Aero</strong><span class="resource-line"><span>HP 42/58</span><span>Force 3/5</span></span></span>
           <span class="avatar-chevron" aria-hidden="true">⌄</span>
         </button>
+        <nav class="workspace-switch" aria-label="Workspace">
+          <button type="button" id="read-anchor" data-touch aria-controls="narrative" aria-label="Narrative" title="Narrative" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v13m0-13c-2-2-6-2-9-1v13c3-1 7-1 9 1m0-13c2-2 6-2 9-1v13c-3-1-7-1-9 1"/></svg>
+          </button>
+          <button type="button" id="turn-anchor" data-touch aria-controls="sequencer" aria-label="Turn Sequencer" title="Turn Sequencer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 5h1v2H4zM4 11h1v2H4zM4 17h1v2H4z"/></svg>
+            <span id="draft-count" aria-hidden="true"></span>
+          </button>
+        </nav>
+        </div>
       </div>
-      <nav class="narrative-anchor" aria-label="Workspace regions">
-        <button type="button" id="read-anchor" data-touch aria-controls="narrative">Narrative</button>
-        <button type="button" id="expand-read" data-touch aria-controls="narrative sequencer" aria-label="Split view · expanded narrative and compact turn">Split</button>
-        <button type="button" id="turn-anchor" data-touch aria-controls="sequencer"><span>Turn</span><span id="draft-count"></span></button>
-      </nav>
       <div class="world-title"><h1 id="place-title">The watch post</h1></div>
     </section>
     <section class="workbench workspace-planes" aria-label="Narrative and draft">

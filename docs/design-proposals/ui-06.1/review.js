@@ -3,9 +3,9 @@
 (() => {
   const get=id=>document.getElementById(id);
   const captions={
-    4:"Four positions give generous touch targets and leave two Speak choices outside the chassis.",
+    4:"Four positions give Act, Skill and Move room for their shorter option sets.",
     6:"Six positions seat every published approach and Own words. The shortest side target is 45.95 CSS px at 320 px.",
-    8:"Eight positions use the same chassis for comparison. Short targets fall to 33.64 CSS px at 320 px."
+    8:"Eight positions suit dense menus on wide phones. Narrow phones page dense menus through six fitted positions."
   };
   const parts=window.GenesisFittedAssets.parts;
   for (const [key,palette] of Object.entries(window.GenesisConsoleArt.tokens.palettes)) {
@@ -20,7 +20,9 @@
     const params=new URLSearchParams();
     for (const id of ["theme","text","layer"]) params.set(id,get(id).value);
     const surface=get("surface").value;
-    if (surface!=="workspace") params.set("tray","speak");
+    if (["speak","act","skill","move"].includes(surface)) params.set("tray",surface);
+    if (["list","custom"].includes(surface)) params.set("tray","speak");
+    if (surface==="sequencer") params.set("view","build");
     if (surface==="list") params.set("replies","list");
     if (surface==="custom") params.set("overlay","speak");
     if (get("bounds").checked) params.set("bounds","1");

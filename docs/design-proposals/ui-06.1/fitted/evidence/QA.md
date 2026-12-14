@@ -1,27 +1,27 @@
-# Fitted Speak console visual QA
+# Fitted Command Console visual QA
 
-[Default and Speak at 390 × 844 CSS px](comparison.png) · [Assembly at 3×](assembly-3x.png) · [Playwright measurements](browser-metrics.json)
+[Default and Speak at 390 × 844](comparison.png) · [Act](act.png) · [Skill](skill.png) · [Move](move.png) · [Turn Sequencer](sequencer.png)
 
-## Geometry and finish
+## Narrative and composition
 
-Reviewed the monochrome assemblies and their exploded and registered variants before applying material. The paired top and bottom shoulder cuts follow the Core diagonals. Matching rows carry the same silhouette and visual mass on both sides. The six-position study uses 87.21% of the master canvas and keeps the smallest side hit area at about 45.95 CSS px at a 320 px viewport. The mid-row and diagonal seams measure 4 and 4.5 px respectively at the 390 px reference. Compared with the four- and eight-position studies, the six-position family fits all five published approaches and Own words while maintaining the 44 px target threshold. [Assembly studies](../../README.md#geometry-gate)
+The narrative owns the full framed reading region. The Turn Sequencer opens in its own framed workspace from the small corner button beside Character Access. At 320 px the header still fits and Speak leaves more than 215 px for the narrative frame. The original scene art and warm scene grade carry across the interface themes. [320 px Speak portrait](speak-320.png) · [Default portrait](default.png)
 
-Viewed the assembled finish at actual size and at 3× beside the stock console. The ceramic grain and upper-left bevel lighting are consistent across corresponding contours. Each key contributes a portion of the perimeter. The recessed reading faces, thin trim and contact shadow give the keys depth while keeping the native glyphs and labels visually seated. The Core retains the strongest silhouette and the selected key gains the clearest state cue. Physical material fidelity remains part of owner review. [1× assembled surface](assembly.png) · [Bevel](layer-bevel.png) · [Material](layer-material.png) · [Emitter mask](layer-illumination.png) · [Native registration](layer-native.png)
+Each of the four contextual keys replaces the default console face. The tapered shoulder, centerline and lower lip continue through every state. Act, Skill and Move use four positions. Speak retains the six complementary controls with its native reply readout mounted directly above. Skill’s vacant fourth position is physically present and inactive. The stock controls return on Back or Escape. [Assembled Speak surface at 3×](assembly-3x.png) · [Housing, material and mask geometry](../../README.md#geometry-gate)
+
+The eight-position assembly uses the same Core and is available for dense menus at widths of at least 420 px. The browser harness mounts eight existing fixture choices to exercise that rule independently of the live specimen’s published menus. At 320 px the same set switches to a paged six-position assembly. All options lists the complete set at either width.
 
 ## Browser verification
 
-Desktop WebKit 26.4 and Edge 159.0.4402.55 passed the mobile-profile checks at 320 × 700, 375 × 812, 390 × 844 and 430 × 932 CSS px. Seven hit rectangles meet 44 × 44 CSS px and do not overlap. Glyph and label ink lies within the registered envelopes. The Core stays centered, the preview lands directly above the assembly, and the bottom inset honors the 23 px baseline and a simulated 34 px inset. Returning to the default console restores the original geometry, focus and workspace scroll. [320 px portrait](speak-320.png) · [Default portrait](default.png) · [Speak portrait](speak.png)
+Desktop WebKit 26.4 and Edge 159.0.4402.55 exercised 320 × 700, 375 × 812, 390 × 844 and 430 × 932 CSS px. The Speak target rectangles clear 44 × 44 CSS px, remain independent and contain the native glyph and label within the protected registration envelopes. The rim uses a 10 px baseline at the bottom and honors both the actual safe-area environment value and the modeled 34 px inset. The framed story holds its scroll position across command changes. Returning from the Turn Sequencer restores the reading workspace.
 
-Published text was compared verbatim in focus, All replies, configuration and insertion. Checks covered direct placement in the active sequence, optional written configuration, preservation of unrestricted custom speech including whitespace, conditions and placement, and access to existing Act, Skill and Move trays. The enlarged-text fixture uses the complete, scrollable expanded list at 320 px. [Expanded replies](all-replies.png) · [Configuration](configure.png) · [Own words](own-words.png) · [Enlarged text](enlarged-320.png)
+Checks covered complete published replies, direct insertion into the active sequence, editor configuration, restoration of unrestricted custom speech and placement, keyboard return focus, fitted Act and Move insertion, Skill configuration, and eight-position paging on resize. [Published replies](all-replies.png) · [Configuration](configure.png) · [Own words](own-words.png) · [Enlarged text](enlarged-320.png)
 
-Contrast was sampled at 390 px in all four assembled themes. The harness held layout fixed, suppressed native ink, and compared its computed foreground to every rendered background pixel in each visible ink rectangle. The lowest measured ratios across both engines were 6.57:1 for text and 4.30:1 for glyphs. The acceptance thresholds were 4.5:1 and 3:1 respectively.
+Contrast sampling held the layout fixed and measured computed native ink against the rendered background across the four assembled themes at 390 px. Each engine enforced 4.5:1 for text and 3:1 for glyphs. [Measurements](browser-metrics.json) · [Default](theme-default.png) · [Cool](theme-cool.png) · [Warm](theme-warm.png) · [Monochrome](theme-mono.png)
 
-Themes reuse every plane’s geometry and keep the environment grade fixed. [Default](theme-default.png) · [Cool](theme-cool.png) · [Warm](theme-warm.png) · [Monochrome](theme-mono.png)
+## Export and provenance
 
-## Export and provenance verification
+The Forge verifies 152 registered SVG planes, 38 transparent sRGB material PNGs at 2× and 3×, and 19 matching wireframes. The four-, six- and eight-position shapes use the same qualified graphite coupon, coordinate system and Core. This revision reuses the original Genesis chassis styling and environmental artwork. [Asset manifest](../asset-manifest.json) · [Reference record](../reference-record.json) · [Isolated bevel](layer-bevel.png) · [Isolated emitter](layer-illumination.png) · [Native sockets](layer-native.png)
 
-The Forge verified 56 registered SVG planes, 14 transparent straight-alpha sRGB PNGs at 2× and 3×, seven matched wireframes and the monochrome partition masks. Standalone plane files share a 390 × 184 viewBox and contain no native text. Runtime and export use the same contours and plane order. Scaling is uniform and requires no slicing. Geometry, qualified material inputs, reference digests, output hashes and content sockets are recorded. [Asset manifest](../asset-manifest.json) · [Reference record](../reference-record.json)
+## Remaining review
 
-## Remaining owner gates
-
-Review the physical iPhone portrait fit and trim under Safari, including true safe-area insets and sunlight legibility. Verify VoiceOver order and announcements, text enlargement with device settings, touch reach and focus restoration. The owner’s fitted geometry and manufacturing review is pending. Release promotion requires a separate decision. [Owner record](../../approval.md)
+Physical iPhone Safari and VoiceOver checks remain pending, including actual insets, touch reach and reading order. The fitted geometry and visual finish await review. Release promotion is a separate decision. [Owner record](../../approval.md)
