@@ -367,12 +367,20 @@
   };
   const trayButtons = {};
   let trayReturn;
+  let speakOffsets;
 
   function commandConfiguration(dialogue) {
     if (!speakInstrument) return;
+    const scrollers=[story,rail].filter(node=>!node.inert);
+    const offsets=scrollers.map(node=>[node,node.scrollTop]);
     pad.dataset.console=dialogue ? "dialogue" : "default";
     for (const region of defaultCommand) region.hidden=dialogue;
     speakInstrument.hidden=!dialogue;
+    for (const [node,position] of offsets) {
+      const before=speakOffsets?.get(node);
+      node.scrollTop=!dialogue && before && Math.abs(position-before.mounted)<2 ? before.rest : position;
+    }
+    speakOffsets=dialogue ? new Map(offsets.map(([node,rest])=>[node,{rest,mounted:node.scrollTop}])) : undefined;
   }
 
   function closeTray(restore=true) {
@@ -402,6 +410,7 @@
       dialogueStudy.render({
         container:speakInstrument, rows:spec.rows, partner:targetById("wick"),
         placement:get("tray-seat").textContent,
+        sequence:{number:groups.indexOf(group)+1,label:group.label},
         add:item => addTrayChoice("speech",item,group),
         configure:(item,trigger) => startEdit("speech",item.id,null,trigger),
         write:trigger => startEdit("speech",null,null,trigger),

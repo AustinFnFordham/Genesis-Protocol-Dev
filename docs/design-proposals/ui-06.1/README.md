@@ -1,24 +1,39 @@
-# UI-06.1 · Transformable Command Console
+# UI-06.1 · Precision-Fitted Command Console
 
-[Compare the default and Speak endpoints](index.html) · [Portrait captures and browser QA](evidence/transform/QA.md) · [Owner review](approval.md)
+[Open the review Explorer](index.html) · [Portraits and visual QA](fitted/evidence/QA.md) · [Owner review](approval.md)
 
-The owner approved the visual direction of the newly manufactured dialogue dial and clarified its placement. The dial now occupies the same bottom-mounted assembly as the four default controls. The two endpoints use the same scene and initial draft.
+The supplied detail and full portrait determine the spatial arrangement. Six surrounding components form the silhouette, with a central octagonal Core, complementary shoulders, and three evenly distributed control positions per side. The approved Genesis kit supplies materials, finish, typography and illumination behavior. The references contribute geometry and proportions; their artwork is outside the runtime.
 
-| Endpoint | Physical and interactive layers |
-| --- | --- |
-| Default | The established bottom housing, raised Facet Core, and Speak, Act, Skill and Move keys. Its original geometry remains the comparison baseline. |
-| Speak | The housing extends upward to hold the same registered radial artwork. The central bearing uses the existing Facet Core geometry at the scale of the dial and carries Wick’s identity. The complete focused reply reads directly above the assembly. Back, Write own, Configure and Add reply form its upper control rail. |
+## Geometry gate
 
-The shared assembly still touches the viewport bottom. The standard controls are hidden and absent from tab order while Speak is active. A fitted receiver, connected side braces and a central spine carry the dial into the console perimeter. The selected segment retains its independent illumination and pressed state. The native list remains available in Speak, with the same Core and Add controls. The mounted Facet Ring is the review lead and the Lantern Arc remains available in the Explorer.
+All studies use a 390 × 184 CSS px reference with axes at x = 195 and y = 92. Horizontal seams are 4 px. The side plates follow a 4.5 px offset of the finished Core contour, including both diagonals. The top and bottom corners complete the silhouette. Congruent left and right contours and measured content envelopes are generated before any material is applied.
 
-## Workspace behavior
+| Study | Silhouette | Boundaries | Exploded | Native registration |
+| --- | --- | --- | --- | --- |
+| Four side positions | [Assembled](fitted/studies/4-assembled.svg) | [Seams](fitted/studies/4-seams.svg) | [Exploded](fitted/studies/4-exploded.svg) | [Areas](fitted/studies/4-registration.svg) |
+| Six side positions | [Assembled](fitted/studies/6-assembled.svg) | [Seams](fitted/studies/6-seams.svg) | [Exploded](fitted/studies/6-exploded.svg) | [Areas](fitted/studies/6-registration.svg) |
+| Eight side positions | [Assembled](fitted/studies/8-assembled.svg) | [Seams](fitted/studies/8-seams.svg) | [Exploded](fitted/studies/8-exploded.svg) | [Areas](fitted/studies/8-registration.svg) |
 
-Speak changes the command composition within the existing workspace. It leaves the scene, active sequence, draft and current reply choice in place. Back or Escape restores the original console and focus returns to Speak. The selected published wording is visible for preview. Add reply inserts that one response into the active sequence or explicit insertion position and opens the draft. Write own and Configure retain the existing manufactured overlay and local draft state. Dismissing an editor returns to the mounted dialogue configuration and its invoking control.
+Four positions have comfortable target height but cannot seat all five approaches and Own words. Six fills 87.21% of the full reference canvas, including the usable geometry around the Core, and provides a 45.95 px shortest side target at the 320 px viewport. Eight reduces that target to 33.64 px. Six proceeded to detailed manufacturing. Exploded sheets translate the parts without scaling or rotating them. The browser lab exposes a native-sized wireframe and protected glyph and label sockets for every manufactured part. [Assembly data](fitted/geometry.json)
 
-## Registration for the future Animation Forge
+## Asset manufacturing
 
-This milestone defines two static endpoints. The housing, mechanical mounting layers, Core, radial segment masks, touch envelopes, partner identity and native response preview are separate planes. The shared alignment datum is the centerline of the installed housing. Keep the functional boundary between the reading strip and console clear at every supported viewport. The smaller Core face in the dialogue bearing uses the same geometry, material and theme sources.
+The Forge generates original contours, two nested bevel levels, ceramic surfaces, recessed reading planes, restrained oxide-metal trim, contact shadows and independent emitter, focus and selection planes. Each component shares the registered coordinate frame. Native glyph, label and hit rectangles sit inside the exact protected regions. The label plane never mirrors. The material ramps use the same upper-left assembly light on both sides.
 
-A future transition contract can bind endpoint geometry, a stable mode owner, exit and focus targets, safe-area limits, and a reduced-motion direct swap. It should transfer interaction ownership exactly once. Dialogue, contextual activities, skills, movement, sequence manipulation, authorized dice, combat and resolution are possible future configurations of the same instrument. Only the default and Speak endpoints are in this review. [Layer provenance](manifest.json) · [Existing Core animation input proposal](../ui-06/core-contract.md)
+The retained UI-01 ComfyUI graphite coupon supplies ceramic micrograin through the existing high-pass harvest routine. Its source never determines an outline, bevel or mask. The precision outlines and thin metal glints are manufactured deterministically. The grain is exported separately at 2× and 3× as transparent sRGB PNG; paint, structure and state use reusable SVG planes with the shared theme tokens. No additional generation pass was needed. [Asset manifest](fitted/asset-manifest.json) · [Qualified UI-01 run](../ui-01/proof/run-record.json) · [Source and reference record](fitted/reference-record.json)
 
-The earlier independently floating Speak composition is retained in the prior review commit and its historical captures. The radial artwork, native approaches, and authoritative fixture wording carry forward. [Prior Speak evidence](evidence/QA.md)
+## Installed Speak
+
+The default console remains the reference. Speak replaces that arrangement within the same bottom-mounted position. Five published approaches plus Own words form the actual perimeter; there is no shaped platform beneath the controls. The Core performs Add reply and retains Wick’s identity. Back, Configure, All replies and the sequence remain in the native reader immediately above the assembly. The full published wording, unrestricted speech, optional placement and conditions continue through the existing draft flow.
+
+The registered family can fit later contextual configurations through the same attachment and content contracts. This review delivers the static fitted Speak endpoint. [Current side-by-side view](index.html) · [Prior rejected transform record](evidence/transform/QA.md)
+
+## Reproduce the manufacturing pack
+
+From this directory, use the existing Python/Pillow environment for the geometry, Forge export and verification.
+
+~~~powershell
+python fitted/forge/geometry.py
+python fitted/forge/manufacture.py
+python fitted/forge/verify.py
+~~~
