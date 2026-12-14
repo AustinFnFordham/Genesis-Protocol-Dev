@@ -12,6 +12,8 @@
   const story = get("story-scroll");
   const rail = get("plan-scroll");
   const tray = get("context-tray");
+  const speakInstrument = dialogueStudy && get("speak-instrument");
+  const defaultCommand = speakInstrument ? [...get("command-instrument").querySelectorAll("[data-command-default]")] : [];
   const editor = get("configure");
   const art = (key, options) => sample(assets.get(key), options);
   const icon = name => actionIcon(name, "pad-icon");
@@ -366,8 +368,19 @@
   const trayButtons = {};
   let trayReturn;
 
+  function commandConfiguration(dialogue) {
+    if (!speakInstrument) return;
+    pad.dataset.console=dialogue ? "dialogue" : "default";
+    for (const region of defaultCommand) region.hidden=dialogue;
+    speakInstrument.hidden=!dialogue;
+  }
+
   function closeTray(restore=true) {
     tray.hidden=true;
+    if (trayId === "speak" && speakInstrument) {
+      commandConfiguration(false);
+      speakInstrument.replaceChildren();
+    }
     if (trayId) trayButtons[trayId].setAttribute("aria-expanded","false");
     trayId="";
     if (restore) trayReturn?.focus({preventScroll:true});
@@ -385,15 +398,17 @@
     get("tray-seat").textContent=insertion ? "Insert in "+group.label : "Add to "+group.label;
     const choices=get("tray-choices");
     choices.replaceChildren();
-    tray.toggleAttribute("data-speak-study", Boolean(dialogueStudy && id === "speak"));
-    if (dialogueStudy && id === "speak") {
+    if (speakInstrument && id === "speak") {
       dialogueStudy.render({
-        container:choices, rows:spec.rows, partner:targetById("wick"),
+        container:speakInstrument, rows:spec.rows, partner:targetById("wick"),
+        placement:get("tray-seat").textContent,
         add:item => addTrayChoice("speech",item,group),
         configure:(item,trigger) => startEdit("speech",item.id,null,trigger),
-        write:trigger => startEdit("speech",null,null,trigger)
+        write:trigger => startEdit("speech",null,null,trigger),
+        back:() => closeTray()
       });
-      revealTray(choices);
+      commandConfiguration(true);
+      speakInstrument.querySelector(".dial-hit[aria-pressed=true], .reply-list-row[aria-pressed=true], .return-command").focus({preventScroll:true});
       return;
     }
     for (const [index,item] of spec.rows.entries()) {
@@ -489,10 +504,12 @@
   }
 
   function reopenEditor(trigger) {
-    editorReturn=trayId ? trayButtons[trayId] : trigger;
-    closeTray(false);
+    const mountedSpeech = speakInstrument && trayId === "speak";
+    editorReturn=trayId && !mountedSpeech ? trayButtons[trayId] : trigger;
+    if (!mountedSpeech) closeTray(false);
     drawEditor();
     editor.showModal();
+    if (mountedSpeech) speakInstrument.inert=true;
     const selector = editor.hasAttribute("data-speech-study") ? "#config-words:not([readonly]), .speech-placement summary" : "select,textarea";
     get("activity-fields").querySelector(selector)?.focus({preventScroll:true});
   }
@@ -617,6 +634,7 @@
   });
 
   editor.addEventListener("close",() => {
+    if (speakInstrument) speakInstrument.inert=false;
     if (!saving) {
       renderPlan();
       if (editorReturn?.isConnected) editorReturn.focus({preventScroll:true});
@@ -648,7 +666,7 @@
 
   for (const [index,[id,spec]] of Object.entries(trays).entries()) {
     const control=theme.key({label:spec.label,glyph:spec.glyph,side:index<2?"left":"right",action:event=>showTray(id,event.currentTarget)});
-    control.setAttribute("aria-controls","context-tray");
+    control.setAttribute("aria-controls",speakInstrument && id === "speak" ? "speak-instrument" : "context-tray");
     control.setAttribute("aria-expanded","false");
     trayButtons[id]=control;
     get(index<2?"left-wing":"right-wing").append(control);
@@ -671,7 +689,7 @@
   }
   get("close-tray").addEventListener("click",() => closeTray());
   get("close-configure").addEventListener("click",() => editor.close());
-  tray.addEventListener("keydown",event => {
+  for (const surface of [tray,speakInstrument].filter(Boolean)) surface.addEventListener("keydown",event => {
     if (event.key === "Escape") {event.preventDefault();closeTray();}
   });
 
@@ -704,6 +722,7 @@
   pad.dataset.workspace="reading";
   pad.dataset.density="world";
   changeMode(initialMode);
+  commandConfiguration(false);
   renderPlan();
   if (params.has("tray") && trays[params.get("tray")]) trayButtons[params.get("tray")].click();
   if (params.get("overlay") === "inspect") startEdit("action","inspect_cart",null,trayButtons.skill);

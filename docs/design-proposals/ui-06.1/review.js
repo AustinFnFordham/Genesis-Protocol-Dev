@@ -13,7 +13,10 @@
     const surface=get("surface").value;
     if (surface==="radial" || surface==="list") params.set("tray","speak");
     if (surface==="list") params.set("replies","list");
-    if (surface==="custom") params.set("overlay","speak");
+    if (surface==="custom") {
+      params.set("tray","speak");
+      params.set("overlay","speak");
+    }
     if (get("bounds").checked) params.set("bounds","1");
     const href="screen.html?"+params;
     const frame=get("portrait-frame");

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="dark">
-  <title>Genesis Protocol · Threshold · Speak Review</title>
+  <title>Genesis Protocol · Threshold · Transformable Command Console</title>
   <link rel="stylesheet" href="../ui-01/explorer.css">
   <link rel="stylesheet" href="../ui-03/objects.css">
   <link rel="stylesheet" href="../ui-05/datapad.css">
@@ -70,12 +70,13 @@
       </header>
       <div class="pane-scroll" id="tray-choices" tabindex="0"></div>
     </section>
-    <section class="command" aria-label="Adaptive command console">
+    <section class="command" id="command-instrument" aria-label="Command console">
       <div class="assembly" aria-hidden="true"></div>
       <div class="mount-ring" aria-hidden="true"></div>
-      <div class="access-wing access-left" id="left-wing" aria-label="Left contextual keys"></div>
-      <div class="core-seat"><div class="core-control" id="core"></div></div>
-      <div class="access-wing access-right" id="right-wing" aria-label="Right contextual keys"></div>
+      <div data-command-default class="access-wing access-left" id="left-wing" aria-label="Left contextual keys"></div>
+      <div data-command-default class="core-seat"><div class="core-control" id="core"></div></div>
+      <div data-command-default class="access-wing access-right" id="right-wing" aria-label="Right contextual keys"></div>
+      <div id="speak-instrument" hidden></div>
     </section>
     <dialog class="character-access" id="character-access" aria-labelledby="character-title">
       <div class="character-housing" aria-hidden="true">

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Genesis Design System · Speak Review</title>
+  <title>Genesis Design System · Transformable Command Console</title>
   <link rel="stylesheet" href="../ui-01/explorer.css">
   <link rel="stylesheet" href="../ui-05.2/review.css">
   <link rel="stylesheet" href="review.css">
@@ -15,40 +15,42 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="shell masthead">
     <a class="brand" href="../ui-01/explorer.html"><span aria-hidden="true">◇</span> Genesis Design System</a>
-    <nav aria-label="Speak review"><a href="#workspace">Portrait</a><a href="#alternatives">Alternatives</a><a href="#review">Review gate</a></nav>
+    <nav aria-label="Console review"><a href="#endpoints">Default and Speak</a><a href="#workspace">Interactive portrait</a><a href="#review">Review gate</a></nav>
   </header>
   <main class="shell" id="main">
-    <section class="portrait-review" id="workspace" aria-labelledby="review-title">
+    <section class="review-section endpoint-section" id="endpoints" aria-labelledby="review-title">
+      <p class="fixture-name">Hask Meadow · The watch post</p>
+      <h1 id="review-title">Transformable<br>Command Console</h1>
+      <p class="review-intro">The same bottom assembly holds the four command keys at rest and Wick’s dialogue dial in Speak. Both endpoints use the same 390 × 844 portrait.</p>
+      <div class="endpoint-scroll">
+        <div class="endpoint-pair">
+          <figure><a href="screen.html"><img width="390" height="844" src="evidence/transform/default.png" alt="Default Datapad with Speak, Act, Skill and Move around the central Command Core"></a><figcaption>Default</figcaption></figure>
+          <figure><a href="screen.html?tray=speak"><img width="390" height="844" src="evidence/transform/ring.png" alt="Speak configuration with Wick seated in the Core, five response approaches around it, and full reply wording above"></a><figcaption>Speak · Facet Ring</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="portrait-review review-section" id="workspace" aria-labelledby="trial-title">
       <div class="review-copy">
-        <p class="fixture-name">Hask Meadow · Wick</p>
-        <h1 id="review-title">Speak at the<br>watch post</h1>
-        <p class="review-intro">Choose an approach to read Aero’s complete reply. Add it to the active sequence, or write a line of your own.</p>
+        <h2 id="trial-title">Try the reconfiguration</h2>
+        <p class="review-intro">Activate Speak from the console. Choose a facet to preview the full line, then add the reply, configure it, or return with Back.</p>
         <div class="controls">
-          <label>Dialogue candidate<select id="dial"><option value="ring">Facet Ring</option><option value="arc">Lantern Arc</option></select></label>
-          <label>Starting surface<select id="surface"><option value="radial">Dialogue dial</option><option value="list">All replies</option><option value="custom">Custom dialogue</option><option value="workspace">Workspace</option></select></label>
+          <label>Starting configuration<select id="surface"><option value="workspace">Default</option><option value="radial">Speak</option><option value="list">All replies</option><option value="custom">Custom speech</option></select></label>
+          <label>Dialogue dial<select id="dial"><option value="ring">Facet Ring</option><option value="arc">Lantern Arc</option></select></label>
           <label>Theme<select id="theme"></select></label>
           <label>Viewport<select id="size"><option value="320x700">320 × 700</option><option value="375x812">375 × 812</option><option value="390x844" selected>390 × 844</option><option value="430x932">430 × 932</option></select></label>
           <label>Text specimen<select id="text"><option value="100">Standard</option><option value="200">Enlarged</option></select></label>
           <label>Layer inspection<select id="layer"><option value="assembled">Assembled</option><option value="emission">Emitter masks</option><option value="native">Native labels and targets</option></select></label>
           <label class="switch"><input id="bounds" type="checkbox"> Show touch boundaries</label>
         </div>
-        <div class="quick-links"><a id="open-workspace" href="screen.html?tray=speak">Open the portrait on its own</a><a href="../ui-06/index.html">UI-06 workspace</a></div>
+        <div class="quick-links"><a id="open-workspace" href="screen.html">Open the portrait on its own</a><a href="../ui-06/index.html">UI-06 workspace</a></div>
       </div>
-      <div class="portrait-scroll"><iframe id="portrait-frame" width="390" height="844" title="Actual-size Speak specimen"></iframe></div>
-    </section>
-    <section class="review-section" id="alternatives" aria-labelledby="alternatives-title">
-      <div class="section-head"><div><h2 id="alternatives-title">Two ways to speak</h2><p>Same scene, same five published replies, same draft.</p></div></div>
-      <div class="dial-comparison">
-        <article><a href="screen.html?tray=speak&amp;dial=ring"><img width="390" height="844" src="evidence/ring.png" alt="Five facets around Wick with the selected Investigative reply below"></a><h3>Facet Ring</h3><p>All five approaches surround Wick. Every reply is visible as a position on the instrument.</p></article>
-        <article><a href="screen.html?tray=speak&amp;dial=arc"><img width="390" height="844" src="evidence/arc.png" alt="Four open fan blades above Wick and an explicit More replies button"></a><h3>Lantern Arc</h3><p>Four larger blades fan outward from Wick. More replies opens the remaining published choice.</p></article>
-        <article><a href="screen.html?tray=speak&amp;replies=list"><img width="390" height="844" src="evidence/list.png" alt="Expanded display of all five complete Wick replies"></a><h3>All replies</h3><p>The complete response set in source order, with a full-width touch target for each line.</p></article>
-      </div>
+      <div class="portrait-scroll"><iframe id="portrait-frame" width="390" height="844" title="Actual-size Transformable Command Console"></iframe></div>
     </section>
     <section class="review-section" id="review" aria-labelledby="gate-title">
-      <h2 id="gate-title">Speak design review</h2>
+      <h2 id="gate-title">Composition review</h2>
       <div class="quick-links">
         <a href="README.md">Interaction and layer specification</a>
-        <a href="evidence/QA.md">Actual-size captures and browser QA</a>
+        <a href="evidence/transform/QA.md">Actual-size captures and browser QA</a>
         <a href="approval.md">Owner review record</a>
       </div>
     </section>

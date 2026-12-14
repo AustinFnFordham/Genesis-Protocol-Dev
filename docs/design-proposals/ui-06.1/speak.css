@@ -23,54 +23,163 @@
 .expressive-workspace [hidden] { display:none; }
 .expressive-workspace .workspace-pane .pane-header { min-height:54px; }
 
-.context-tray[data-speak-study] {
-  max-height:min(470px, calc(100dvh - var(--command-height) - var(--selector-top) - 55px));
-  padding:3px 9px 0;
-  background:
-    linear-gradient(92deg,transparent 7%,var(--theme-metallic-dark) 7.4% 7.7%,transparent 8% 92%,
-      var(--theme-metallic-dark) 92.3% 92.6%,transparent 93%) 0 0 / 100% 5px no-repeat,
-    linear-gradient(180deg,var(--theme-material-base),var(--theme-reading-well) 26%,var(--theme-material-deep));
-  border:1px solid var(--theme-metallic-dark);
-  border-top:1px solid var(--theme-metallic-hi);
-  border-radius:12px 2px 0 0;
-  box-shadow:0 -9px 25px var(--theme-shadow-ambient), inset 0 0 0 2px var(--theme-material-black);
+.expressive-workspace[data-workspace][data-console="dialogue"] { --command-height:auto; }
+.expressive-workspace[data-console="dialogue"] .world-title h1 { font-size:clamp(19px,5.6cqw,24px); }
+.expressive-workspace[data-console="dialogue"] .world-title { bottom:4%; }
+.expressive-workspace[data-console="dialogue"] .workspace-pane { overflow:hidden; }
+.expressive-workspace[data-console="dialogue"][data-text="large"] .pane-header { min-height:44px; }
+.expressive-workspace[data-console="dialogue"] .command {
+  --dial-width:min(86cqw,320px);
+  --dial-height:calc(var(--dial-width) * 204 / 360);
+  --dial-bottom:max(10px,calc(var(--safe-bottom) - 12px));
+  --speak-bay-height:calc(50px + var(--dial-height) + var(--dial-bottom));
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  background:linear-gradient(180deg,var(--theme-reading-well),var(--theme-material-black) 65%);
 }
-.context-tray[data-speak-study] > .pane-header { padding-inline:4px; }
-.context-tray[data-speak-study] > .pane-header h2 { font-size:26px; }
-.context-tray[data-speak-study] > .pane-header .part-label { font-size:10px; }
-.context-tray[data-speak-study] #tray-choices { padding:0; overflow:hidden; display:flex; flex-direction:column; }
-.speak-deck {
-  display:grid;
-  grid-template-rows:auto minmax(0,1fr) auto;
-  min-height:0;
+.expressive-workspace[data-console="dialogue"] .command:has([data-candidate="arc"]) {
+  --dial-height:calc(var(--dial-width) * 176 / 360);
+  --dial-bottom:calc(var(--safe-bottom) + 29px);
+}
+.expressive-workspace[data-console="dialogue"] .command:has(.speak-deck[data-list]) {
+  --dial-height:90px;
+  --dial-bottom:calc(var(--safe-bottom) + 7px);
+  --speak-bay-height:calc(143px + var(--safe-bottom));
+}
+.expressive-workspace[data-console="dialogue"] .assembly {
+  inset:auto 0 0;
+  height:var(--speak-bay-height);
+  --theme-texture-opacity: 7%;
+  clip-path:polygon(0 18%, 6% 7%, 29% 7%, 35% 0, 65% 0, 71% 7%, 94% 7%, 100% 18%, 100% 100%, 0 100%);
+}
+.expressive-workspace[data-console="dialogue"] .mount-ring { display:none; }
+.speak-deck { isolation:auto; }
+.speak-reader {
+  position:relative;
+  padding:0 var(--reading-side) 6px;
+  background:linear-gradient(100deg,var(--theme-reading-field),var(--theme-reading-well) 85%);
+  box-shadow:inset 0 1px var(--theme-decoration-line), inset 0 -1px var(--theme-metallic-dark);
 }
 .speak-meta {
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  gap:6px;
-  padding:0 3px;
-  color:var(--theme-reading-muted);
+  align-items:center;
+  gap:5px;
 }
-.speak-count { font:600 12px/1.2 var(--sans); }
-.speak-meta:not(.show-partner) .speech-identity, .speak-meta.show-partner .speak-count { display:none; }
-.speak-main {
-  min-height:0;
+.speak-context { min-width:0; flex:1; display:grid; gap:1px; padding-block:3px; }
+.speak-placement {
+  min-width:0;
+  overflow-wrap:anywhere;
+  color:var(--theme-reading-muted);
+  font:630 11px/1.18 var(--sans);
+}
+.speak-reading-tools { display:flex; gap:3px; flex:none; }
+.speak-meta .speech-control { border:0; background:transparent; text-decoration:underline; text-underline-offset:3px; }
+.speak-reader .speak-preview {
+  max-height:102px;
   overflow:auto;
   overscroll-behavior:contain;
   scrollbar-width:thin;
-  scrollbar-color:var(--theme-decoration-line) transparent;
-  padding-inline:2px;
+  background:transparent;
+  padding-block:0 3px;
 }
-.speech-dial {
-  width:min(100%,360px);
-  aspect-ratio:360 / 204;
+.speak-reader .speak-preview blockquote { margin-top:0; }
+.speak-reply-list {
+  max-height:clamp(82px,18dvh,150px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  border-top:1px solid var(--theme-decoration-line);
+  margin-bottom:4px;
+}
+.speak-bay {
   position:relative;
-  margin:2px auto 4px;
+  height:var(--speak-bay-height);
+}
+.speak-carrier {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.carrier-side,.carrier-shoulder,.carrier-sill { fill:url(#speak-carrier-body); stroke:var(--theme-metallic-dark); }
+.carrier-recess { fill:var(--theme-material-deep); stroke:var(--theme-material-hi); stroke-opacity:.57; }
+.carrier-spine { fill:url(#speak-carrier-body); stroke:var(--theme-metallic-dark); stroke-width:1.2; }
+.carrier-pad { fill:var(--theme-material-black); stroke:var(--theme-decoration-line); }
+.carrier-seam { fill:none; stroke:var(--theme-metallic-mid); stroke-width:1; opacity:.67; }
+.carrier-fastener { fill:var(--theme-metallic-dark); stroke:var(--theme-material-hi); }
+[data-layer="emission"] .speak-carrier, [data-layer="native"] .speak-carrier { visibility:hidden; }
+.speech-dial {
+  width:var(--dial-width);
+  height:var(--dial-height);
+  position:absolute;
+  bottom:var(--dial-bottom);
+  left:50%;
+  transform:translateX(-50%);
   isolation:isolate;
 }
-[data-candidate="arc"] .speech-dial { aspect-ratio:360 / 176; }
+.speak-footer {
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.16fr);
+  gap:4px;
+  padding:3px var(--reading-side);
+}
+.speak-footer .speech-control {
+  position:relative;
+  isolation:isolate;
+  border:0;
+  background:transparent;
+  padding-inline:4px;
+}
+.speak-footer .speech-control::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);
+  background:linear-gradient(156deg,var(--theme-material-mid),var(--theme-reading-field) 19%,var(--theme-reading-well) 92%);
+  box-shadow:inset 0 1px var(--theme-metallic-dark), inset 0 -1px var(--theme-metallic-mid);
+}
+.speak-footer .speech-primary::before {
+  background:linear-gradient(154deg,var(--theme-material-hi),var(--theme-material-base) 22%,var(--theme-reading-field));
+}
+.mounted-dialogue-core {
+  position:absolute;
+  width:min(32%,100px);
+  aspect-ratio:1;
+  top:var(--y);
+  left:var(--x);
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  display:grid;
+  place-items:center;
+  filter:drop-shadow(0 2px 3px var(--theme-shadow-contact));
+}
+.mounted-dialogue-core > * { grid-area:1 / 1; }
+.mounted-dialogue-core > .object-sample { width:100%; }
+.mounted-dialogue-core .object-art[data-core] { width:100%; }
+.mounted-dialogue-core > .speech-identity { flex-direction:column; gap:0; z-index:1; }
+.mounted-dialogue-core > .speech-identity > span { text-shadow:0 1px 3px var(--theme-shadow-contact); }
+[data-layer="emission"] .mounted-dialogue-core > .object-sample > .object-art [data-layer]:not([data-layer="emission"]),
+[data-layer="native"] .mounted-dialogue-core > .object-sample { visibility:hidden; }
+[data-list] .speak-preview { display:none; }
+[data-list] .dial-planes { visibility:hidden; }
+[data-list] .mounted-dialogue-core { top:50%; width:72px; }
+[data-text="large"] .speak-reader .speak-preview { max-height:110px; }
+
 .dial-planes { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+.dial-pocket {
+  fill:var(--theme-material-black);
+  stroke:var(--theme-metallic-dark);
+  stroke-width:8;
+  stroke-linejoin:bevel;
+  filter:drop-shadow(0 2px 2px var(--theme-shadow-contact));
+}
 .dial-casing { fill:url(#dial-shell); stroke:var(--theme-metallic-dark); stroke-width:1.3; }
 .dial-bearing { fill:url(#dial-well); stroke:var(--theme-metallic-mid); stroke-width:1.2; }
 .tone-mid { stop-color:var(--theme-material-mid); }
@@ -92,14 +201,7 @@
 [data-layer="emission"] .dial-planes :is(.dial-casing,.dial-bearing,[data-plane]:not([data-plane="emission"])) { visibility:hidden; }
 [data-layer="emission"] .dial-planes [data-plane="emission"] { opacity:1; }
 [data-layer="native"] .dial-planes { visibility:hidden; }
-.expressive-workspace:not([data-lighting]):has([data-speak-study]:not([hidden])) .core-hit [data-layer="emission"] {
-  opacity:.23 !important;
-}
-
 .speech-identity { display:inline-flex; gap:6px; align-items:center; font:650 14px/1.12 var(--sans); color:var(--theme-reading-text); }
-.dial-hub { position:absolute; top:var(--y); left:var(--x); transform:translate(-50%,-50%); flex-direction:column; gap:0; }
-.dial-hub .object-sample { pointer-events:none; }
-.dial-hub > span { color:var(--theme-reading-text); text-shadow:0 1px 3px var(--theme-shadow-contact); }
 .dial-hit {
   position:absolute;
   left:var(--x);
@@ -133,8 +235,6 @@
   padding:4px 8px;
   font:650 13px/1.12 var(--sans);
 }
-.speak-meta .speech-control { border:0; background:transparent; text-decoration:underline; text-underline-offset:3px; }
-.more-replies { display:block; margin:0 0 5px auto; }
 .speak-preview {
   min-height:0;
   padding:6px 8px 8px;
@@ -156,15 +256,6 @@
   overflow-wrap:anywhere;
   color:var(--theme-reading-text);
 }
-.speak-footer {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.17fr);
-  gap:3px;
-  padding:5px 1px 3px;
-  border-top:1px solid var(--theme-metallic-dark);
-  background:var(--theme-material-deep);
-}
-.speech-primary { border-color:var(--theme-metallic-mid); background:linear-gradient(154deg,var(--theme-material-mid),var(--theme-reading-field)); }
 .reply-list-row {
   display:grid;
   grid-template-columns:17px minmax(0,1fr);
@@ -183,7 +274,6 @@
 .reply-list-ink { display:grid; gap:2px; }
 .reply-list-approach { font:650 12px/1.12 var(--sans); color:var(--theme-decoration-accent); text-transform:capitalize; }
 .reply-list-text { font:460 16px/1.35 var(--sans); white-space:pre-wrap; overflow-wrap:anywhere; }
-[data-list] .speak-preview { display:none; }
 [data-text="large"] :is(.reply-list-text,.speak-preview blockquote) { font-size:23px; }
 
 [data-speech-study] .configuration-header { align-items:center; }

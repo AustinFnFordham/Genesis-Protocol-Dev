@@ -1,5 +1,5 @@
 {
-  "scope": "UI-06.1 Speak review",
+  "scope": "UI-06.1 Transformable Command Console composition review",
   "reference": {
     "type": "owner-supplied annotated Mass Effect screenshot",
     "sha256": "b37c83ff3a10d8936a1080e49c82b0ce5e24bd2a1a3a33dc9d6c960e637215e3",
@@ -30,7 +30,7 @@
   },
   "recipe": {
     "file": "speak.css",
-    "sha256": "f6ec8d80893e64e51e7bb42edae2d11df1103b20c85d823669031512f8d0ac66"
+    "sha256": "ce7224ea2d30642b4c8321fec0229b39f7a791f64919c8e6a7c7fc954e71f971"
   },
   "candidates": [
     {
@@ -79,7 +79,24 @@
   ],
   "renderer": {
     "file": "speak.js",
-    "sha256": "b3cd2bf9ab2a838085c27718785eb9fc3ac7f1c9b7384b9ca281b47608f538c4"
+    "sha256": "3caf36a7b8f12d6e74a0e0ef529126002ab7cf7ee5d70988aa10a8464d0ad4f2"
   },
-  "sourceDigestBasis": "UTF-8 with LF line endings"
+  "sourceDigestBasis": "UTF-8 with LF line endings",
+  "mountedEndpoint": {
+    "configurations": [
+      "default",
+      "dialogue"
+    ],
+    "housing": ".command .assembly",
+    "dialogueMount": "#command-instrument > #speak-instrument",
+    "carrier": "carrierArt in speak.js",
+    "alignment": "Viewport-centered shared housing and independent Facet Core",
+    "carrierPlanes": [
+      "control rail shoulder",
+      "mirrored side braces",
+      "central spine",
+      "lower sill",
+      "dial receiver"
+    ]
+  }
 }

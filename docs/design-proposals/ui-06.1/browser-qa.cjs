@@ -10,7 +10,7 @@ const here = __dirname;
 const root = path.dirname(here);
 
 
-const evidence = path.join(here, "evidence");
+const evidence = path.join(here, "evidence", "transform");
 const mime = {".js":"text/javascript", ".css":"text/css", ".html":"text/html", ".webp":"image/webp", ".png":"image/png", ".svg":"image/svg+xml"};
 
 async function serve(request, response) {
@@ -44,7 +44,7 @@ async function inspect(engine,browser,address) {
   const get=selector=>page.locator(selector);
   const role=(name,exact=true)=>page.getByRole("button",{name,exact});
   const current=()=>get(".speak-preview blockquote").first().textContent();
-  const open=()=>role("Speak").click();
+  const open=async()=>{if (await role("Speak").isVisible()) await role("Speak").click();};
   const close=()=>role("Close").click();
   const qa=[];
   const ui=()=>{
@@ -53,36 +53,59 @@ async function inspect(engine,browser,address) {
       return [x,y,width,height].map(value=>Math.round(value*100)/100);
     };
     const layout = document.querySelector(".narrative-anchor");
+    const command=document.querySelector(".command");
+    const speaking=document.querySelector(".mounted-dialogue-core");
+    const rect=selector=>{const node=document.querySelector(selector);return node?box(node):null;};
     return {
-      command:box(document.querySelector(".command")), core:box(document.querySelector("#core .object-art")),
-      keys:[...document.querySelectorAll(".command button")].map(box), workspace:box(layout),
-      hud:box(document.querySelector(".world-hud")), dial:document.querySelector(".speech-dial")?box(document.querySelector(".speech-dial")):null,
-      stations:[...document.querySelectorAll(".dial-hit")].map(box),
-      footer:document.querySelector(".speak-footer")?box(document.querySelector(".speak-footer")):null
+      command:box(command), housing:rect(".command .assembly"),
+      core:speaking ? box(speaking) : rect("#core .object-art"),
+      stock:[...document.querySelectorAll("[data-command-default] button")].filter(node=>node.getClientRects().length).map(box),
+      workspace:box(layout), hud:rect(".world-hud"), title:rect(".world-title"),
+      stations:[...command.querySelectorAll(".dial-hit")].map(box),
+      tools:[...command.querySelectorAll(".speak-footer button")].map(box),
+      quote:rect(".speak-reader"), footer:rect(".speak-footer"),
+      trays:[...document.querySelectorAll(".context-tray:not([hidden])")].length
     };
   };
 
   for (const [width,height] of [[320,700],[375,812],[390,844],[430,932]]) {
     await page.setViewportSize({width,height});
     await go({view:"reading"},"ui-06/screen.html");
-    const before=await page.evaluate(ui);
+    const original=await page.evaluate(() => {
+      const box=node=>[...["x","y","width","height"].map(key=>Math.round(node.getBoundingClientRect()[key]*100)/100)];
+      return {command:box(document.querySelector(".command")),core:box(document.querySelector("#core .object-art"))};
+    });
     for (const dial of ["ring","arc"]) {
-      await go({tray:"speak",dial,view:"reading"});
+      await go({dial,view:"reading"});
+      const before=await page.evaluate(ui);
+      assert.deepEqual(before.command,original.command,engine+" default console");
+      assert.deepEqual(before.core,original.core,engine+" default Core");
+      assert.equal(before.stock.length,5);
+      if (width===390 && dial==="ring") await capture("default");
+      await open();
       const after=await page.evaluate(ui);
-      for (const key of ["command","core","keys"]) assert.deepEqual(after[key],before[key],engine+" "+key);
-      assert.ok(after.hud[1]+after.hud[3] <= after.workspace[1]+.2, "selector below identity");
-      assert.ok(after.footer[1]+after.footer[3] <= after.command[1]);
-      assert.ok(after.stations.every(rect=>rect[2]>=44 && rect[3]>=44));
-      const overlap=after.stations.some((a,i)=>after.stations.slice(i+1).some(b=>
+      assert.equal(after.stock.length,0);
+      assert.equal(after.trays,0,"Speak uses no contextual tray");
+      assert.ok(await get("#command-instrument .speech-dial").isVisible());
+      assert.ok(await get("#command-instrument .mounted-dialogue-core .object-art[data-key=core-facet]").isVisible());
+      assert.ok(Math.abs(after.housing[1]+after.housing[3]-height)<.055);
+      assert.ok(Math.abs(after.quote[1]+after.quote[3]-after.housing[1])<.06);
+      assert.ok(Math.abs((after.core[0]+after.core[2]/2)-(before.core[0]+before.core[2]/2))<.3);
+      assert.ok(after.hud[1]+after.hud[3]<=after.workspace[1]+.2);
+      const physical=[...after.stations,...after.tools];
+      assert.ok(physical.every(rect=>rect[2]>=44 && rect[3]>=44), JSON.stringify(physical));
+      const reserve=height-Math.max(...physical.map(rect=>rect[1]+rect[3]));
+      assert.ok(reserve>=23,JSON.stringify({width,dial,reserve,physical}));
+      const overlap=physical.some((a,i)=>physical.slice(i+1).some(b=>
         Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0])>.1 &&
         Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1])>.1));
       assert.equal(overlap,false);
-      assert.equal(await get("[data-speak-study] [data-plane=emission]").count(),dial==="ring"?5:4);
-      assert.equal(await get("[data-speak-study] [data-plane=emission]").first().evaluate(node=>getComputedStyle(node).strokeOpacity),"1");
-      const approaches=await get(".dial-hit span").allTextContents();
-      assert.equal(approaches.length,dial==="ring"?5:4);
-      qa.push({width,height,dial,...after});
+      assert.equal(await get("#command-instrument .dial-segment [data-plane=emission]").count(),dial==="ring"?5:4);
+      qa.push({width,height,dial,before,after,reserve});
       if (width===390) await capture(dial);
+      await role("Return to command controls").click();
+      assert.equal(await page.evaluate(()=>document.activeElement.textContent),"Speak");
+      assert.deepEqual(await page.evaluate(ui),before);
     }
   }
 
@@ -102,7 +125,7 @@ async function inspect(engine,browser,address) {
   await role("Show dialogue dial").click();
   assert.equal(await current(),published[4].text);
   await page.keyboard.press("Escape");
-  await get("#context-tray").waitFor({state:"hidden"});
+  await get("#speak-instrument").waitFor({state:"hidden"});
   assert.equal(await page.evaluate(()=>document.activeElement.textContent),"Speak");
 
   await go({tray:"speak",dial:"arc"});
@@ -132,6 +155,9 @@ async function inspect(engine,browser,address) {
 
   await open();
   await role("Write your own line").click();
+  assert.equal(await get("#threshold").getAttribute("data-console"),"dialogue");
+  assert.equal(await get("[data-command-default]:visible").count(),0);
+  assert.equal(await get("#speak-instrument").evaluate(node=>node.inert),true);
   const authored="  Wick, keep the lantern low.\nWait until I say your name.  ";
   await modal.getByLabel("Original line").fill(authored);
   await get(".speech-placement > summary").click();
@@ -142,8 +168,13 @@ async function inspect(engine,browser,address) {
   await capture("custom-configuration");
   await page.keyboard.press("Escape");
   await modal.waitFor({state:"hidden"});
+  assert.equal(await get("#threshold").getAttribute("data-console"),"dialogue");
+  await role("Return to command controls").click();
   await role("Narrative").click();
   await get("#story-scroll").evaluate(node=>{node.scrollTop=145;});
+  await open();
+  await role("Return to command controls").click();
+  assert.equal(await get("#story-scroll").evaluate(node=>node.scrollTop),145);
   await role("Split view · expanded narrative and compact turn").click();
   await page.waitForFunction(()=>document.querySelector("#story-scroll").scrollTop===145 && document.querySelector("#plan-scroll").clientHeight>0);
   await get("#turn-anchor").click();
@@ -159,7 +190,7 @@ async function inspect(engine,browser,address) {
   assert.equal(await modal.getByLabel("Original line").inputValue(),authored);
   assert.equal(await modal.getByLabel("Position").inputValue(),"s7");
   assert.equal(await modal.getByLabel("Observable fact").inputValue(),"Wick raises his lantern");
-  await role("Add reply").click();
+  await modal.getByRole("button",{name:"Add reply",exact:true}).click();
   assert.match(await get("#draft-count").textContent(),/17/);
   assert.equal(await get("#step-local-2 .original-words").textContent(),authored);
   const order=await get("#step-s7").evaluate(node=>node.closest("li").nextElementSibling?.querySelector("details")?.id);
@@ -195,8 +226,11 @@ async function inspect(engine,browser,address) {
   await last.scrollIntoViewIfNeeded();
   assert.ok(await last.isVisible());
   assert.ok(await role("Add reply").isVisible());
-  const [selector,dock] = await Promise.all([get(".narrative-anchor").boundingBox(),get("#context-tray").boundingBox()]);
-  assert.ok(dock.y > selector.y + selector.height);
+  const [selector,reader,caption] = await Promise.all([get(".narrative-anchor").boundingBox(),get(".speak-reader").boundingBox(),get(".world-title").boundingBox()]);
+  assert.ok(reader.y > selector.y + selector.height);
+  assert.ok(caption.y>=selector.y + selector.height - 1);
+  const [storyHeader,turnHeader] = await Promise.all([get("#narrative .pane-header").boundingBox(),get("#sequencer .pane-header").boundingBox()]);
+  assert.ok(storyHeader.y+storyHeader.height<=turnHeader.y+.1);
   await capture("list-large-320");
 
   await page.setViewportSize({width:390,height:844});
@@ -209,6 +243,9 @@ async function inspect(engine,browser,address) {
     if (theme==="cool") await capture("ring-cool");
   }
   assert.equal(new Set(environment).size,1);
+  await go({tray:"speak",safe:"34"});
+  const lower=await page.evaluate(ui);
+  assert.ok(844-Math.max(...[...lower.stations,...lower.tools].map(rect=>rect[1]+rect[3]))>=34);
   await go({tray:"speak",layer:"emission"});
   assert.equal(await get("[data-plane=well]").first().evaluate(node=>getComputedStyle(node).visibility),"hidden");
   assert.equal(await get(".dial-hit").count(),5);
@@ -216,6 +253,10 @@ async function inspect(engine,browser,address) {
 
   await page.setViewportSize({width:1060,height:900});
   await go({},"ui-06.1/index.html");
+  assert.equal(await get(".endpoint-pair img").count(),2);
+  if (engine==="webkit") await get(".endpoint-pair").screenshot({path:path.join(evidence,"comparison.png"),scale:"css"});
+  await page.frameLocator("#portrait-frame").getByRole("button",{name:"Speak",exact:true}).waitFor();
+  await get("#surface").selectOption("radial");
   await page.frameLocator("#portrait-frame").locator(".dial-hit").first().waitFor();
   await get("#dial").selectOption("arc");
   await page.frameLocator("#portrait-frame").locator("[data-candidate=arc]").waitFor();
@@ -235,7 +276,7 @@ async function inspect(engine,browser,address) {
       const browser=await type.launch(options);
       try {
         results.push(await inspect(engine,browser,address));
-        console.log(engine+" "+browser.version()+" · 8 portrait geometries and Speak workflows passed");
+        console.log(engine+" "+browser.version()+" · 8 pairs of console endpoints and Speak workflows passed");
       } finally {
         await browser.close();
       }
