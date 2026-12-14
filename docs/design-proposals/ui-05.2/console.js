@@ -155,7 +155,8 @@
     row.append(actionIcon(glyph, "pad-icon"), ink);
     document.getElementById("character-sections").append(row);
   }
-  document.getElementById("character-emblem").append(sample(catalog.get("token-player"),{width:46,mini:true,level:0}));
+  const emblem = document.getElementById("character-emblem");
+  if (!emblem.childElementCount) emblem.append(sample(catalog.get("token-player"),{width:46,mini:true,level:0}));
   avatar.addEventListener("click", () => {
     dialog.showModal();
     avatar.setAttribute("aria-expanded", "true");

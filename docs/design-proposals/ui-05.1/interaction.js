@@ -22,7 +22,8 @@ const illustrated = {Speech:"talk",Inspect:"inspect",Assess:"inspect",Handle:"eq
 if (large) pad.dataset.text = "large";
 if (params.get("bounds") === "1") pad.dataset.bounds = "";
 input.value = ["writing","proposals","sequencer","review","revision","approval"].includes(view) ? plan.intent : "";
-get("identity").append(sample(catalog.get("token-player"),{width:34,mini:true,level:0}));
+const identity = get("identity");
+if (!identity.childElementCount) identity.append(sample(catalog.get("token-player"),{width:34,mini:true,level:0}));
 
 function icon(name) { return actionIcon(name, "pad-icon"); }
 function art(name, options) { return sample(catalog.get(name), options); }
@@ -156,7 +157,8 @@ function writingPane() {
 }
 
 function original(fallback) {
-  const line = element("p","original-words",input.value.trim() || fallback);
+  const words = window.GenesisDatapadPolish?.originalWords(input.value, fallback) ?? (input.value.trim() || fallback);
+  const line = element("p","original-words",words);
   line.dataset.original = "";
   return line;
 }
@@ -270,14 +272,19 @@ const headings = {
 };
 const coreRoutes = {
   reading:() => { show("writing"); input.focus(); },
-  dialogue:() => show("writing"), context:() => show("proposals"),
+  dialogue:() => {
+    window.GenesisDatapadPolish?.openReplyDraft(choice, input);
+    show("writing");
+  },
+  context:() => show("proposals"),
   writing:() => show("proposals"), proposals:() => show("sequencer"),
   sequencer:() => show("review"), revision:() => show("sequencer"), return:() => show("reading")
 };
 
 function renderCore() {
   const reviewBlocked = view === "review" && sourceCase === "revision";
-  const [word,glyph,label,energy] = study.core[reviewBlocked ? "revision" : view];
+  const state = reviewBlocked ? "revision" : view;
+  const [word,glyph,label,energy] = window.GenesisDatapadPolish?.coreCopy(state, choice) ?? study.core[state];
   const node = get("core");
   const interact = reviewBlocked ? () => show("revision") : coreRoutes[view];
   const press = button(label,"core-hit",interact);
@@ -296,7 +303,7 @@ function show(next) {
   setReadingWords();
   const [signal,title] = headings[view];
   get("bench-title").textContent = window.GenesisConsoleAdapter?.title(view) || title;
-  get("bench-kicker").textContent = signal;
+  get("bench-kicker").textContent = window.GenesisDatapadPolish?.kicker(view, sourceCase) ?? signal;
   get("bench-back").hidden = view==="reading";
   const isPlanning = ["proposals","sequencer","review","revision","approval","submitted","syncing"].includes(view);
   pad.dataset.density = isPlanning ? "plan" : ["dialogue","context"].includes(view) ? view : "world";

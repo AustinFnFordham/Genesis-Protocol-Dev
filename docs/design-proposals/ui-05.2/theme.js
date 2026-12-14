@@ -9,16 +9,16 @@ window.GenesisConsoleTheme = (() => {
 
   function set(name) {
     current = names.includes(name) ? name : names[0];
+    const root = document.documentElement;
     const palette = tokens.palettes[current];
     values = {
       ...tokens.shared,
       ...Object.fromEntries(Object.entries(tokens.roles).map(([group, roles]) => [
         group, Object.fromEntries(roles.map((role, index) => [role, palette[group][index]]))
       ])),
-      environment: palette.environment
+      ...(root.dataset.sceneLight === "separate" ? {} : {environment: palette.environment})
     };
     if (current === "mono") values.semantic = tokens.monochromeSemantics;
-    const root = document.documentElement;
     root.dataset.theme = current;
     for (const [group, entries] of Object.entries(values)) {
       for (const [role, value] of Object.entries(entries)) {

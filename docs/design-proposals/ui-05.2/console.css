@@ -28,7 +28,7 @@
   border-color: var(--theme-metallic-mid);
 }
 .adaptive-pad .environment { filter: var(--theme-environment-filter); }
-[data-theme="mono"] .adaptive-pad :is(.foreground, .landmark, #identity, .character-emblem, .action-shell img, .sequence-index img, .spine-underlay img, .commit-receipt img) { filter: grayscale(1); }
+[data-theme="mono"] .adaptive-pad:not([data-scene]) :is(.foreground, .landmark, #identity, .character-emblem, .action-shell img, .sequence-index img, .spine-underlay img, .commit-receipt img) { filter: grayscale(1); }
 .adaptive-pad .atmosphere {
   background: linear-gradient(180deg, var(--theme-environment-shadow), transparent 28%, transparent 57%, var(--theme-environment-shadow));
 }

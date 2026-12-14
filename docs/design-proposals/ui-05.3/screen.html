@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en" data-scene-light="separate">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="color-scheme" content="dark">
+  <title>Genesis Protocol · Threshold · Final Narrative Datapad</title>
+  <link rel="stylesheet" href="../ui-01/explorer.css">
+  <link rel="stylesheet" href="../ui-03/objects.css">
+  <link rel="stylesheet" href="../ui-05/datapad.css">
+  <link rel="stylesheet" href="../ui-05.1/interaction.css">
+  <link rel="stylesheet" href="../ui-05.2/console.css">
+  <link rel="stylesheet" href="polish.css">
+  <script src="../ui-01/button-specimens.js" defer></script>
+  <script src="../ui-03/catalog-data.js" defer></script>
+  <script src="../ui-03/object-renderer.js" defer></script>
+  <script src="../ui-05.1/fixtures.js" defer></script>
+  <script src="../ui-05.2/theme-data.js" defer></script>
+  <script src="../ui-05.2/theme.js" defer></script>
+  <script src="../ui-05.2/console.js" defer></script>
+  <script src="polish.js" defer></script>
+  <script src="../ui-05.1/interaction.js" defer></script>
+</head>
+<body class="scene-page">
+  <main class="datapad interaction-pad adaptive-pad" id="threshold" data-scene="watch-post" aria-labelledby="place-title">
+    <section class="world" aria-label="Watch-post scene">
+      <img class="environment" src="../ui-02/scenes/current-room.webp" alt="The lantern at the watch post">
+      <img class="foreground" src="../ui-05/art/aero-standing-v2.webp" alt="Aero, in graphite robes">
+      <div class="atmosphere" aria-hidden="true"></div>
+      <div class="world-hud"><p class="where">Hask Meadow</p>
+        <button type="button" class="telemetry avatar-entry" id="avatar" data-touch="Character access"
+          aria-haspopup="dialog" aria-controls="character-access" aria-expanded="false"
+          aria-label="Aero, character access · HP 42 of 58 · Force 3 of 5">
+          <span id="identity" class="character-portrait" aria-hidden="true"><img src="art/aero-token.webp" alt="" width="128" height="128"></span>
+          <span><strong>Aero</strong><span class="resource-line"><span>HP 42/58</span><span>Force 3/5</span></span></span>
+          <span class="avatar-chevron" aria-hidden="true">⌄</span>
+        </button>
+      </div>
+      <div class="landmark" id="presence" hidden></div>
+      <div class="world-title"><h1 id="place-title">The watch post</h1></div>
+    </section>
+    <section class="workbench" aria-labelledby="bench-title">
+      <header class="bench-head">
+        <div><p id="bench-kicker"></p><h2 id="bench-title"></h2></div>
+        <button type="button" id="bench-back" data-touch="Scene">Scene</button>
+      </header>
+      <div class="bench-scroll" id="bench-content" tabindex="0" aria-label="Current interaction"></div>
+      <div class="intent-bar" id="intent-bar">
+        <label id="intent-label" for="intent">Your intent</label>
+        <textarea id="intent" rows="1" placeholder="What do you do?"></textarea>
+        <button type="button" id="entry-toggle" aria-expanded="false" data-touch="Writing space">Expand<br>entry</button>
+      </div>
+    </section>
+    <section class="command" aria-label="Adaptive command console">
+      <div class="assembly" aria-hidden="true"></div>
+      <div class="access-wing access-left" id="left-wing" aria-label="Left contextual keys"></div>
+      <div class="core-seat"><div class="core-control" id="core"></div></div>
+      <div class="access-wing access-right" id="right-wing" aria-label="Right contextual keys"></div>
+    </section>
+    <dialog class="character-access" id="character-access" aria-labelledby="character-title">
+      <div class="character-housing" aria-hidden="true">
+        <span data-plane="shadow"></span><span data-plane="housing"></span>
+        <span data-plane="well"></span><span data-plane="trim"></span>
+      </div>
+      <header class="character-header">
+        <span id="character-emblem" class="character-portrait" aria-hidden="true"><img src="art/aero-token.webp" alt="" width="128" height="128"></span>
+        <div><p class="part-label">Character access</p><h2 id="character-title">Aero</h2>
+          <p class="character-stats"><span>HP 42/58</span><span>Force 3/5</span></p></div>
+        <form method="dialog">
+          <button type="submit" id="close-character" data-touch="Close character access" aria-label="Close Character Access" autofocus>
+            <span class="close-art" aria-hidden="true"><span data-plane="housing"></span><span data-plane="trim"></span></span>
+            <span class="close-ink" aria-hidden="true">×</span>
+          </button>
+        </form>
+      </header>
+      <ul id="character-sections" role="list" aria-label="Character destinations"></ul>
+    </dialog>
+  </main>
+</body>
+</html>
