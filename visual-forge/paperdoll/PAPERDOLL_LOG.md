@@ -232,3 +232,37 @@ poses, a layered Jedi concept) and a 4×4 underwear grid, asking for "closer to 
 - Drive: round3-4-library-icons-and-tag-manifest (1pydLnHbcT4nHJE1Mo-4-3Duvpje4bMCs), owner-only verified.
 - The whole-tree visibility check on Genesis Art Review came back empty (pass).
 - Animations stay on hold. ComfyUI :8189 was restarted at about 04:31 UTC (background, 2 h limit). Production :8188 was not touched.
+
+## Round 3 -- phone studio + owner-requested GitHub push (2026-12-14 UTC)
+- Relayed owner requests (Austin's own words, via his other session):
+  - a combined phone studio;
+  - "just commit it to the public Genesis Dev ... I'll set it private tomorrow".
+- Phone studio: scripts/pd_mobile_studio.py -> assets/mobile/OPEN_ME_genesis-studio-phone.html (4.6 MB, single self-contained file, offline).
+  - Contents: 62 outfits x 3 views on eligible characters (sets containing dresses are hidden for male characters), 40 hairstyles, 8 expressions x 5 characters, 94 weapon/gear icons with tags.
+  - Drive: round3-5-PHONE-STUDIO-open-OPEN_ME (1YSB62u7Gc21YygsKb7Xd2rQDxXhgs7Zq), with a README. Owner-only verified.
+- GitHub push target:
+  - repo: AustinFnFordham/Genesis-Protocol-Dev (remote "dev");
+  - new orphan branch: art/visual-forge-asset-library-r3, 4 commits, head 058c387;
+  - pushed from a separate worktree E:/StarWars_artpush. No merge, no deploy, main working tree untouched.
+- What was pushed: 26,157 files / about 1.1 GB, selected by scripts/pd_push_select.py --no-raw.
+- Excluded: Rowan's Rhowarr originals and every image depicting Rhowarr (only bare garment layers fitted to his rig remain), ref01-ref15 and all JPEGs, refs/, anatomy-reference/, raw setsw/setsg sheets, diagnostics.
+
+## 2026-12-14 06:10Z — Round 3 action animations (owner request relayed 05:35Z: "attack animations per character")
+Script: scripts/pd_attack.py (self-contained; reuses the approved walk conventions from pd_walk.py, but arms and legs are
+**rigid pieces** cut perpendicular to the bones (no blended seams; the blended version sheared at elbow/knee angles >60°).
+Space GW1 profileL (facing screen-left), floorY 984, 3.6 px/cm, 12 fps, rigs rig/rig_<ch>.json untouched.
+Arm zone = base arm occluder ∪ outfit armbands, clipped to a 30 px capsule around shoulder–elbow–wrist–hand and to the
+front of the upper-arm back line (no cape/back panels). Torso behind the arm = Qwen-Image edit "remove the near arm"
+(animplates/, seed 91000), trusted only inside the arm zone. Far arm/leg = near pixels on the far skeleton, darkened.
+Props are rigid sprites at true scale from the round-3 library; blade, bow string, arrow, flash, bolt, mic stand procedural.
+| character | outfit | action | frames |
+|---|---|---|---|
+| aero | sw_m23_noble_duelist | Makashi (Form II) two-cut: guard, gather, descending diagonal with lunge, wrist turn, rising riposte, recover (ls02 hilt, blue blade). Off hand hidden on far side. | 25 |
+| varon | sw_m07_rebel_commando | low ready, drop to kneel, shoulder br01 carbine, three shots (flash + bolt, recoil), hold | 27 |
+| rassira | g12_dusk_huntress | raise bow (bw01), nock, draw to jaw anchor, hold, loose, string snap, settle (baked string erased, string procedural) | 26 |
+| togruta | sw_f16_cantina_singer | singing at a procedural stage mic; sway; reach-out gesture; mouth from approved expression layers ex01/ex06/ex03/ex08 | 25 |
+| rhowarr | sw_m20_cantina_brawler | shadow boxing: guard, jab, jab, cross, hook, duck, guard | 25 |
+Outputs: anim/<ch>_<action>/ (frames RGBA, .webp loop, _sheet.png/.webp, _anchors.json with joints + prop sockets per frame).
+Drive: Genesis Art Review/round3-6-action-animations-OPEN_ME (owner-only verified). GitHub art branch: all except Rhowarr.
+Known caveats: far arm is a darkened copy of the near arm (same as walk); Rhowarr punches are limited by rig arm length;
+small floor-stroke specks remain under Rhowarr's boots in some frames; Rassira's draw hand sits behind her head (far side).
