@@ -2,6 +2,7 @@
 
 (() => {
   const source = window.WorkspaceFixture;
+  const dialogueStudy = window.GenesisDialogueStudy;
   const theme = window.GenesisConsoleTheme;
   const {element:el, sample} = window.GenesisObjectRenderer;
   const assets = new Map(window.genesisObjects.objects.map(object => [object.key, object]));
@@ -49,6 +50,7 @@
     pending:null, serial:0, continuationReady:caseName === "continuation"
   };
   const offsets = {story:0,rail:0};
+  const speechDrafts = new Map();
   let mode = "reading";
   let backTo = "reading";
   let review = false;
@@ -87,11 +89,18 @@
     get("sequencer").toggleAttribute("data-collapsed", mode === "reading");
     story.inert = !reading;
     rail.inert = mode === "reading";
-    get("read-anchor").setAttribute("aria-pressed", String(reading));
-    get("turn-anchor").setAttribute("aria-pressed", String(!reading));
-    get("expand-read").textContent = mode === "expanded" ? "Restore view" : "Expand";
-    get("expand-read").setAttribute("aria-expanded", String(mode === "expanded"));
-    get("plan-action").textContent = reading ? "Build" : review ? "Edit order" : "Read scene";
+    if (dialogueStudy) {
+      get("read-anchor").setAttribute("aria-pressed", String(mode === "reading"));
+      get("turn-anchor").setAttribute("aria-pressed", String(mode === "build"));
+      get("expand-read").setAttribute("aria-pressed", String(mode === "expanded"));
+      get("plan-action").hidden = !review || mode === "reading";
+    } else {
+      get("read-anchor").setAttribute("aria-pressed", String(reading));
+      get("turn-anchor").setAttribute("aria-pressed", String(!reading));
+      get("expand-read").textContent = mode === "expanded" ? "Restore view" : "Expand";
+      get("expand-read").setAttribute("aria-expanded", String(mode === "expanded"));
+      get("plan-action").textContent = reading ? "Build" : review ? "Edit order" : "Read scene";
+    }
   }
 
   function changeMode(next) {
@@ -105,11 +114,13 @@
     pad.dataset.workspace = mode;
     pad.dataset.density = mode === "reading" ? "world" : "plan";
     announceMode();
-    cancelAnimationFrame(focusFrame);
-    focusFrame = requestAnimationFrame(() => {
+    const restore = () => {
       if (mode !== "reading") rail.scrollTop = offsets.rail;
       if (mode !== "build") story.scrollTop = offsets.story;
-    });
+    };
+    cancelAnimationFrame(focusFrame);
+    if (dialogueStudy) restore();
+    else focusFrame = requestAnimationFrame(restore);
   }
 
   function expandReading() {
@@ -250,6 +261,7 @@
           group.steps.splice(index,1);
           if (draft.selected === step.id) draft.selected="";
           if (draft.pending?.stepId === step.id) draft.pending=null;
+          speechDrafts.delete(speechKey(step.option,step.id));
           markEdited();
           if (draft.issue === step.id) draft.issue="";
           renderPlan();
@@ -373,19 +385,24 @@
     get("tray-seat").textContent=insertion ? "Insert in "+group.label : "Add to "+group.label;
     const choices=get("tray-choices");
     choices.replaceChildren();
+    tray.toggleAttribute("data-speak-study", Boolean(dialogueStudy && id === "speak"));
+    if (dialogueStudy && id === "speak") {
+      dialogueStudy.render({
+        container:choices, rows:spec.rows, partner:targetById("wick"),
+        add:item => addTrayChoice("speech",item,group),
+        configure:(item,trigger) => startEdit("speech",item.id,null,trigger),
+        write:trigger => startEdit("speech",null,null,trigger)
+      });
+      revealTray(choices);
+      return;
+    }
     for (const [index,item] of spec.rows.entries()) {
       const type=spec.types[index] || spec.types[0];
       const detail=item.approach || (type === "move" ? item.feet+" ft" :
         item.id === "inspect_cart" ? "Investigation · configure target" : item.detail);
       const choice=button("",event => {
         if (item.id === "inspect_cart") startEdit(type,item.id,null,event.currentTarget);
-        else {
-          const step={id:"local-"+(++draft.serial),type,option:item.id};
-          if (type === "speech") step.target="wick";
-          insertStep(step,group,insertion?.after);
-          draft.selected=step.id;
-          completeAdd("Added to "+group.label+".");
-        }
+        else addTrayChoice(type,item,group);
       },"tray-option");
       const ink=el("span","",item.label || item.text);
       if (detail) ink.append(el("small","",detail));
@@ -398,9 +415,21 @@
         .map(item=>item.short+" "+item.distance_ft+" ft").join(" · "));
       choices.append(nearby,button("Write an intention",event => startEdit("free",null,null,event.currentTarget)));
     }
+    revealTray(choices);
+  }
+
+  function revealTray(choices) {
     tray.hidden=false;
     choices.scrollTop=0;
     get("close-tray").focus({preventScroll:true});
+  }
+
+  function addTrayChoice(type,item,group) {
+    const step={id:"local-"+(++draft.serial),type,option:item.id};
+    if (type === "speech") step.target="wick";
+    insertStep(step,group,insertion?.after);
+    draft.selected=step.id;
+    completeAdd("Added to "+group.label+".");
   }
 
   function insertStep(step,group,after) {
@@ -443,9 +472,18 @@
     };
   }
 
+  function speechKey(option,stepId) {
+    return stepId ? "step:" + stepId : "option:" + (option || "custom");
+  }
+
   function startEdit(type,option,step,trigger) {
     if (!draft.pending || draft.pending.type !== type || draft.pending.option !== option || draft.pending.stepId !== step?.id) {
-      draft.pending=createEditor(type,option,step);
+      const retained = dialogueStudy && type === "speech" ? speechDrafts.get(speechKey(option,step?.id)) : undefined;
+      draft.pending=retained || createEditor(type,option,step);
+    }
+    if (dialogueStudy && type === "speech") {
+      draft.pending.target ||= "wick";
+      speechDrafts.set(speechKey(option,step?.id),draft.pending);
     }
     reopenEditor(trigger);
   }
@@ -455,20 +493,23 @@
     closeTray(false);
     drawEditor();
     editor.showModal();
-    get("activity-fields").querySelector("select,textarea")?.focus({preventScroll:true});
+    const selector = editor.hasAttribute("data-speech-study") ? "#config-words:not([readonly]), .speech-placement summary" : "select,textarea";
+    get("activity-fields").querySelector(selector)?.focus({preventScroll:true});
   }
 
   function drawEditor() {
     const config = draft.pending;
     const fields = get("activity-fields");
+    const speech = dialogueStudy && config.type === "speech";
+    editor.toggleAttribute("data-speech-study",Boolean(speech));
     fields.replaceChildren();
     const item=opportunity(config.type,config.option);
     get("configure-title").textContent=config.type === "free" ? "Write an intention" :
       config.type === "speech" ? "Speak to Wick" : config.type === "branch" ? "Decision and fallback" : item.label;
     get("save-activity").textContent=config.stepId ? "Update activity" : "Add activity";
-    fields.append(el("p","reading-meta","Actor · "+source.actor));
+    if (!speech) fields.append(el("p","reading-meta","Actor · "+source.actor));
     if (item?.detail) fields.append(el("p","",item.detail));
-    if (item?.approach) fields.append(el("p","reading-meta","Published approach · "+item.approach));
+    if (item?.approach && !speech) fields.append(el("p","reading-meta","Published approach · "+item.approach));
     if (config.option === "inspect_cart") {
       fields.append(el("p","status-plate","Prerequisite · Be at the welding cart. It is 35 ft away in the published starting context."));
       fields.append(el("p","","Intended plan entry · availability is checked at preflight."));
@@ -541,6 +582,8 @@
       disclosure.append(el("summary","","Only if you observe (optional)"),text("condition","Observable fact").parentElement);
       fields.append(disclosure);
     }
+    if (speech) dialogueStudy.refine({fields, config, item, partner:targetById("wick"), actor:source.actor,
+      destinationNote, positionNote, save:get("save-activity")});
   }
 
   get("activity-form").addEventListener("submit",event => {
@@ -566,6 +609,7 @@
     insertStep(step,target,config.after);
     draft.active=target.id;
     draft.selected=step.id;
+    if (dialogueStudy && config.type === "speech") speechDrafts.delete(speechKey(config.option,config.stepId));
     draft.pending=null;
     saving=true;
     editor.close();
@@ -613,13 +657,18 @@
   get("right-wing").setAttribute("aria-label","Skills and movement");
   get("read-anchor").addEventListener("click",() => {closeTray(false);changeMode("reading");renderPlan();});
   get("turn-anchor").addEventListener("click",() => {closeTray(false);changeMode("build");renderPlan();});
-  get("expand-read").addEventListener("click",() => {expandReading();renderPlan();});
-  get("plan-action").addEventListener("click",() => {
-    if (mode !== "build") changeMode("build");
-    else if (review) review=false;
-    else changeMode("reading");
-    renderPlan();
-  });
+  if (dialogueStudy) {
+    get("expand-read").addEventListener("click",() => {closeTray(false); changeMode("expanded"); renderPlan();});
+    get("plan-action").addEventListener("click",() => {review=false; changeMode("build"); renderPlan();});
+  } else {
+    get("expand-read").addEventListener("click",() => {expandReading();renderPlan();});
+    get("plan-action").addEventListener("click",() => {
+      if (mode !== "build") changeMode("build");
+      else if (review) review=false;
+      else changeMode("reading");
+      renderPlan();
+    });
+  }
   get("close-tray").addEventListener("click",() => closeTray());
   get("close-configure").addEventListener("click",() => editor.close());
   tray.addEventListener("keydown",event => {
