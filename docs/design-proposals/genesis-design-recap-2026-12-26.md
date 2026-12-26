@@ -1,0 +1,39 @@
+# Genesis design recap | 2026-12-26
+
+Design direction and sandbox acceptance notes. This addendum accompanies the [Contest of Wills card pilot](contest-of-wills-card-pilot.md); it does not replace the baseline, approve an implementation, or change live Hask Meadow.
+
+## Contest of Wills: test the read, not the recipe
+
+- Keep the pilot hand derived from currently legal cards, not a random draw. The baseline is one local window: up to two offense opportunities, one Angle change, and one reserved, triggered response. Active moves can be ordered; one eligible adaptation follows the first resolved beat. Tempo is rhythm/control; Endurance is the separate cost. Do not grant extra global turns or overwrite existing tie rules.
+- Repetition makes a materially similar setup readable to that opponent; two sightings are a pilot hypothesis, not an automatic counter trigger. The opponent may hold a response, prepare an eligible counter, or change Angle based on what they know and can afford. Telegraph observable tells, not sealed choices. A bait earns no free opening unless the opponent actually commits and the resolver verifies it.
+- Run a blind Aero/Rhowarr playtest: each agent submits choices from its own legal hand and knowledge; neither sees the other's private plan. They never calculate outcomes or write state. Atomic validates, handles authorized rolls and costs, and commits receipts. Compare free play with matched repeated openings where the opponent bites or does not. Check that Rassira keeps a meaningful intervention or normal initiative opportunity.
+- Compare the one-window baseline with **up to three exchanges** before returning to wider initiative; definitions for refreshing slots, costs and adaptation across extra exchanges are still to test, not a grant of three free action budgets. End early on separation or a valid interrupt. Trial a shared simultaneous decision timer (15 seconds is a candidate, not a default), pausable and adjustable/off, never running during dice authorization, processing, or replay. On expiry keep only legal committed choices and any valid reserved response; do not invent defense, consent, or a roll. Track both participants' ability to adapt and time spent waiting by the rest of the party. Five exchanges is an idea, not this test's target.
+
+## Narrative in the actual Datapad
+
+- First playtest: fresh isolated Aero save, not the existing campaign, on local Qwen. Start in one authored room with one memorable NPC and a usable prop. Select a suggested line, then go off-script, interact with the prop, close and reopen. Verify the dialogue options respond to what was said, NPC memory and object state persist, and map clicks and narrative actions use the same spatial state without forcing a screen change.
+- GM creates scenes and dialogue; the lore keeper prepares a compact, visibility-scoped brief from committed facts and can draft noncanonical possibilities; the resolver/Atomic owns mechanics, player-authorized rolls and writes. Keep YAML for authored content and the event ledger as the authority. Prove local persistence first; Postgres is a reasonable later home for shared ledger and snapshots when concurrency warrants it.
+- Historical cloud baseline: eight committed turns, median 5.0 minutes Submit to visible result (3.3–5.9); one fully traced turn. Bookkeeping and tool calls dominated the traced case, not dice or Git. This is not a Qwen benchmark. Measure a real Datapad turn: brief assembly, first output, completion, validation/save, and visibility in the app.
+- Predict what to prepare, not what the player decides. Query nearby candidates, prepare a small number of scene briefs, and queue at most a small number of entrance renders. Re-rank after actual choices. Load playable grid-aligned rooms and props immediately; optional custom art arrives later without shifting interaction anchors or establishing canon.
+
+## NPCs, factions, missions and social play
+
+- Build a Field Guide of validated NPC/adversary profiles (stats, moves, gear, reactions) with species/training and tier as composable inputs. Tier does not imply hostility or only more HP. Give relevant NPCs stable identity, affiliation and motives; most don't need a full character sheet. Player inspection shows known facts; sandbox developer inspection can audit backstory and mechanical sources. Promote the same NPC record to crew or playable companion where justified. Anyone can be asked, nobody must agree; crew may serve outside combat.
+- Mission tracker: Current and Recently Completed, with older threads discoverable through the Evo Tree. Offers can be declined or negotiated; player-led investigations don't require a quest giver. Track known leads, commitments and evidence, not hidden motives or a mandatory solution.
+- Prove social arcs can visibly change the world without combat. A witnessed act and a contact's endorsement can open a door without granting blanket faction reputation. Test a gala or hearing: suggested lines and freeform input, narration or map, witnesses and consequences. Optional direct-response pressure is a prototype: timeout means silence, never agreement; NPC response depends on character and context. Do not equate being untrained with automatic disadvantage absent an applicable rule.
+- A faction-earned or purchased hideout is a place to rest, meditate and arrange grid-snapped trophies, not a mandatory reward. Small test: one room, one movable trophy linked to its original Evo Tree chapter. Starships and ship combat get their own sandbox.
+
+## Progression, Forge and presentation
+
+- Class is an origin and starting route, not a fence. Shared skills, powers and styles can be reached through other paths when prerequisites, training and access are met. No formal multiclass step is required to gain the same capability. The shared tree shows possible routes; the personal Evo Tree records the actual route, teachers, choices and consequences.
+- The Evo Tree is both arc journal and progression history. Link meaningful events and merges to time/place and source receipts; display open known leads without revealing hidden recipes. An arc badge opens a cohesive, player-visible LitRPG chapter plus the mechanical record (XP, skills, faction and relationship effects). Preserve committed outcomes and key dialogue. The prose cannot award or duplicate an achievement or reward.
+- Use the initial six playable characters as Forge references. Visual creation should work without navigating background or build paperwork; preserve player choices when those details are added. A separate high-level sandbox can probe progression and payoff animations without redefining the level cap. Forge gates: cheap legality and synergy checks, targeted balance scenarios, then human playtests for class fantasy and fun. The remembered combination count is not verified and does not mean millions of full playthroughs. Prove Genesis rules first; keep ruleset-specific meaning separate from shared engine records.
+- Diegetic UI: keep locations, semantics and readability stable; layer species/cultural materials, class accents, and subtle alignment feedback from committed changes. Wookiee Guardian example: muted canopy engraving, blue active states, an adjustable warm crackle or steadier glow. Support reduced motion and keep status legible without color.
+
+## Order and scope
+
+1. Build the isolated one-window resolver harness and blind two-agent test; compare the multi-exchange and timed variants before promoting them.
+2. Independently prove a fresh Aero narrative save and real Datapad latency; then add background prep as a nonblocking experiment.
+3. Use one social arc to exercise NPC continuity, mission tracking, faction effects and an Evo Tree chapter before broadening into full subsystems.
+
+Docs only. No runtime tests, deployment, live campaign changes, or branch consolidation performed by this update.
